@@ -20,7 +20,7 @@ Cách đơn giản nhất: hỏi giá **5 căn nhà gần nhà bạn nhất** c�
 
 Đó chính là **KNN**. Câu tục ngữ "Hãy cho tôi biết bạn chơi với ai, tôi sẽ nói bạn là người thế nào" là ý tưởng của thuật toán này.
 
-```
+```text
           ○ ○                     Điểm mới ★ cần phân loại.
        ○     ○   ●                Lấy K = 5 hàng xóm gần nhất (trong vòng tròn):
      ○    ╭─────╮  ●                 3 điểm ● và 2 điểm ○
@@ -87,7 +87,7 @@ print(quan.sort_values("khoang_cach"))
 
 **Kết quả mẫu:**
 
-```
+```text
   ten  gia_mon  km khach_quay_lai  khoang_cach
 1   B       45   2             Có         5.00
 2   C       35   5          Không         5.83
@@ -117,7 +117,7 @@ print(X[["alcohol", "malic_acid", "magnesium", "proline"]].describe().loc[["mean
 
 **Kết quả mẫu:**
 
-```
+```text
 (178, 13) [59, 71, 48]
       alcohol  malic_acid  magnesium  proline
 mean    13.00        2.34      99.74   746.89
@@ -148,7 +148,7 @@ print("Có chuẩn hóa:", round(k5s.score(Xte, yte), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 Không chuẩn hóa: 0.722
 Có chuẩn hóa: 0.944
 ```
@@ -166,7 +166,7 @@ print(khoang_cach.round(2), ytr.iloc[vi_tri[0]].tolist(),         # khoảng cá
 
 **Kết quả mẫu:**
 
-```
+```text
 [[2.03 2.06 2.21 2.56 2.63]] [0, 0, 0, 0, 0] [[1. 0. 0.]] 0
 ```
 
@@ -184,7 +184,7 @@ for k in [1, 3, 5, 11, 21, 51, 101]:
 
 **Kết quả mẫu:**
 
-```
+```text
 K =   1: accuracy train = 1.000 | test = 0.963
 K =   3: accuracy train = 0.984 | test = 0.944
 K =   5: accuracy train = 0.984 | test = 0.944
@@ -200,7 +200,7 @@ K = 101: accuracy train = 0.444 | test = 0.426
 | K vừa phải | Ranh giới mượt, ổn định | Cân bằng |
 | K rất lớn (101 trong 124 điểm train) | Gần như hỏi **cả lớp học**: luôn đoán lớp đông nhất. Accuracy rơi xuống 43% | **Bias cao** (underfit) |
 
-```
+```text
   K = 1                         K = 15                     K = 100
   ranh giới lởm chởm            ranh giới mượt             gần như không còn ranh giới
   ┌──────────────┐              ┌──────────────┐           ┌──────────────┐
@@ -239,7 +239,7 @@ print("K = 10, trọng số theo khoảng cách:", round(mean_absolute_error(yte
 
 **Kết quả mẫu:**
 
-```
+```text
 K =  1: MAE = 35.5
 K =  5: MAE = 30.9
 K = 10: MAE = 31.2
@@ -268,7 +268,7 @@ print("8 đặc trưng:", round(mean_absolute_error(yte, m.predict(Xte)), 1))
 
 **Kết quả mẫu:**
 
-```
+```text
 8 đặc trưng: 36.3
 ```
 
@@ -287,7 +287,7 @@ for so_chieu in [2, 10, 100, 1000]:
 
 **Kết quả mẫu:**
 
-```
+```text
 2 chiều: gần nhất / xa nhất = 0.024
 10 chiều: gần nhất / xa nhất = 0.177
 100 chiều: gần nhất / xa nhất = 0.737

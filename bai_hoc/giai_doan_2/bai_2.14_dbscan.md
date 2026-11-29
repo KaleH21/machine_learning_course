@@ -30,7 +30,7 @@ print("K-Means ARI:", round(adjusted_rand_score(y, km.labels_), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 K-Means ARI: 0.254
 ```
 
@@ -44,7 +44,7 @@ Code không có lỗi cú pháp, K = 2 cũng đúng. **Lỗi nằm ở đâu?**
 
 Lỗi nằm ở **lựa chọn thuật toán**. K-Means gán mỗi điểm về **tâm gần nhất**, nên ranh giới giữa hai cụm luôn là một **đường thẳng** ở giữa hai tâm. Nó cắt đôi mỗi mặt trăng theo chiều dọc thay vì tách hai mặt trăng ra:
 
-```
+```text
      K-Means (sai)                     Mong muốn
    ┌──────┬───────┐                ┌───────────────┐
    │ ○○○○ │ ○○    │                │  ○○○○○○       │
@@ -75,7 +75,7 @@ Cần một thuật toán hiểu cụm là **"vùng điểm nối liền nhau"**
 
 ### 2.3. Ba loại điểm
 
-```
+```text
                  eps
               ╭──────╮
       ● ─ ─ ─ │  ★   │       ★ ĐIỂM LÕI (core): có ≥ min_samples hàng xóm trong bán kính eps
@@ -121,7 +121,7 @@ print(d1.core_sample_indices_)     # vị trí các điểm lõi
 
 **Kết quả mẫu:**
 
-```
+```text
 [ 0  0  0  0  1  1  1 -1]
 [1 2 5]
 ```
@@ -141,7 +141,7 @@ print("Các nhãn:", sorted(set(db.labels_)),
 
 **Kết quả mẫu:**
 
-```
+```text
 Các nhãn: [0, 1] | ARI: 1.0 | số điểm nhiễu: 0
 ```
 
@@ -158,7 +158,7 @@ for eps in [0.05, 0.1, 0.2, 0.3, 0.5]:
 
 **Kết quả mẫu:**
 
-```
+```text
 eps = 0.05: số cụm = 3 | số điểm nhiễu = 282
 eps = 0.1: số cụm = 11 | số điểm nhiễu = 47
 eps = 0.2: số cụm = 2 | số điểm nhiễu = 0
@@ -195,13 +195,13 @@ plt.show()
 
 **Kết quả mẫu:**
 
-```
+```text
 [0.089 0.139 0.159 0.186]
 ```
 
 **Bạn sẽ thấy:** đường cong đi lên chậm rồi **cong vút lên** ở cuối. 99% số điểm có hàng xóm thứ 5 trong vòng 0,186 → chọn eps khoảng **0,15–0,2**, khớp với kết quả thử ở mục 3.
 
-```
+```text
  khoảng cách ▲
              │                              ╱  ← vùng điểm thưa / nhiễu
              │                           __╱
@@ -235,7 +235,7 @@ for eps_km, ms in [(5, 30), (10, 50)]:
 
 **Kết quả mẫu:**
 
-```
+```text
 eps = 5 km, min_samples = 30: số cụm = 42 | nhiễu = 3442 (21.3%)
 eps = 10 km, min_samples = 50: số cụm = 21 | nhiễu = 2796 (17.3%)
 ```
@@ -252,7 +252,7 @@ print(thong_ke.sort_values("so_khu", ascending=False).head(8))
 
 **Kết quả mẫu:**
 
-```
+```text
      so_khu  vi_do  kinh_do  gia_tb
 cum                                
  7     5531  33.98  -118.15  221.54

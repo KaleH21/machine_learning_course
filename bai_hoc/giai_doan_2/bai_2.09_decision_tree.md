@@ -22,7 +22,7 @@ Một người nghĩ trong đầu một món trong danh sách: **Phở, Bún ch�
 
 Hai người chơi:
 
-```
+```text
  Người chơi A                          Người chơi B
  "Có phải Phở không?"     Không         "Có phải món ngọt không?"   Không
  "Có phải Bún chả không?" Không         "Có nước dùng không?"       Không
@@ -39,7 +39,7 @@ Người chơi B thắng vì **mỗi câu hỏi chia đôi số khả năng**. C
 
 ## 2. Cấu tạo một cây
 
-```
+```text
                     ┌──────────────────────────────┐
                     │ Tài khoản thanh toán?         │  ← NÚT GỐC (root): câu hỏi đầu tiên
                     │ "không có tài khoản"?         │
@@ -71,7 +71,7 @@ Người chơi B thắng vì **mỗi câu hỏi chia đôi số khả năng**. C
 - **Gini impurity (Độ vẩn đục Gini):** Đo mức độ **lẫn lộn** các lớp trong một nhóm. 0 = **thuần khiết** (chỉ có một lớp). Càng lớn càng lẫn lộn.
 - **Ví dụ đời thực:** Một rổ toàn táo: Gini = 0. Một rổ nửa táo nửa cam: lẫn lộn nhất.
 
-```
+```text
   Gini = 1 − (p₁² + p₂² + ... + pₖ²)
 ```
 
@@ -97,7 +97,7 @@ print(round(gini([0.5, 0.5]), 3), round(gini([0.9, 0.1]), 3), gini([1.0]))
 
 **Kết quả mẫu:**
 
-```
+```text
 0.5 0.18 0.0
 ```
 
@@ -124,7 +124,7 @@ print(credit.groupby(khong_tk)["vo_no"].agg(["count", "sum", "mean"]).round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
                  count  sum   mean
 checking_status                   
 False              606  254  0.419
@@ -139,7 +139,7 @@ True               394   46  0.117
 
 **Gini sau khi chia** (trung bình có trọng số theo số khách):
 
-```
+```text
   (394/1000) × 0,206 + (606/1000) × 0,487 = 0,081 + 0,295 = 0,376
 ```
 
@@ -166,7 +166,7 @@ Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42, stra
 
 **Kết quả mẫu:**
 
-```
+```text
 (1000, 48)
 ```
 
@@ -181,7 +181,7 @@ print(export_text(t3, feature_names=list(X.columns), show_weights=True))   # in 
 
 **Kết quả mẫu:**
 
-```
+```text
 |--- checking_status_no checking <= 0.50
 |   |--- duration <= 11.50
 |   |   |--- purpose_education <= 0.50
@@ -225,7 +225,7 @@ print(quan_trong[quan_trong > 0].sort_values(ascending=False).round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 checking_status_no checking    0.528
 duration                       0.152
 savings_status_<100            0.101
@@ -254,7 +254,7 @@ for d in [1, 2, 3, 5, 8, None]:          # None: không giới hạn độ sâu
 
 **Kết quả mẫu:**
 
-```
+```text
 max_depth =    1: số lá =   2 | acc train = 0.700 | acc test = 0.700 | AUC test = 0.683
 max_depth =    2: số lá =   4 | acc train = 0.700 | acc test = 0.700 | AUC test = 0.711
 max_depth =    3: số lá =   8 | acc train = 0.723 | acc test = 0.680 | AUC test = 0.689
@@ -286,7 +286,7 @@ print(tl.get_n_leaves(), round(tl.score(Xtr, ytr), 3), round(tl.score(Xte, yte),
 
 **Kết quả mẫu:**
 
-```
+```text
 29 0.78 0.705 0.696
 ```
 
@@ -310,7 +310,7 @@ print(export_text(r, feature_names=["thu_nhap"]))
 
 **Kết quả mẫu:**
 
-```
+```text
 |--- thu_nhap <= 4.11
 |   |--- thu_nhap <= 2.59
 |   |   |--- value: [120.82]
@@ -325,7 +325,7 @@ print(export_text(r, feature_names=["thu_nhap"]))
 
 Mỗi lá dự đoán **giá trung bình** của các khu trong lá đó. Kết quả là một đường **bậc thang**, không phải đường thẳng:
 
-```
+```text
  Giá ▲                          ┌──────── 322
      │                 ┌────────┘ 233
      │        ┌────────┘ 180
@@ -350,7 +350,7 @@ for d in [3, 6, 10, 15, None]:
 
 **Kết quả mẫu:**
 
-```
+```text
 max_depth =    3: R² train = 0.521 | R² test = 0.494 | MAE test = 51.2
 max_depth =    6: R² train = 0.666 | R² test = 0.613 | MAE test = 43.2
 max_depth =   10: R² train = 0.837 | R² test = 0.665 | MAE test = 37.9

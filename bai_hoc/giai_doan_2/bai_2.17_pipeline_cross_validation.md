@@ -33,7 +33,7 @@ print("Độ chính xác:", round(cross_val_score(LogisticRegression(max_iter=10
 
 **Kết quả mẫu:**
 
-```
+```text
 Độ chính xác: 0.87
 ```
 
@@ -58,7 +58,7 @@ print("Độ chính xác thật:", round(cross_val_score(dung, X_gen, y_benh, cv
 
 **Kết quả mẫu:**
 
-```
+```text
 Độ chính xác thật: 0.48
 ```
 
@@ -73,7 +73,7 @@ print("Độ chính xác thật:", round(cross_val_score(dung, X_gen, y_benh, cv
 - **Pipeline (Đường ống):** Nối nhiều bước xử lý và mô hình thành **một đối tượng duy nhất**, có `fit` và `predict` như một mô hình bình thường.
 - **Ví dụ đời thực:** Dây chuyền rửa xe tự động: xịt nước → bọt xà phòng → chà → xả → sấy. Xe vào đầu này, ra đầu kia. Không ai quên bước nào, không bước nào bị đảo thứ tự.
 
-```
+```text
                          Pipeline
    X ──► [ Điền thiếu ] ──► [ Chuẩn hóa ] ──► [ One-hot ] ──► [ Mô hình ] ──► dự đoán
           (fit trên train)  (fit trên train)  (fit trên train)  (fit trên train)
@@ -130,7 +130,7 @@ print("AUC test:", round(roc_auc_score(yte, mh.predict_proba(Xte)[:, 1]), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 7 13 ['duration', 'credit_amount', 'installment_commitment', 'residence_since', 'age', 'existing_credits', 'num_dependents']
 AUC test: 0.804
 ```
@@ -144,7 +144,7 @@ print(mh.named_steps["tien_xu_ly"].get_feature_names_out()[:5].tolist())    # t�
 
 **Kết quả mẫu:**
 
-```
+```text
 (2, 61)
 ['so__duration', 'so__credit_amount', 'so__installment_commitment', 'so__residence_since', 'so__age']
 ```
@@ -163,7 +163,7 @@ print(mh.predict_proba(kh_moi).round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 [[0.758 0.242]]
 ```
 
@@ -188,7 +188,7 @@ for seed in [1, 2, 3]:
 
 **Kết quả mẫu:**
 
-```
+```text
 seed 1 → AUC test: 0.81
 seed 2 → AUC test: 0.776
 seed 3 → AUC test: 0.789
@@ -201,7 +201,7 @@ AUC dao động từ 0,776 đến 0,81 **chỉ vì may rủi** của việc chia
 - **Định nghĩa:** Chia dữ liệu train thành **K phần (fold)** bằng nhau. Lần lượt dùng **mỗi phần làm validation một lần**, K−1 phần còn lại để huấn luyện. Được K điểm số → lấy **trung bình** và **độ lệch chuẩn**.
 - **Ví dụ đời thực:** Thay vì chấm năng lực học sinh qua **một** đề thi, cho làm **5 đề** khác nhau rồi lấy điểm trung bình.
 
-```
+```text
  5-Fold Cross-validation:
  Lần 1: [VAL ] [train] [train] [train] [train]  → điểm 1
  Lần 2: [train] [VAL ] [train] [train] [train]  → điểm 2
@@ -223,7 +223,7 @@ print(diem.round(3), "→", round(diem.mean(), 3), "±", round(diem.std(), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 [0.808 0.831 0.758 0.676 0.779] → 0.771 ± 0.053
 ```
 
@@ -242,7 +242,7 @@ print({k: round(v.mean(), 3) for k, v in kq.items() if "time" not in k})
 
 **Kết quả mẫu:**
 
-```
+```text
 {'test_roc_auc': 0.771, 'train_roc_auc': 0.84, 'test_accuracy': 0.738, 'train_accuracy': 0.79, 'test_recall': 0.433, 'train_recall': 0.522}
 ```
 
@@ -268,7 +268,7 @@ for ten, m in cac_mh.items():
 
 **Kết quả mẫu:**
 
-```
+```text
 Logistic     : AUC CV = 0.771 ± 0.053 | từng phần: [0.808 0.831 0.758 0.676 0.779]
 RandomForest : AUC CV = 0.791 ± 0.032 | từng phần: [0.832 0.801 0.775 0.737 0.809]
 LightGBM     : AUC CV = 0.783 ± 0.034 | từng phần: [0.823 0.794 0.779 0.722 0.797]
@@ -298,7 +298,7 @@ for ten, cach_chia in [("cv=5 (không xáo)", 5), ("KFold có xáo", KFold(5, sh
 
 **Kết quả mẫu:**
 
-```
+```text
 cv=5 (không xáo) : [-0.074  0.602  0.585  0.574  0.577] → 0.453
 KFold có xáo     : [0.816 0.824 0.807 0.827 0.81 ] → 0.817
 ```
@@ -331,7 +331,7 @@ print(mh_tai_lai.predict_proba(Xte[:2]).round(3))   # dùng ngay với dữ li�
 
 **Kết quả mẫu:**
 
-```
+```text
 [[0.773 0.227]
  [0.899 0.101]]
 ```
@@ -344,7 +344,7 @@ File chỉ khoảng 8 KB. Ứng dụng web chỉ cần tải file này và gọi
 
 ## 7. Quy trình chuẩn từ nay về sau
 
-```
+```text
  1. Chia train / test (test cất vào "két sắt")
  2. Viết hàm tạo đặc trưng không-học (tỉ lệ, log...) → áp dụng cho cả hai
  3. Dựng Pipeline: ColumnTransformer (tiền xử lý) + mô hình

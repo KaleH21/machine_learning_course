@@ -35,7 +35,7 @@ Nếu ngay từ đầu chị viết **một hàm** `tinh_tien()` và gọi nó 4
 
 Hàm giống **máy xay sinh tố**: bỏ nguyên liệu vào (tham số), bấm nút, nhận ra ly sinh tố (giá trị trả về). Bạn không cần biết bên trong máy hoạt động thế nào mỗi lần dùng.
 
-```
+```text
  giá, số lượng, giảm giá  ──►  [ tinh_tien() ]  ──►  số tiền phải trả
      (tham số / input)           (thân hàm)          (return / output)
 ```
@@ -54,7 +54,7 @@ print(tinh_tien(55000, 2, giam_gia=0.1))   # truyền theo tên: rõ ràng, dễ
 
 **Kết quả mẫu:**
 
-```
+```text
 110000.0
 99000.0
 ```
@@ -80,7 +80,7 @@ print(nho_nhat, lon_nhat, trung_binh)
 
 **Kết quả mẫu:**
 
-```
+```text
 20000 55000 40000.0
 ```
 
@@ -93,7 +93,7 @@ Bạn sẽ gặp mẫu này mãi: `X_train, X_test, y_train, y_test = train_test
 - **Định nghĩa:** Một hàm ngắn viết trong 1 dòng, thường dùng một lần rồi bỏ.
 - **Ví dụ đời thực:** Như tờ giấy nhớ viết vội "sắp theo giá", so với một cuốn sổ tay (hàm `def` đầy đủ).
 
-```
+```text
 lambda m: m["gia"]
        │   └─ trả về cái gì
        └─ nhận vào cái gì
@@ -117,7 +117,7 @@ print([m["ten"] for m in xep_theo_sao])
 
 **Kết quả mẫu:**
 
-```
+```text
 ['Bánh mì', 'Bún chả', 'Phở bò']
 ['Bánh mì', 'Phở bò', 'Bún chả']
 ```
@@ -160,7 +160,7 @@ print([phan_loai_gia(g) for g in [20000, 45000, 250000]])   # ['Rẻ', 'Vừa', 
   - **Attribute (Thuộc tính):** dữ liệu nó mang theo (tên, giá).
   - **Method (Phương thức):** việc nó làm được (tính điểm đáng mua).
 
-```
+```text
         Class MonAn (bản thiết kế)
         ┌──────────────────────────┐
         │ thuộc tính: ten, gia,    │
@@ -199,7 +199,7 @@ print(pho.diem_dang_mua(), banh_mi.diem_dang_mua())   # gọi phương thức b�
 
 **Kết quả mẫu:**
 
-```
+```text
 MonAn(Phở bò, 55,000đ, 4.7★)
 0.85 2.4
 ```
@@ -210,7 +210,7 @@ Kiểm tra bằng tay: Phở bò 4,7 ÷ (55.000 ÷ 10.000) = 4,7 ÷ 5,5 ≈ **0,
 
 Mọi mô hình trong Scikit-learn đều theo khuôn:
 
-```
+```text
 mo_hinh = TenMoHinh()        # 1. tạo object
 mo_hinh.fit(du_lieu)         # 2. học từ dữ liệu → lưu "kiến thức" vào thuộc tính
 mo_hinh.predict(du_lieu_moi) # 3. dùng kiến thức đã học để dự đoán
@@ -241,7 +241,7 @@ print(bo.predict([30000, 70000]))
 
 **Kết quả mẫu:**
 
-```
+```text
 Giá trung bình học được: 40000.0
 ['Rẻ', 'Đắt']
 ```
@@ -272,7 +272,7 @@ print(ds)
 
 **Kết quả mẫu:**
 
-```
+```text
 [{'ten': 'Phở bò', 'gia': 55000}, {'ten': 'Bún chả', 'gia': 45000}, {'ten': 'Bánh mì', 'gia': 20000}]
 ```
 
@@ -306,7 +306,7 @@ print(doc_lai[0]["ten"], type(doc_lai))
 
 **Kết quả mẫu:**
 
-```
+```text
 Phở bò <class 'list'>
 ```
 
@@ -333,7 +333,7 @@ print([doc_gia(s) for s in ["55000", "45k", "20000"]])
 
 **Kết quả mẫu:**
 
-```
+```text
   Không đọc được giá: '45k'
 [55000, None, 20000]
 ```

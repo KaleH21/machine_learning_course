@@ -30,7 +30,7 @@ mo_hinh.predict(X_test_so)                               # ❌ lỗi ở đây
 
 Thông báo lỗi (rút gọn):
 
-```
+```text
 ValueError: X has 3590 features, but MultinomialNB is expecting 7668 features as input.
 ```
 
@@ -55,7 +55,7 @@ print(sms.head(3).to_string())
 
 **Kết quả mẫu:**
 
-```
+```text
 (5572, 2)
 {'ham': 0.866, 'spam': 0.134}
    nhan                                                                                                                                                          tin
@@ -77,7 +77,7 @@ print(sms.head(3).to_string())
 - **Bag of Words (Túi từ):** Biểu diễn mỗi văn bản bằng **số lần xuất hiện của từng từ**, bỏ qua thứ tự từ. (Sẽ học kỹ ở bài NLP1.3.)
 - **Ví dụ đời thực:** Đổ hết chữ trong một lá thư vào cái túi, xóc đều, rồi đếm: "free" 2 lần, "prize" 1 lần... Mất thứ tự, nhưng vẫn đoán được đó là thư quảng cáo.
 
-```
+```text
  "free prize now"        ──►  call free lunch me meet money now prize tomorrow win
  "free free money"       ──►   0    1    0    0   0    0    1    1      0      0
                                0    2    0    0   0    1    0    0      0      0
@@ -103,7 +103,7 @@ print(Xtr.shape, Xtr.nnz, round(Xtr.nnz / (Xtr.shape[0] * Xtr.shape[1]) * 100, 3
 
 **Kết quả mẫu:**
 
-```
+```text
 (4457, 7668) 58930 0.172 %
 ```
 
@@ -118,7 +118,7 @@ print(Xtr.shape, Xtr.nnz, round(Xtr.nnz / (Xtr.shape[0] * Xtr.shape[1]) * 100, 3
 
 Từ bài 1.10, định lý Bayes:
 
-```
+```text
                       P(tin nhắn | spam) × P(spam)
   P(spam | tin nhắn) = ─────────────────────────────
                              P(tin nhắn)
@@ -131,7 +131,7 @@ Từ bài 1.10, định lý Bayes:
 
 **Naive (Ngây thơ):** giả định các từ xuất hiện **độc lập** với nhau khi đã biết lớp. Khi đó:
 
-```
+```text
   P(tin nhắn | spam) ≈ P(từ₁ | spam) × P(từ₂ | spam) × ... × P(từₙ | spam)
 ```
 
@@ -139,7 +139,7 @@ Mỗi P(từ | spam) thì dễ tính: đếm xem từ đó chiếm bao nhiêu ph
 
 **Vì sao "ngây thơ"?** Thật ra các từ **không** độc lập: thấy "free" thì khả năng gặp "prize" cao hơn. Giả định này sai, nhưng mô hình vẫn hoạt động **rất tốt** cho văn bản. Vì ta chỉ cần biết lớp nào có điểm **cao hơn**, không cần xác suất chính xác tuyệt đối.
 
-```
+```text
  So sánh hai "điểm":
    Điểm spam = P(spam) × P(từ₁|spam) × P(từ₂|spam) × ...
    Điểm ham  = P(ham)  × P(từ₁|ham)  × P(từ₂|ham)  × ...
@@ -152,7 +152,7 @@ Mỗi P(từ | spam) thì dễ tính: đếm xem từ đó chiếm bao nhiêu ph
 
 **Cách chữa:** cộng thêm α (thường là 1) vào mọi số đếm, như thể mỗi từ đã xuất hiện thêm α lần.
 
-```
+```text
                      số lần từ xuất hiện trong spam + α
   P(từ | spam) = ───────────────────────────────────────────
                   tổng số từ trong spam + α × kích thước từ vựng
@@ -205,7 +205,7 @@ print(m.predict_proba(cv.transform(["free prize tomorrow"])).round(4), m.classes
 
 **Kết quả mẫu:**
 
-```
+```text
 ['call' 'free' 'lunch' 'me' 'meet' 'money' 'now' 'prize' 'tomorrow' 'win']
 [[0 1 0 0 0 0 1 1 0 0]
  [0 2 0 0 0 1 0 0 0 0]
@@ -238,7 +238,7 @@ print(classification_report(y_te, d, digits=3))
 
 **Kết quả mẫu:**
 
-```
+```text
 0.9874
 [[964   2]
  [ 12 137]]
@@ -271,7 +271,7 @@ print(nb.predict_proba(vec.transform(moi)).round(4))      # cột 0: ham, cột 
 
 **Kết quả mẫu:**
 
-```
+```text
 ['spam' 'ham' 'spam']
 [[0.     1.    ]
  [1.     0.    ]
@@ -292,7 +292,7 @@ print(a.shape, b.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 (4457, 7668) (1115, 3590)
 ```
 
@@ -309,7 +309,7 @@ print("Đặc trưng của ham: ", tu[np.argsort(chenh)[:10]])
 
 **Kết quả mẫu:**
 
-```
+```text
 Đặc trưng của spam: ['claim' 'prize' '150p' 'tone' '18' 'cs' '500' 'guaranteed' '1000' 'uk'
  'landline' '150ppm']
 Đặc trưng của ham:  ['gt' 'lt' 'he' 'da' 'lor' 'she' 'later' 'amp' 'll' 'ask']
@@ -328,7 +328,7 @@ for a in [0.01, 0.1, 1.0, 5.0]:
 
 **Kết quả mẫu:**
 
-```
+```text
 0.01 0.9874
 0.1 0.9883
 1.0 0.9874

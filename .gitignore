@@ -46,3 +46,5 @@ video/remotion/public/**/audio/
 Thumbs.db
 .vscode/
 .idea/
+
+.codex

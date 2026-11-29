@@ -21,7 +21,7 @@
 
 Bạn nhận được file dữ liệu rao bán căn hộ TP.HCM do 3 nhân viên nhập tay. Hãy tìm **ít nhất 8 vấn đề** trước khi đọc tiếp.
 
-```
+```text
           quan  dien_tich  phong_ngu huong noi_that         gia
 0       Quận 1       50.0        2.0  Đông   Đầy đủ      6.5 tỷ
 1   Bình Thạnh       65.0        2.0   Nam   Cơ bản      4,2 tỷ
@@ -89,7 +89,7 @@ print(df["quan"].unique())    # xem mọi giá trị khác nhau của một cộ
 
 **Kết quả mẫu:**
 
-```
+```text
 quan          object
 dien_tich    float64
 phong_ngu    float64
@@ -124,7 +124,7 @@ print(df.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 (11, 6)
 ```
 
@@ -148,7 +148,7 @@ df["huong"] = df["huong"].replace("N/A", np.nan)  # biến "N/A" thành ô trố
 
 **Kết quả mẫu:**
 
-```
+```text
 quan
 Gò Vấp        3
 Quận 1        2
@@ -182,7 +182,7 @@ df = df.drop(columns="gia")                        # bỏ cột chữ cũ
 
 **Kết quả mẫu:**
 
-```
+```text
            gia  gia_ty
 0       6.5 tỷ     6.5
 1       4,2 tỷ     4.2
@@ -206,7 +206,7 @@ print(df.isna().sum())
 
 **Kết quả mẫu:**
 
-```
+```text
 quan         0
 dien_tich    1
 phong_ngu    2
@@ -229,7 +229,7 @@ Giờ thì mọi ô thiếu (kể cả trá hình) đã lộ diện.
 
 ### 5.2. Ba lựa chọn
 
-```
+```text
                      Ô bị thiếu ở đâu?
                             │
           ┌─────────────────┴──────────────────┐
@@ -277,7 +277,7 @@ print(df)
 
 **Kết quả mẫu:**
 
-```
+```text
 (10, 6)
 Trung vị diện tích: 65.0 | Trung bình: 612.8
 Hướng phổ biến nhất: Nam
@@ -313,7 +313,7 @@ Hướng phổ biến nhất: Nam
 
 **Công thức:**
 
-```
+```text
 IQR = Q3 − Q1
 Khoảng hợp lệ = [ Q1 − 1.5 × IQR ,  Q3 + 1.5 × IQR ]
 ```
@@ -327,7 +327,7 @@ Khoảng hợp lệ = [ Q1 − 1.5 × IQR ,  Q3 + 1.5 × IQR ]
 
 **Trực giác:**
 
-```
+```text
         Q1−1.5·IQR    Q1        Q3      Q3+1.5·IQR
   ──────────┼─────────┼═════════┼──────────┼──────────────  •  ← outlier
             │         │◄─ IQR ─►│          │
@@ -352,7 +352,7 @@ print(df[(df["dien_tich"] < duoi) | (df["dien_tich"] > tren)])   # in các dòng
 
 **Kết quả mẫu:**
 
-```
+```text
 Q1=56.25, Q3=77.5, IQR=21.25, khoảng hợp lệ: [24.375, 109.375]
      quan  dien_tich  phong_ngu huong noi_that  gia_ty  dien_tich_thieu
 6  Quận 7     5000.0        3.0  Đông   Đầy đủ     5.6                0
@@ -362,7 +362,7 @@ Q1=56.25, Q3=77.5, IQR=21.25, khoảng hợp lệ: [24.375, 109.375]
 
 **Z-score** đo một giá trị cách trung bình bao nhiêu "độ lệch chuẩn". Quy tắc phổ biến: |z| > 3 là outlier.
 
-```
+```text
 z = (x − trung bình) / độ lệch chuẩn
 ```
 
@@ -373,7 +373,7 @@ print(z.round(2).tolist())
 
 **Kết quả mẫu:**
 
-```
+```text
 [-0.33, -0.32, -0.31, -0.32, -0.33, -0.32, 2.85, -0.32, -0.3, -0.31]
 ```
 
@@ -398,7 +398,7 @@ print(df.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 (9, 7)
 ```
 
@@ -423,7 +423,7 @@ print(df[["noi_that", "noi_that_ma"]].head(4))
 
 **Kết quả mẫu:**
 
-```
+```text
   noi_that  noi_that_ma
 0   Đầy đủ            2
 1   Cơ bản            1
@@ -438,7 +438,7 @@ print(df[["noi_that", "noi_that_ma"]].head(4))
 
 **Vì sao không gán Quận 1 = 1, Bình Thạnh = 2, Quận 7 = 3...?** Vì mô hình sẽ hiểu "Quận 7 = 3 × Quận 1" hoặc "Bình Thạnh nằm giữa Quận 1 và Quận 7". Hoàn toàn vô nghĩa!
 
-```
+```text
   quan                 quan_Bình Thạnh  quan_Gò Vấp  quan_Quận 1  quan_Quận 7  quan_Thủ Đức
   Quận 1       ──►           0              0            1            0             0
   Bình Thạnh   ──►           1              0            0            0             0
@@ -454,7 +454,7 @@ print(df_onehot.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
    quan_Bình Thạnh  quan_Gò Vấp  quan_Quận 1  quan_Quận 7  quan_Thủ Đức
 0                0            0            1            0             0
 1                1            0            0            0             0
@@ -477,7 +477,7 @@ print(df_onehot.shape)
 
 ## 8. Quy trình làm sạch tổng hợp
 
-```
+```text
 1. Khám       → dtypes, isna().sum(), duplicated(), unique(), describe()
 2. Trùng lặp  → drop_duplicates()
 3. Chuẩn hóa  → .str.strip(), .str.title(), replace(): gom các cách viết khác nhau
@@ -541,7 +541,7 @@ print(kh)
 
 **Kết quả:**
 
-```
+```text
    tuoi  tra_no_dung_han  thu_nhap_tr  gioi_tinh_nu  nghe_nghiep_Kinh doanh  nghe_nghiep_Tự do  nghe_nghiep_Văn phòng
 0  25.0                1         15.0             0                       0                  0                      1
 1  34.0                1         22.0             1                       1                  0                      0

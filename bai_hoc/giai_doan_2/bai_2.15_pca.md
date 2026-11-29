@@ -20,7 +20,7 @@
 
 Bạn muốn chụp **một tấm ảnh** (2 chiều) để người xem nhận ra một **vật thể 3 chiều**: chiếc ấm trà.
 
-```
+```text
    Chụp từ trên xuống         Chụp thẳng từ đầu vòi        Chụp ngang thân ấm
          ╭───╮                        ╭─╮                    ╭──╮
         (  ●  )                      (   )               ╭──(    )──╮
@@ -71,7 +71,7 @@ print(hs.corr().round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
        toan     ly
 toan  1.000  0.981
 ly    0.981  1.000
@@ -81,7 +81,7 @@ Tương quan 0,981 (bài 1.7): hai cột gần như "nói cùng một điều": 
 
 ### 3.2. Trực giác
 
-```
+```text
   Lý ▲                         PC1 ↗ (hướng "giỏi tự nhiên")
    9 ┤                  ●   ╱
    8 ┤               ●   ╱
@@ -105,7 +105,7 @@ print(p.transform(hs).round(2))          # tọa độ của 6 học sinh trên 
 
 **Kết quả mẫu:**
 
-```
+```text
 [[ 0.74   0.672]
  [-0.672  0.74 ]]
 [0.9905 0.0095]
@@ -136,7 +136,7 @@ print(np.column_stack([hs.values, khoi_phuc.round(2)]))  # [Toán, Lý gốc | T
 
 **Kết quả mẫu:**
 
-```
+```text
 [[9.   8.5  8.87 8.64]
  [8.   8.   8.08 7.92]
  [6.   6.5  6.23 6.24]
@@ -176,7 +176,7 @@ print(pd.Series(p_raw.components_[0], index=bc.data.columns).sort_values(key=abs
 
 **Kết quả mẫu:**
 
-```
+```text
 [0.982  0.0162]
 worst area    0.852
 mean area     0.517
@@ -199,7 +199,7 @@ print("Số PC cần để đạt 80%, 90%, 95%, 99%:",
 
 **Kết quả mẫu:**
 
-```
+```text
 [0.443 0.19  0.094 0.066 0.055] | 2 PC đầu: 0.632
 Số PC cần để đạt 80%, 90%, 95%, 99%: [5, 7, 10, 17]
 ```
@@ -216,7 +216,7 @@ print(pc1.sort_values(key=abs, ascending=False).head(5).round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 mean concave points     0.261
 mean concavity          0.258
 worst concave points    0.251
@@ -261,7 +261,7 @@ for k in [1, 2, 5, 10, 30]:
 
 **Kết quả mẫu:**
 
-```
+```text
  1 thành phần: acc test = 0.909
  2 thành phần: acc test = 0.944
  5 thành phần: acc test = 0.965
@@ -301,7 +301,7 @@ plt.show()
 
 **Kết quả mẫu:**
 
-```
+```text
 (1797, 64)
 Số PC cần để đạt 50%, 80%, 90%, 95%: [5, 13, 21, 29]
 29

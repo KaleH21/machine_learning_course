@@ -32,7 +32,7 @@ Chị Lan mỉm cười: hai nhiệm vụ này thuộc hai "thế giới" khác 
 - **Định nghĩa:** Học từ dữ liệu **có nhãn** (có đáp án), để dự đoán nhãn cho dữ liệu mới.
 - **Ví dụ đời thực:** Học sinh luyện đề có đáp án.
 
-```
+```text
  Dữ liệu đặc trưng X          Nhãn y (đáp án)
  [tuổi, thu nhập, nợ...]  →   trả đúng hạn / không
            │                         │
@@ -69,7 +69,7 @@ Hai dạng (đã gặp ở bài 0.1):
 
 ## 3. Quy trình 7 bước của một dự án ML
 
-```
+```text
  ① Xác định bài toán ─► ② Thu thập dữ liệu ─► ③ EDA & làm sạch
                                                      │
  ⑦ Triển khai & theo dõi ◄─ ⑥ Đánh giá trên test ◄─ ④ Chia train/val/test
@@ -106,7 +106,7 @@ Hai dạng (đã gặp ở bài 0.1):
 | **Transformer (Bộ biến đổi)** | `fit(X)` → `transform(X)` | `StandardScaler`, `OneHotEncoder` | Bài 1.11 |
 | **Đánh giá** | Hàm `metric(y_that, y_du_doan)` | `mean_absolute_error`, `accuracy_score` | Bài 2.3, 2.5 |
 
-```
+```text
    mo_hinh = TenMoHinh(tham_so=...)   # 1. Tạo (chọn thuật toán + cấu hình)
    mo_hinh.fit(X_train, y_train)      # 2. Học từ dữ liệu huấn luyện
    y_du_doan = mo_hinh.predict(X_test)# 3. Dự đoán trên dữ liệu mới
@@ -151,7 +151,7 @@ print(df.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 (16186, 13)
 ```
 
@@ -173,7 +173,7 @@ print(X_train.shape, X_test.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 (12948, 4) (3238, 4)
 ```
 
@@ -194,7 +194,7 @@ print("Mốc:", round(mean_absolute_error(y_test, moc.predict(X_test)), 1))
 
 **Kết quả mẫu:**
 
-```
+```text
 Mốc: 77.6
 ```
 
@@ -215,7 +215,7 @@ print("Điểm R²:", round(mo_hinh.score(X_test, y_test), 3))      # 4. chấm 
 
 **Kết quả mẫu:**
 
-```
+```text
 [ 78.9 133.  208.2] [ 52.6 178.4 212.5]
 Linear Regression: 50.4
 Điểm R²: 0.513
@@ -243,7 +243,7 @@ print(df.groupby(nhom)[["vi_do", "kinh_do", "gia_nha"]].mean().round(1))
 
 **Kết quả mẫu:**
 
-```
+```text
 [8628, 6081, 1477]
    vi_do  kinh_do  gia_nha
 0   33.8   -117.9    204.2

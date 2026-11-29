@@ -19,7 +19,7 @@
 
 Có 4 bộ dữ liệu A, B, C, D, mỗi bộ có 11 điểm (x, y). Bạn tính thống kê và được:
 
-```
+```text
 A  TB x = 9.0 | TB y = 7.5 | ĐLC y = 2.03 | tương quan = 0.816
 B  TB x = 9.0 | TB y = 7.5 | ĐLC y = 2.03 | tương quan = 0.816
 C  TB x = 9.0 | TB y = 7.5 | ĐLC y = 2.03 | tương quan = 0.816
@@ -54,7 +54,7 @@ plt.show()
 
 **Bạn sẽ thấy 4 hình hoàn toàn khác nhau:**
 
-```
+```text
   Bộ A              Bộ B              Bộ C              Bộ D
   y│      •  •      y│    • • •       y│          •     y│             •
    │   • •  •        │  •       •      │               │
@@ -84,7 +84,7 @@ plt.show()
 
 ### 2.3. Cấu tạo một biểu đồ Matplotlib
 
-```
+```text
 ┌─────────────── Figure (cả tờ giấy) ───────────────┐
 │  ┌────────── Axes (một ô biểu đồ) ─────────────┐  │
 │  │              Title (tiêu đề)                │  │
@@ -160,7 +160,7 @@ plt.show()
 
 **Bạn sẽ thấy:**
 
-```
+```text
 Số khu
   │                                                       █  ← cột đột biến
   │        ▄█▄ █                                          █     ở 500.000!
@@ -191,7 +191,7 @@ plt.show()
 
 **Bạn sẽ thấy:**
 
-```
+```text
 Giá │ ••••••••••••••••••••••••••••••••••••••  ← "trần" 500.000
     │           ⁘⁘⁘⁘⁘•  •
     │        ⁘⁘⁘⁘⁘⁘⁘•    •
@@ -223,7 +223,7 @@ plt.show()
 
 **Kết quả mẫu:**
 
-```
+```text
 tuoi_nha
 (0, 10]     200928.0
 (10, 20]    191312.0
@@ -274,7 +274,7 @@ Chỉ 1 dòng vẽ, Seaborn tự lo màu sắc, chú thích (legend), tên trụ
 - **Định nghĩa:** Tóm tắt phân bố bằng 5 con số: nhỏ nhất, phân vị 25%, trung vị, phân vị 75%, lớn nhất. Điểm nằm quá xa được vẽ riêng là outlier.
 - **Ví dụ đời thực:** So sánh lương của nhân viên giữa các phòng ban chỉ bằng một hình.
 
-```
+```text
         outlier →   •
                     •
                   ──┬──   ← "râu" trên (giá trị lớn nhất không tính outlier)
@@ -298,7 +298,7 @@ print(df.groupby("loai_nha")["gia_nha"].median())  # kiểm tra trung vị bằn
 
 **Kết quả mẫu:**
 
-```
+```text
 loai_nha
 Cũ     185000.0
 Mới    175000.0
@@ -322,7 +322,7 @@ print(df[cot].corr()["gia_nha"].round(2))
 
 **Kết quả mẫu:**
 
-```
+```text
 tuoi_nha      0.11
 tong_phong    0.13
 dan_so       -0.03
@@ -368,7 +368,7 @@ print("Tuổi nhà TB - LA:", df[la]["tuoi_nha"].mean().round(1),
 
 **Kết quả mẫu:**
 
-```
+```text
 Tuổi nhà TB - LA: 36.8 | SF: 45.0 | Toàn bang: 28.6
 ```
 

@@ -69,7 +69,7 @@ Với người học ML, ta cần giải quyết 3 việc:
 - **Định nghĩa:** Một thư mục riêng chứa Python và các thư viện của **một dự án**, tách biệt với dự án khác.
 - **Ví dụ đời thực:** Mỗi dự án là một chiếc vali riêng. Vali đi biển có đồ bơi. Vali đi công tác có vest. Không lẫn lộn.
 
-```
+```text
 Máy tính của bạn
 ├── du_an_gia_nha/
 │   └── .venv/   → pandas 2.2, scikit-learn 1.5
@@ -136,7 +136,7 @@ print("Tổng 1 đến 100 =", tong)
 
 **Kết quả mẫu** (số phiên bản trên máy bạn có thể khác):
 
-```
+```text
 Xin chào Machine Learning!
 Phiên bản Python: 3.12.12
 Tổng 1 đến 100 = 5050
@@ -164,7 +164,7 @@ plt.show()                                    # hiện biểu đồ
 
 **Kết quả mẫu:**
 
-```
+```text
 Giá nhà trung bình: 3.7 tỷ
 ```
 
@@ -196,7 +196,7 @@ if torch.cuda.is_available():
 
 **Kết quả mẫu khi đã bật GPU:**
 
-```
+```text
 Có GPU không? True
 Tên GPU: Tesla T4
 ```
@@ -215,7 +215,7 @@ drive.mount('/content/drive')       # Colab sẽ hỏi quyền truy cập, bấm
 
 **Kết quả mẫu:**
 
-```
+```text
 Mounted at /content/drive
 ```
 
@@ -256,7 +256,7 @@ pip --version
 
 **Kết quả mẫu:**
 
-```
+```text
 Python 3.12.10
 pip 25.0.1 from C:\Users\<tên bạn>\AppData\Local\Programs\Python\Python312\Lib\site-packages\pip (python 3.12)
 ```
@@ -283,7 +283,7 @@ python -m venv .venv            # tạo môi trường ảo tên ".venv" bên tr
 
 Khi kích hoạt thành công, đầu dòng lệnh có thêm `(.venv)`:
 
-```
+```text
 (.venv) PS C:\hoc_ml>
 ```
 
@@ -309,7 +309,7 @@ python -c "import sklearn; print('scikit-learn', sklearn.__version__)"
 
 **Kết quả mẫu** (phiên bản có thể khác):
 
-```
+```text
 scikit-learn 1.7.2
 ```
 
@@ -379,7 +379,7 @@ git config --global user.email "email@cua-ban.com"
 
 ### 9.2. Bốn lệnh dùng hằng ngày
 
-```
+```text
   Thư mục làm việc ──git add──► Khu chuẩn bị ──git commit──► Lịch sử (kho Git)
    (file bạn sửa)               (chọn file sẽ lưu)           (ảnh chụp đã lưu)
 ```
@@ -395,7 +395,7 @@ git log --oneline                         # xem lịch sử các lần lưu
 
 **Kết quả mẫu của `git log --oneline`:**
 
-```
+```text
 a1b2c3d (HEAD -> master) Bai 0.2: notebook dau tien
 ```
 
@@ -403,7 +403,7 @@ a1b2c3d (HEAD -> master) Bai 0.2: notebook dau tien
 
 Thư mục `.venv` rất nặng và tạo lại được bằng `requirements.txt`. Tạo file tên `.gitignore` trong `C:\hoc_ml` với nội dung:
 
-```
+```text
 .venv/
 .ipynb_checkpoints/
 __pycache__/

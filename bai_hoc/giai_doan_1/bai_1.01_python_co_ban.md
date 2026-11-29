@@ -41,7 +41,7 @@ print(x)
 
 **Kết quả thật:**
 
-```
+```text
 [1, 2, 3, 4]
 3.5 3 1
 34 7
@@ -61,7 +61,7 @@ print(x)
 
 Mọi dự án ML đều đi qua cùng một vòng:
 
-```
+```text
 Đọc dữ liệu → Làm sạch → Biến đổi → Đưa vào mô hình → Đọc kết quả
      │            │           │              │               │
    file        if/else     vòng lặp       list/dict        print
@@ -90,7 +90,7 @@ print(f"{ten_mon} giá {gia:,} đồng, đánh giá {diem_danh_gia} sao")
 
 **Kết quả mẫu:**
 
-```
+```text
 <class 'str'> <class 'int'> <class 'float'> <class 'bool'>
 Phở bò giá 55,000 đồng, đánh giá 4.7 sao
 ```
@@ -108,7 +108,7 @@ Phở bò giá 55,000 đồng, đánh giá 4.7 sao
 
 Python đếm **từ 0**, không phải từ 1. Đếm ngược thì dùng số âm.
 
-```
+```text
 thuc_don =  [ "Phở bò", "Bún chả", "Cơm tấm", "Bánh mì" ]
 index:           0          1          2          3
 index âm:       -4         -3         -2         -1
@@ -127,7 +127,7 @@ print(len(thuc_don), thuc_don)    # len() đếm số phần tử
 
 **Kết quả mẫu:**
 
-```
+```text
 Phở bò
 Bánh mì
 ['Bún chả', 'Cơm tấm']
@@ -167,7 +167,7 @@ print(mon.get("calo", "chưa có dữ liệu"))
 
 **Kết quả mẫu:**
 
-```
+```text
 55000
 {'ten': 'Phở bò', 'gia': 60000, 'danh_gia': 4.7, 'cay': False, 'so_luot_ban': 1200}
 chưa có dữ liệu
@@ -217,7 +217,7 @@ print(set(mon_da_an), len(set(mon_da_an)))  # set: tự loại bỏ phần tử 
 
 **Kết quả mẫu** (thứ tự trong set có thể khác mỗi lần chạy):
 
-```
+```text
 10.77
 {'Bún chả', 'Bánh mì', 'Phở bò'} 3
 ```
@@ -248,7 +248,7 @@ for m in ds_mon:                                   # lần lượt lấy từng 
 
 **Kết quả mẫu:**
 
-```
+```text
 Vượt ngân sách: Phở bò
 Gợi ý: Bún chả
 Tạm được: Cơm tấm
@@ -274,7 +274,7 @@ print("Giá trung bình:", tong / len(ds_mon))
 
 **Kết quả mẫu:**
 
-```
+```text
 1 Phở bò
 2 Bún chả
 3 Cơm tấm
@@ -293,7 +293,7 @@ Giá trung bình: 82000.0
 
 Comprehension giống câu nói tự nhiên:
 
-```
+```text
 [ m["ten"]     for m in ds_mon      if m["gia"] <= ngan_sach ]
   ───┬────     ───────┬───────      ───────────┬───────────
   LẤY CÁI GÌ   TỪ ĐÂU                VỚI ĐIỀU KIỆN GÌ
@@ -316,7 +316,7 @@ print(goi_y)
 
 **Kết quả mẫu:**
 
-```
+```text
 ['Bún chả', 'Cơm tấm', 'Bánh mì']
 ```
 
@@ -334,7 +334,7 @@ print(gia_usd)
 
 **Kết quả mẫu:**
 
-```
+```text
 {'Phở bò': 55000, 'Bún chả': 45000, 'Cơm tấm': 40000, 'Bánh mì': 20000, 'Lẩu thái': 250000}
 [2.2, 1.8, 1.6, 0.8, 10.0]
 ```

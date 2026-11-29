@@ -16,7 +16,7 @@
 
 Phòng Marketing đưa bạn 10 khách hàng: [thu nhập (triệu/tháng), điểm chi tiêu (1–100, càng cao càng chi mạnh)].
 
-```
+```text
  KH1 (20, 15)   KH2 (25, 80)   KH3 (90, 10)   KH4 (55, 50)   KH5 (22, 85)
  KH6 (88, 90)   KH7 (18, 20)   KH8 (92, 15)   KH9 (52, 45)   KH10 (85, 88)
 ```
@@ -29,7 +29,7 @@ Gợi ý: vẽ nhanh lên giấy, trục ngang là thu nhập, trục dọc là 
 
 > Mẹo Notion: chọn tiêu đề "Một lời giải" → `Turn into → Toggle heading 3`.
 
-```
+```text
  Chi tiêu ▲
      100 ┤   KH5 KH2              KH6 KH10       Nhóm "Trẻ chịu chi" | Nhóm "VIP"
          │
@@ -54,7 +54,7 @@ Gợi ý: vẽ nhanh lên giấy, trục ngang là thu nhập, trục dọc là 
 
 ### 2.2. Bốn bước
 
-```
+```text
  ① Chọn ngẫu nhiên K điểm làm tâm ban đầu
  ② GÁN: mỗi điểm về cụm có tâm gần nhất
  ③ CẬP NHẬT: dời mỗi tâm về trung bình các điểm trong cụm
@@ -96,7 +96,7 @@ for vong in range(1, 4):
 
 **Kết quả mẫu:**
 
-```
+```text
 Vòng 1: nhóm = [0, 1, 0, 0, 1, 0] | tâm mới = [[4.75, 5.5], [5.5, 4.0]]
 Vòng 2: nhóm = [1, 1, 1, 0, 0, 0] | tâm mới = [[8.33, 8.0], [1.67, 2.0]]
 Vòng 3: nhóm = [1, 1, 1, 0, 0, 0] | tâm mới = [[8.33, 8.0], [1.67, 2.0]]
@@ -108,7 +108,7 @@ Vòng 3: nhóm = [1, 1, 1, 0, 0, 0] | tâm mới = [[8.33, 8.0], [1.67, 2.0]]
 
 **Inertia (Quán tính)** = tổng bình phương khoảng cách từ mỗi điểm tới tâm cụm của nó. Cả bước gán lẫn bước cập nhật đều **chỉ làm inertia giảm hoặc giữ nguyên**, nên thuật toán chắc chắn dừng.
 
-```
+```text
   Inertia = Σ (khoảng cách từ điểm tới tâm cụm của nó)²
 ```
 
@@ -136,7 +136,7 @@ print(kh.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 (155, 3)
 ```
 
@@ -154,7 +154,7 @@ print(round(km.inertia_, 1))
 
 **Kết quả mẫu:**
 
-```
+```text
 [[53.8 50.3]
  [90.  86.3]
  [22.5 20. ]
@@ -179,7 +179,7 @@ print(chan_dung)
 
 **Kết quả mẫu:**
 
-```
+```text
      thu_nhap  chi_tieu  tuoi  so_kh
 cum                                 
 0        53.8      50.3  41.5     50
@@ -208,7 +208,7 @@ print(km.predict(moi))         # gán về tâm gần nhất
 
 **Kết quả mẫu:**
 
-```
+```text
 [1 3]
 ```
 
@@ -228,7 +228,7 @@ Vẽ inertia theo K. Inertia **luôn giảm** khi K tăng (K = số điểm thì
 
 - **Định nghĩa:** Với mỗi điểm, so sánh a = khoảng cách trung bình tới các điểm **cùng cụm** và b = khoảng cách trung bình tới các điểm của **cụm gần nhất khác**.
 
-```
+```text
           b − a
   s = ─────────────
         max(a, b)
@@ -253,7 +253,7 @@ for k in range(1, 9):
 
 **Kết quả mẫu:**
 
-```
+```text
 k = 1: inertia =  239050.5 | silhouette = nan
 k = 2: inertia =  148168.2 | silhouette = 0.364
 k = 3: inertia =   83182.1 | silhouette = 0.545
@@ -264,7 +264,7 @@ k = 7: inertia =    8253.6 | silhouette = 0.637
 k = 8: inertia =    7468.1 | silhouette = 0.568
 ```
 
-```
+```text
  Inertia ▲
   239k   ┤●
          │  ╲
@@ -302,7 +302,7 @@ print(pd.crosstab(km.labels_, m_dung.labels_))
 
 **Kết quả mẫu:**
 
-```
+```text
 col_0   0   1   2   3   4
 row_0                    
 0      24   0   0  26   0
@@ -334,7 +334,7 @@ for seed in range(4):
 
 **Kết quả mẫu:**
 
-```
+```text
 0 10542.8
 1 53209.6
 2 10542.8

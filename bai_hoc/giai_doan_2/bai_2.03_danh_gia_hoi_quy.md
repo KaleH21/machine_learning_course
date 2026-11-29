@@ -43,7 +43,7 @@ Ký hiệu chung: yᵢ là giá thật, ŷᵢ là giá dự đoán, n là số m
 - **Định nghĩa:** Trung bình độ lớn sai số, không quan tâm sai lên hay sai xuống.
 - **Ví dụ đời thực:** "Trung bình mỗi lần dự đoán, app giao hàng báo lệch giờ đến khoảng 7 phút."
 
-```
+```text
          1   n
   MAE = ───  Σ  |yᵢ − ŷᵢ|
          n  i=1
@@ -54,7 +54,7 @@ Ký hiệu chung: yᵢ là giá thật, ŷᵢ là giá dự đoán, n là số m
 - **Định nghĩa:** Trung bình **bình phương** sai số. Chính là loss của Linear Regression (bài 2.2).
 - **Đơn vị:** bình phương đơn vị gốc (tỷ²), khó hình dung.
 
-```
+```text
          1   n
   MSE = ───  Σ  (yᵢ − ŷᵢ)²
          n  i=1
@@ -64,7 +64,7 @@ Ký hiệu chung: yᵢ là giá thật, ŷᵢ là giá dự đoán, n là số m
 
 - **Định nghĩa:** √MSE. Đưa đơn vị về như gốc (tỷ), nhưng vẫn **phạt nặng lỗi lớn**.
 
-```
+```text
   RMSE = √MSE
 ```
 
@@ -73,7 +73,7 @@ Ký hiệu chung: yᵢ là giá thật, ŷᵢ là giá dự đoán, n là số m
 - **Định nghĩa:** Mô hình giải thích được bao nhiêu phần trăm sự **biến động** của y, so với cách đoán ngây thơ "luôn đoán trung bình".
 - **Ví dụ đời thực:** "Thu nhập giải thích được 40% sự khác biệt giá nhà giữa các khu. 60% còn lại do yếu tố khác."
 
-```
+```text
               SS_res          Σ (yᵢ − ŷᵢ)²       ← tổng bình phương sai số của MÔ HÌNH
   R² = 1 − ─────────  = 1 − ──────────────
               SS_tot          Σ (yᵢ − ȳ)²        ← tổng bình phương sai số của MỐC "đoán trung bình"
@@ -119,7 +119,7 @@ print(mean_absolute_error(y_that, du_doan_A),               # MAE
 
 **Kết quả mẫu:**
 
-```
+```text
 0.5 0.35 0.5916 0.8622
 ```
 
@@ -138,7 +138,7 @@ print(mean_absolute_error(y_that, du_doan_B),
 
 **Kết quả mẫu:**
 
-```
+```text
 1.0 2.2361 -0.9685
 ```
 
@@ -166,7 +166,7 @@ print(r2_score(y_that, np.full(5, y_that.mean())),         # luôn đoán trung 
 
 **Kết quả mẫu:**
 
-```
+```text
 0.0 -12.346
 ```
 
@@ -194,7 +194,7 @@ print(round(mean_absolute_percentage_error(y_that, du_doan_A), 4))   # 0.1241 = 
 
 **Kết quả mẫu:**
 
-```
+```text
 0.1241
 ```
 
@@ -230,7 +230,7 @@ danh_gia("Train", ytr, m.predict(Xtr))           # đánh giá trên chính dữ
 
 **Kết quả mẫu:**
 
-```
+```text
 Mốc          MAE=  77.6  RMSE=  96.8  R²=-0.000  MAPE=57.5%
 Thu nhập     MAE=  56.8  RMSE=  74.9  R²= 0.401  MAPE=38.0%
 6 đặc trưng  MAE=  48.7  RMSE=  65.9  R²= 0.537  MAPE=30.4%
@@ -255,7 +255,7 @@ print(round(np.median(sai), 1), round(np.percentile(sai, 90), 1))
 
 **Kết quả mẫu:**
 
-```
+```text
 38.4 97.6
 ```
 

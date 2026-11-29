@@ -24,7 +24,7 @@ Bạn đang chơi golf. Lỗ golf cách 300 mét.
 - **Cú 3:** gạt nhẹ để sửa nốt 8 m. Còn **1 m**.
 - **Cú 4:** gạt bóng vào lỗ.
 
-```
+```text
  Tee ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●───────●──●─● ⛳
      └──────────── cú 1 (cây 1): đi được phần lớn ──────────┘ cú 2  cú 3 cú 4
                                                     (mỗi cú sau nhắm vào phần còn thiếu)
@@ -100,7 +100,7 @@ for buoc in range(1, 4):
 
 **Kết quả mẫu:**
 
-```
+```text
 Bước 0: [24.67 24.67 24.67 24.67 24.67 24.67] | MSE = 168.89
 Bước 1: phần dư cây học = [-14.67 -12.67  -4.67  -2.67  15.33  19.33] | dự đoán mới = [20.33 20.33 20.33 20.33 33.33 33.33] | MSE = 56.22
 Bước 2: phần dư cây học = [-10.33  -8.33  -0.33   1.67   6.67  10.67] | dự đoán mới = [15.67 15.67 22.67 22.67 35.67 35.67] | MSE = 23.56
@@ -141,7 +141,7 @@ for i in [1, 10, 50, 100, 300, 1000]:
 
 **Kết quả mẫu** (khoảng 30 giây):
 
-```
+```text
    1 cây: MAE train =  74.7 | MAE test =  73.5
   10 cây: MAE train =  54.1 | MAE test =  53.7
   50 cây: MAE train =  36.5 | MAE test =  37.1
@@ -164,7 +164,7 @@ for lrate in [1.0, 0.3, 0.1, 0.03]:
 
 **Kết quả mẫu:**
 
-```
+```text
 learning_rate = 1.0 : MAE train =  19.3 | MAE test =  34.0
 learning_rate = 0.3 : MAE train =  23.1 | MAE test =  28.9
 learning_rate = 0.1 : MAE train =  27.9 | MAE test =  30.4
@@ -231,7 +231,7 @@ chay("LightGBM", lgb.LGBMRegressor(n_estimators=500, learning_rate=0.1, num_leav
 
 **Kết quả mẫu** (thời gian phụ thuộc máy):
 
-```
+```text
 RandomForest (300)       MAE =  29.1 | R² = 0.793 |   2.9 giây
 GradientBoosting (500)   MAE =  28.4 | R² = 0.809 |  12.7 giây
 HistGradientBoosting     MAE =  27.6 | R² = 0.822 |   0.3 giây
@@ -259,7 +259,7 @@ print("Số cây tốt nhất:", m.best_iteration, "| MAE test:", round(mean_abs
 
 **Kết quả mẫu:**
 
-```
+```text
 Số cây tốt nhất: 1106 | MAE test: 26.8
 ```
 
@@ -296,7 +296,7 @@ print("HistGradientBoosting AUC:", round(roc_auc_score(ycte, hc.predict_proba(Xc
 
 **Kết quả mẫu:**
 
-```
+```text
 LightGBM AUC: 0.786
 HistGradientBoosting AUC: 0.79
 ```

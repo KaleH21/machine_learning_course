@@ -26,7 +26,7 @@ Bạn làm gì?
 2. **Bước một bước** theo hướng đó.
 3. Lặp lại, cho đến khi mọi hướng đều không còn dốc xuống nữa → bạn đã ở đáy.
 
-```
+```text
    Độ cao
      ▲
      │ ●  ← bạn bắt đầu ở đây
@@ -70,7 +70,7 @@ Mô hình: **ŷ = w·x + b**. Câu hỏi: w và b bằng bao nhiêu thì dự đ
 - **Loss function (Hàm mất mát):** Một con số đo mô hình đang sai nhiều hay ít. Càng nhỏ càng tốt. (Sẽ học kỹ ở bài 2.2.)
 - Ở đây dùng **MSE – Mean Squared Error (Sai số bình phương trung bình)**:
 
-```
+```text
            1   n
   MSE  =  ───  Σ  (ŷᵢ − yᵢ)²
            n  i=1
@@ -97,7 +97,7 @@ Thử w từ −10 đến 10, bước 0,01 → 2.000 giá trị. Thêm b → 2.0
 - **Derivative (Đạo hàm):** Cho biết **khi x tăng thêm một chút xíu, f(x) thay đổi bao nhiêu** (và theo hướng nào).
 - **Ví dụ đời thực:** Đồng hồ tốc độ xe máy. Quãng đường là hàm của thời gian. Đồng hồ hiện 40 km/h = "đạo hàm của quãng đường theo thời gian" tại khoảnh khắc đó.
 
-```
+```text
   f(x) = x²
      ▲
    9 │                    ╱ ← dốc lên mạnh (đạo hàm = 6 tại x=3)
@@ -119,7 +119,7 @@ Thử w từ −10 đến 10, bước 0,01 → 2.000 giá trị. Thêm b → 2.0
 
 ### 3.2. Công thức "dò bằng chân"
 
-```
+```text
              f(x + h) − f(x)
   f'(x)  ≈  ─────────────────      với h rất nhỏ (ví dụ 0.00001)
                     h
@@ -147,7 +147,7 @@ for x in [-2, 0, 1, 3]:
 
 **Kết quả mẫu:**
 
-```
+```text
 x = -2: đạo hàm ≈ -4.0000 | công thức 2x = -4
 x =  0: đạo hàm ≈ 0.0000 | công thức 2x = 0
 x =  1: đạo hàm ≈ 2.0000 | công thức 2x = 2
@@ -194,7 +194,7 @@ print(round((g2(w0 + h, b0) - g2(w0, b0)) / h, 3),    # chỉ nhích w
 
 **Kết quả mẫu:**
 
-```
+```text
 4.0 3.0
 ```
 
@@ -203,7 +203,7 @@ print(round((g2(w0 + h, b0) - g2(w0, b0)) / h, 3),    # chỉ nhích w
 - **Gradient:** Vector gom tất cả đạo hàm riêng lại: ∇L = [∂L/∂w, ∂L/∂b]. (∇ đọc là "nabla".)
 - **Ý nghĩa:** Gradient chỉ về **hướng dốc LÊN mạnh nhất**. Muốn xuống núi thì đi **ngược** hướng gradient.
 
-```
+```text
    Nhìn từ trên xuống "bản đồ địa hình" của loss theo (w, b):
 
         b ▲     ╭───────────╮
@@ -238,7 +238,7 @@ print(round(dao_ham_so(m, 1.0), 3), -4 * (5 - 2 * 1.0))   # dò số vs công th
 
 **Kết quả mẫu:**
 
-```
+```text
 -12.0 -12.0
 ```
 
@@ -250,7 +250,7 @@ Quy tắc chuỗi chính là nền tảng của **Backpropagation (Lan truyền 
 
 ### 5.1. Công thức cập nhật
 
-```
+```text
   w_mới = w_cũ − η × ∂L/∂w
 ```
 
@@ -299,7 +299,7 @@ print("Sau 50 bước: w =", round(w, 6))
 
 **Kết quả mẫu:**
 
-```
+```text
 Bước 1: gradient =  -6.000 → w = 0.6000, L = 5.7600
 Bước 2: gradient =  -4.800 → w = 1.0800, L = 3.6864
 Bước 3: gradient =  -3.840 → w = 1.4640, L = 2.3593
@@ -326,14 +326,14 @@ for lr in [0.01, 0.1, 0.9, 1.1]:
 
 **Kết quả mẫu:**
 
-```
+```text
 lr = 0.01: w sau 5 bước = [0.06, 0.12, 0.18, 0.23, 0.29] ... sau 20 bước = 0.997
 lr = 0.1: w sau 5 bước = [0.6, 1.08, 1.46, 1.77, 2.02] ... sau 20 bước = 2.965
 lr = 0.9: w sau 5 bước = [5.4, 1.08, 4.54, 1.77, 3.98] ... sau 20 bước = 2.965
 lr = 1.1: w sau 5 bước = [6.6, -1.32, 8.18, -3.22, 10.46] ... sau 20 bước = -112.013
 ```
 
-```
+```text
  lr quá nhỏ (0.01)       lr vừa (0.1)          lr lớn (0.9)            lr quá lớn (1.1)
  ╲                 ╱     ╲             ╱       ╲              ╱        ╲                ╱
   ●●●●              ╱     ●           ╱        ●──────────→●          ●───────────────────→●
@@ -360,7 +360,7 @@ Chọn learning rate là một trong những việc **quan trọng nhất** khi 
 
 Với ŷᵢ = w·xᵢ + b và L = (1/n) Σ(ŷᵢ − yᵢ)², dùng quy tắc chuỗi:
 
-```
+```text
   ∂L/∂w = (2/n) Σ (ŷᵢ − yᵢ) · xᵢ
   ∂L/∂b = (2/n) Σ (ŷᵢ − yᵢ)
 ```
@@ -411,7 +411,7 @@ print("Dự đoán căn 65 m²:", round(w * 6.5 + b, 3))
 
 **Kết quả mẫu** (loss in ra là loss **trước** khi cập nhật, w và b là giá trị **sau** khi cập nhật):
 
-```
+```text
 Epoch    0: loss = 9.62600 | w = 0.3824 | b = 0.0604
 Epoch    1: loss = 0.47575 | w = 0.4669 | b = 0.0737
 Epoch    2: loss = 0.02873 | w = 0.4856 | b = 0.0766

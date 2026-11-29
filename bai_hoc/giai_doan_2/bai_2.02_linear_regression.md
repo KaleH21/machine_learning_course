@@ -47,7 +47,7 @@ Bình thắng. Thật ra đường của Bình là đường **tốt nhất có 
 
 ## 2. Trực giác: kẻ đường thẳng "xuyên qua" đám mây điểm
 
-```
+```text
  Giá ▲
      │                        •
      │                   •  ╱
@@ -70,7 +70,7 @@ Bình thắng. Thật ra đường của Bình là đường **tốt nhất có 
 
 ### 3.1. Mô hình
 
-```
+```text
   ŷ = w·x + b
 ```
 
@@ -86,7 +86,7 @@ Bình thắng. Thật ra đường của Bình là đường **tốt nhất có 
 - **Định nghĩa:** Hàm biến "mô hình sai bao nhiêu" thành **một con số**. Học = tìm tham số làm con số này nhỏ nhất.
 - **Ví dụ đời thực:** Điểm phạt trong thi bắn cung: bắn càng xa hồng tâm, phạt càng nặng.
 
-```
+```text
            1   n
   MSE  =  ───  Σ  (yᵢ − ŷᵢ)²
            n  i=1
@@ -108,7 +108,7 @@ Cái giá phải trả: **rất nhạy với outlier** (một điểm lệch xa 
 
 Với MSE, ta không cần Gradient Descent: có công thức cho nghiệm tốt nhất, gọi là **OLS – Ordinary Least Squares (Bình phương tối thiểu)**.
 
-```
+```text
         Σ (xᵢ − x̄)(yᵢ − ȳ)
   w = ──────────────────────          b = ȳ − w·x̄
           Σ (xᵢ − x̄)²
@@ -154,7 +154,7 @@ print(w, round(b, 4))
 
 **Kết quả mẫu:**
 
-```
+```text
 [0.5] 0.02
 [3.27]
 0.5 0.02
@@ -173,7 +173,7 @@ Ba cách cho cùng một đáp án: tự viết Gradient Descent (bài 1.9), cô
 
 ### 6.1. Mô hình
 
-```
+```text
   ŷ = w₁x₁ + w₂x₂ + ... + wₙxₙ + b  =  w · x + b
 ```
 
@@ -197,7 +197,7 @@ print(m1.coef_.round(2), round(m1.intercept_, 2), round(m1.score(Xte, yte), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 [40.24] 44.43 0.401
 ```
 
@@ -215,7 +215,7 @@ print(round(m2.intercept_, 2), round(m2.score(Xte, yte), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 thu_nhap            46.920
 km_tp_lon           -0.257
 phong_moi_ho         0.762
@@ -254,7 +254,7 @@ print(round(m3.score(sc.transform(Xte), yte), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 thu_nhap           74.33
 km_tp_lon         -21.79
 ti_le_phong_ngu    21.48
@@ -277,7 +277,7 @@ print(m2.predict(khu_moi).round(1))     # cột phải đúng tên và thứ t�
 
 **Kết quả mẫu:**
 
-```
+```text
 [264.4]
 ```
 
@@ -302,7 +302,7 @@ print(pd.Series(md.coef_, index=Xd.columns).round(3), round(md.intercept_, 3))
 
 **Kết quả mẫu:**
 
-```
+```text
    dien_tich  quan_Q7  quan_Thủ Đức
 0         50        0             0
 1         80        1             0
@@ -346,7 +346,7 @@ plt.show()
 
 **Kết quả mẫu:**
 
-```
+```text
 -0.26 1
 ```
 

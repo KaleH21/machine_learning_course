@@ -45,7 +45,7 @@ print(np.linalg.norm(A - B).round(2), np.linalg.norm(A - C).round(2))   # khoả
 
 **Kết quả mẫu:**
 
-```
+```text
 3.16 15.0
 ```
 
@@ -68,7 +68,7 @@ Nhớ lại bài 1.9: x có giá trị 4–8 (không nằm quanh 0) làm **b h�
 
 **Công thức:**
 
-```
+```text
              x − min
   x' = ─────────────────
           max − min
@@ -92,7 +92,7 @@ Nhớ lại bài 1.9: x có giá trị 4–8 (không nằm quanh 0) làm **b h�
 
 **Công thức:**
 
-```
+```text
            x − μ
   z = ─────────────
             σ
@@ -121,7 +121,7 @@ print(dien_tich.mean(), dien_tich.std().round(3), z.round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 [0.   0.25 0.5  0.75 1.  ]
 60.0 14.142 [-1.414 -0.707  0.     0.707  1.414]
 ```
@@ -146,7 +146,7 @@ print(sc.mean_, sc.scale_.round(3)) # μ và σ đã học được
 
 **Kết quả mẫu:**
 
-```
+```text
 [[0.   0.  ]
  [0.25 0.5 ]
  [0.5  0.5 ]
@@ -174,7 +174,7 @@ print(np.linalg.norm(Xk_s[0] - Xk_s[1]).round(2),    # A–B
 
 **Kết quả mẫu:**
 
-```
+```text
 2.04 1.07
 ```
 
@@ -204,7 +204,7 @@ print("w gốc =", round(w / x.std(), 4), "| b gốc =", round(b - w * x.mean() 
 
 **Kết quả mẫu:**
 
-```
+```text
 Epoch   0: loss = 9.62600 | w = 0.1414 | b = 0.6040
 Epoch  10: loss = 0.11652 | w = 0.6464 | b = 2.7606
 Epoch  50: loss = 0.00560 | w = 0.7071 | b = 3.0200
@@ -214,7 +214,7 @@ w gốc = 0.5 | b gốc = 0.02
 
 Chỉ **50 epoch** đã tới **đúng** đáp án (w = 0,5; b = 0,02). Trước khi chuẩn hóa, 2.000 epoch vẫn chưa tới. Để ý b sau chuẩn hóa = 3,02 = **giá trung bình**: vì x đã nằm quanh 0, b đơn giản là "giá khi diện tích ở mức trung bình".
 
-```
+```text
  Thung lũng loss TRƯỚC chuẩn hóa       Thung lũng loss SAU chuẩn hóa
  (hẹp, dài, méo)                       (tròn đều)
    b ▲  ╭─────────────────────╮          b ▲    ╭───────╮
@@ -249,7 +249,7 @@ Chỉ **50 epoch** đã tới **đúng** đáp án (w = 0,5; b = 0,02). Trước
 
 Nếu chấm điểm học sinh bằng chính đề trong sách bài tập, học sinh **học thuộc lòng** đáp án sẽ đạt 10 điểm, nhưng gặp đề mới thì trượt. Mô hình ML cũng vậy: nó có thể "học thuộc" dữ liệu huấn luyện. Hiện tượng này gọi là **overfitting (quá khớp)** (sẽ học kỹ ở bài 2.6).
 
-```
+```text
  ┌──────────────────── Toàn bộ dữ liệu ─────────────────────┐
  │        TRAIN (70%)          │  VALIDATION (15%) │ TEST (15%)│
  │  mô hình học từ đây         │  chọn mô hình,    │ chấm điểm │
@@ -276,7 +276,7 @@ print(df["kinh_do"].head(3).tolist(), df["kinh_do"].tail(3).tolist())
 
 **Kết quả mẫu:**
 
-```
+```text
 [-114.31, -114.47, -114.56] [-124.3, -124.3, -124.35]
 ```
 
@@ -301,7 +301,7 @@ print(train.shape, test.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 Không xáo trộn → kinh độ TB train: -118.85 | test: -122.39
                  giá TB train: 197507 | test: 246476
 Có xáo trộn     → kinh độ TB train: -119.56 | test: -119.58
@@ -332,7 +332,7 @@ print(round(len(X_train) / len(X), 3), round(len(X_val) / len(X), 3), round(len(
 
 **Kết quả mẫu:**
 
-```
+```text
 (11900, 8) (2550, 8) (2550, 8)
 0.7 0.15 0.15
 ```
@@ -356,7 +356,7 @@ for strat in [None, nhan]:
 
 **Kết quả mẫu:**
 
-```
+```text
 không stratify [0.05, 0.06, 0.03, 0.04, 0.03]
 có stratify [0.05, 0.05, 0.05, 0.05, 0.05]
 ```
@@ -374,7 +374,7 @@ có stratify [0.05, 0.05, 0.05, 0.05, 0.05]
 
 ### 5.2. Lỗi phổ biến nhất: chuẩn hóa trước khi chia
 
-```
+```text
  ❌ SAI                                    ✅ ĐÚNG
  1. scaler.fit(TOÀN BỘ dữ liệu)            1. Chia train / val / test
     → μ, σ có "nhìn thấy" tập test         2. scaler.fit(CHỈ train)
@@ -398,7 +398,7 @@ print(X_test_s[:, 7].mean().round(3), X_test_s[:, 7].std().round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 3.8836 3.8689
 -0.0 1.0
 0.045 1.005

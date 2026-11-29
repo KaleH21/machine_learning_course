@@ -53,7 +53,7 @@ print(gia["Căn B"])       # lấy giá trị theo nhãn
 
 **Kết quả mẫu:**
 
-```
+```text
 Căn A    2.5
 Căn B    3.1
 Căn C    4.0
@@ -78,7 +78,7 @@ print(nha)
 
 **Kết quả mẫu:**
 
-```
+```text
          quan  dien_tich  gia_ty
 0      Quận 1         50     6.5
 1  Bình Thạnh         65     4.2
@@ -86,7 +86,7 @@ print(nha)
 3      Quận 7        100     7.0
 ```
 
-```
+```text
            ┌──────── tên cột (columns) ────────┐
              quan      dien_tich    gia_ty
   index ┌ 0  Quận 1        50         6.5     ← một dòng = một mẫu
@@ -121,7 +121,7 @@ print(df.shape)              # (số dòng, số cột)
 
 **Kết quả mẫu:**
 
-```
+```text
 (17000, 9)
 ```
 
@@ -141,7 +141,7 @@ print(df.head())                              # xem 5 dòng đầu
 
 **Kết quả mẫu:**
 
-```
+```text
    kinh_do  vi_do  tuoi_nha  tong_phong  tong_phong_ngu  dan_so  so_ho  thu_nhap  gia_nha
 0  -114.31  34.19      15.0      5612.0          1283.0  1015.0  472.0    1.4936  66900.0
 1  -114.47  34.40      19.0      7650.0          1901.0  1129.0  463.0    1.8200  80100.0
@@ -164,7 +164,7 @@ df.info()
 
 **Kết quả mẫu:**
 
-```
+```text
 <class 'pandas.core.frame.DataFrame'>
 RangeIndex: 17000 entries, 0 to 16999
 Data columns (total 9 columns):
@@ -193,7 +193,7 @@ print(df.describe().round(2))     # round(2): làm tròn 2 số lẻ cho dễ đ
 
 **Kết quả mẫu:**
 
-```
+```text
         kinh_do     vi_do  tuoi_nha  tong_phong  tong_phong_ngu    dan_so     so_ho  thu_nhap    gia_nha
 count  17000.00  17000.00  17000.00    17000.00        17000.00  17000.00  17000.00  17000.00   17000.00
 mean    -119.56     35.63     28.59     2643.66          539.41   1429.57    501.22      3.88  207300.91
@@ -233,7 +233,7 @@ print(df[["thu_nhap", "gia_nha"]].head(3))   # nhiều cột → truyền LIST t
 
 **Kết quả mẫu:**
 
-```
+```text
 0    66900.0
 1    80100.0
 2    85700.0
@@ -262,7 +262,7 @@ print(df.loc[0:2, ["tuoi_nha", "gia_nha"]])    # dòng có nhãn 0 đến 2, c�
 
 **Kết quả mẫu:**
 
-```
+```text
 kinh_do            -114.3100
 vi_do                34.1900
 tuoi_nha             15.0000
@@ -304,7 +304,7 @@ print(df.query("thu_nhap > 8 and tuoi_nha < 10").shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 1458
 61
 (61, 9)
@@ -331,7 +331,7 @@ print(df[["phong_moi_ho", "gia_trieu_vnd", "loai_nha"]].head(3).round(2))
 
 **Kết quả mẫu:**
 
-```
+```text
    phong_moi_ho  gia_trieu_vnd loai_nha
 0         11.89         1672.5      Mới
 1         16.52         2002.5      Mới
@@ -352,7 +352,7 @@ print(df.nlargest(3, "thu_nhap")[["thu_nhap", "gia_nha"]])
 
 **Kết quả mẫu:**
 
-```
+```text
       thu_nhap   gia_nha
 2698   10.1122  500001.0
 7156    6.8870  500001.0
@@ -379,7 +379,7 @@ print((df["gia_nha"] >= 500000).sum())                        # số khu bị gi
 
 **Kết quả mẫu:**
 
-```
+```text
 loai_nha
 Mới    8811
 Cũ     8189
@@ -397,7 +397,7 @@ Name: proportion, dtype: float64
 
 **Trực giác:** giống chia bài thành từng chồng theo màu, đếm điểm từng chồng, rồi ghi kết quả.
 
-```
+```text
       Dữ liệu gốc            TÁCH theo loai_nha        TÍNH mean        GỘP
  loai_nha   gia_nha        ┌─ Cũ:  215k, 180k ... ─►  215.706  ─┐
   Mới       66.900         │                                     ├─► bảng kết quả
@@ -420,7 +420,7 @@ print(df.groupby("loai_nha").agg(
 
 **Kết quả mẫu:**
 
-```
+```text
 loai_nha
 Cũ     215706.0
 Mới    199490.0
@@ -452,7 +452,7 @@ print(pd.crosstab(df["muc_thu_nhap"], df["loai_nha"]))
 
 **Kết quả mẫu:**
 
-```
+```text
 muc_thu_nhap
 Thấp          133297.0
 Trung bình    218984.0
@@ -498,7 +498,7 @@ print(pd.merge(don_hang, khach_hang, on="ma_kh", how="left"))
 
 **Kết quả mẫu:**
 
-```
+```text
    ma_don ma_kh    tien   ten thanh_pho
 0     101   KH1  120000    An    Hà Nội
 1     102   KH2   85000  Bình    TP.HCM
@@ -510,7 +510,7 @@ print(pd.merge(don_hang, khach_hang, on="ma_kh", how="left"))
 3     104   KH9  200000   NaN       NaN
 ```
 
-```
+```text
  how="inner"            how="left"
    ┌───┐ ┌───┐           ┌───┐ ┌───┐
    │ ▒▒│█│▒▒ │           │███│█│   │
@@ -531,7 +531,7 @@ print(pd.concat([khach_hang, khach_moi], ignore_index=True))   # chồng bảng 
 
 **Kết quả mẫu:**
 
-```
+```text
   ma_kh   ten thanh_pho
 0   KH1    An    Hà Nội
 1   KH2  Bình    TP.HCM
@@ -550,7 +550,7 @@ print(pd.read_csv("nha_da_xu_ly.csv").shape) # đọc lại để kiểm tra
 
 **Kết quả mẫu:**
 
-```
+```text
 (17000, 13)
 ```
 

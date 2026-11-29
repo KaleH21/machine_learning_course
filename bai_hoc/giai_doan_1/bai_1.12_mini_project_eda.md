@@ -37,7 +37,7 @@ Bạn vừa vào làm Data Analyst ở một công ty bất động sản. Trư�
 
 ## 2. Quy trình EDA 9 bước
 
-```
+```text
  1. Hiểu bài toán & từ điển dữ liệu        ← bài 1.4
  2. Khám tổng quát                          ← bài 1.4
  3. Kiểm tra chất lượng (giới hạn trần,      ← bài 1.6
@@ -54,11 +54,11 @@ Dán quy trình này vào Notion. Bạn sẽ dùng lại nó cho **mọi** dự 
 
 ---
 
-# PHẦN A: EDA có hướng dẫn – Giá nhà California
+## PHẦN A: EDA có hướng dẫn – Giá nhà California
 
 > Hãy **tự viết code trước** cho mỗi bước dựa trên yêu cầu, chỉ xem code mẫu khi bí. Đối chiếu kết quả với "Kết quả mẫu".
 
-## Bước 1 – Hiểu bài toán và từ điển dữ liệu
+### Bước 1 – Hiểu bài toán và từ điển dữ liệu
 
 - **Mục tiêu:** dự đoán `gia_nha` (cột đích) → bài toán **hồi quy** (bài 0.1).
 - **Đơn vị phân tích:** mỗi dòng là một **khu dân cư**, không phải một căn nhà (bài 1.4).
@@ -76,7 +76,7 @@ Dán quy trình này vào Notion. Bạn sẽ dùng lại nó cho **mọi** dự 
 | thu_nhap | Thu nhập trung vị | chục nghìn USD/năm | Giới hạn trần 15 |
 | gia_nha | **Giá nhà trung vị (CỘT ĐÍCH)** | USD | Giới hạn trần 500.001 |
 
-## Bước 2 – Khám tổng quát
+### Bước 2 – Khám tổng quát
 
 **Yêu cầu:** đọc dữ liệu, đổi tên cột, in shape, số ô trống, số dòng trùng.
 
@@ -96,13 +96,13 @@ print(df.shape, df.isna().sum().sum(), df.duplicated().sum())   # kích thước
 
 **Kết quả mẫu:**
 
-```
+```text
 (17000, 9) 0 0
 ```
 
 Không ô trống, không trùng lặp. Nhưng "sạch" về hình thức chưa chắc sạch về nội dung. Sang bước 3.
 
-## Bước 3 – Kiểm tra chất lượng
+### Bước 3 – Kiểm tra chất lượng
 
 **Yêu cầu:** đếm số dòng chạm giới hạn trần ở 3 cột đã phát hiện ở bài 1.4–1.5.
 
@@ -114,7 +114,7 @@ for cot, tran in [("gia_nha", 500001), ("thu_nhap", 15.0001), ("tuoi_nha", 52)]:
 
 **Kết quả mẫu:**
 
-```
+```text
 gia_nha 814 4.79 %
 thu_nhap 38 0.22 %
 tuoi_nha 1052 6.19 %
@@ -124,7 +124,7 @@ tuoi_nha 1052 6.19 %
 - 814 khu (4,8%) có giá bị ghi là 500.001. Giá thật có thể là 600.000 hay 2 triệu USD, ta **không biết**. Đây là vấn đề nghiêm trọng nhất vì nó nằm ở **cột đích**.
 - Giới hạn trần ở tuổi nhà và thu nhập ít nghiêm trọng hơn vì là đặc trưng.
 
-## Bước 4 – Tạo đặc trưng tỉ lệ và kiểm tra outlier
+### Bước 4 – Tạo đặc trưng tỉ lệ và kiểm tra outlier
 
 Các cột "tổng" (tổng phòng, dân số) phụ thuộc **quy mô khu**: khu to thì cái gì cũng nhiều. Chúng nói rất ít về **chất lượng** nhà. Ta tạo các cột **tỉ lệ** (bài 1.4):
 
@@ -137,7 +137,7 @@ print(df[["phong_moi_ho", "ti_le_phong_ngu", "nguoi_moi_ho"]].describe().round(2
 
 **Kết quả mẫu:**
 
-```
+```text
        phong_moi_ho  ti_le_phong_ngu  nguoi_moi_ho
 count      17000.00         17000.00      17000.00
 mean           5.44             0.21          2.98
@@ -159,7 +159,7 @@ print(df.loc[df["nguoi_moi_ho"] > 10, ["dan_so", "so_ho", "nguoi_moi_ho", "gia_n
 
 **Kết quả mẫu:**
 
-```
+```text
 60 26
        dan_so  so_ho  nguoi_moi_ho   gia_nha
 10797  6532.0   13.0         502.5  350000.0
@@ -173,7 +173,7 @@ Khu 6.532 người chỉ có 13 hộ: gần như chắc chắn là **ký túc x�
 
 **Quyết định:** chỉ 60 và 26 dòng (dưới 0,4%) → giữ lại trong EDA, ghi chú, và dùng **Spearman** khi đo tương quan để không bị chúng làm méo (bài 1.7).
 
-## Bước 5 – Phân tích quan hệ với giá nhà
+### Bước 5 – Phân tích quan hệ với giá nhà
 
 **Yêu cầu:** vẽ histogram giá nhà, scatter thu nhập–giá, bản đồ giá (code ở bài 1.5). Sau đó lập bảng giá trung vị theo nhóm thu nhập.
 
@@ -184,7 +184,7 @@ print(df.groupby("nhom_thu_nhap", observed=True)["gia_nha"].median())
 
 **Kết quả mẫu:**
 
-```
+```text
 nhom_thu_nhap
 (0, 2]      92300.0
 (2, 3]     129800.0
@@ -197,7 +197,7 @@ Name: gia_nha, dtype: float64
 
 Giá tăng **đều đặn** qua từng nhóm thu nhập: khu thu nhập trên 60.000 USD có giá trung vị **gấp 4 lần** khu thu nhập dưới 20.000 USD.
 
-## Bước 6 – Tạo đặc trưng vị trí
+### Bước 6 – Tạo đặc trưng vị trí
 
 Bài 1.5 cho thấy vị trí rất quan trọng, nhưng tương quan của `kinh_do`, `vi_do` với giá gần như bằng 0 (bài 1.7), vì quan hệ không phải đường thẳng. Giá không tăng khi "đi về phía tây", mà tăng khi **gần thành phố lớn**. Hãy tạo đúng đặc trưng đó: **khoảng cách tới thành phố lớn gần nhất** (Los Angeles hoặc San Francisco).
 
@@ -222,7 +222,7 @@ print(df.groupby("nhom_km", observed=True)["gia_nha"].agg(["count", "median"]).r
 
 **Kết quả mẫu:**
 
-```
+```text
              count    median
 nhom_km                     
 (0, 25]       4659  217000.0
@@ -234,7 +234,7 @@ nhom_km
 
 Trong bán kính 100 km quanh LA/SF, giá trung vị khoảng 210.000–220.000 USD. Ra ngoài 200 km, giá **rơi còn 85.000**, chưa bằng một nửa.
 
-## Bước 7 – Xếp hạng đặc trưng
+### Bước 7 – Xếp hạng đặc trưng
 
 **Yêu cầu:** tính tương quan **Pearson** và **Spearman** của mọi đặc trưng với giá nhà, xếp theo **trị tuyệt đối** giảm dần.
 
@@ -249,7 +249,7 @@ for phuong_phap in ["pearson", "spearman"]:
 
 **Kết quả mẫu:**
 
-```
+```text
 pearson
 thu_nhap           0.692
 km_tp_lon         -0.435
@@ -287,7 +287,7 @@ Name: gia_nha, dtype: float64
 
 `ti_le_phong_ngu` âm: khu có **tỉ lệ phòng ngủ cao** (ít phòng khách, phòng làm việc) thường là nhà nhỏ, giá rẻ hơn.
 
-## Bước 8 – Quyết định làm sạch và chia dữ liệu
+### Bước 8 – Quyết định làm sạch và chia dữ liệu
 
 **Quyết định về 814 khu giá 500.001:** có hai lựa chọn.
 
@@ -305,7 +305,7 @@ for c in ["gia_nha", "thu_nhap", "phong_moi_ho", "nguoi_moi_ho"]:
 
 **Kết quả mẫu:**
 
-```
+```text
 gia_nha skew gốc = 0.97 | sau log = -0.18
 thu_nhap skew gốc = 1.63 | sau log = 0.23
 phong_moi_ho skew gốc = 21.79 | sau log = 1.44
@@ -330,20 +330,20 @@ test.to_csv("nha_test.csv", index=False)
 
 **Kết quả mẫu:**
 
-```
+```text
 16186
 (12948, 13) (3238, 13)
 ```
 
 > 💡 Chưa chuẩn hóa ở đây: việc đó sẽ làm trong Pipeline của Project 1, fit trên train (bài 1.11). Trên Colab, nhớ lưu 2 file này vào Google Drive.
 
-## Bước 9 – Viết báo cáo
+### Bước 9 – Viết báo cáo
 
 **Nguyên tắc viết cho "sếp lớn":** câu đầu tiên là kết luận. Mỗi phát hiện kèm **một con số** làm bằng chứng. Không dùng thuật ngữ nếu không cần.
 
 **Mẫu báo cáo** (tạo một trang Notion, chèn 2–3 biểu đồ đã lưu bằng `savefig`, bài 1.5):
 
-```
+```text
 BÁO CÁO EDA – DỮ LIỆU GIÁ NHÀ CALIFORNIA
 
 TÓM TẮT
@@ -373,7 +373,7 @@ Los Angeles / San Francisco. Dữ liệu đã được làm sạch và chia sẵ
 
 ---
 
-# PHẦN B: Tự làm – EDA dataset Titanic 🚢
+## PHẦN B: Tự làm – EDA dataset Titanic 🚢
 
 Giờ đến lượt bạn **tự làm từ đầu**, không có code mẫu.
 

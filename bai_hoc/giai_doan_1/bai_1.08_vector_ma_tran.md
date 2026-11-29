@@ -22,7 +22,7 @@
 
 Hãy tưởng tượng bạn là nhân viên môi giới bất động sản. Mỗi căn hộ có một **tờ hồ sơ**:
 
-```
+```text
 ┌─────────────────────────┐
 │ HỒ SƠ CĂN HỘ A          │
 │ Diện tích:     60 m²    │
@@ -33,7 +33,7 @@ Hãy tưởng tượng bạn là nhân viên môi giới bất động sản. M�
 
 Máy tính không đọc được "tờ hồ sơ". Nó cần một **dãy số theo thứ tự cố định**:
 
-```
+```text
 căn A = [60, 2, 5]
          │   │  └─ km tới trung tâm
          │   └──── số phòng ngủ
@@ -64,7 +64,7 @@ Khi đã là vector, ta có thể **cộng, so sánh, đo khoảng cách** giữ
 
 ### 2.2. Hình dung vector 2 chiều
 
-```
+```text
  phòng ngủ
    ▲
  3 │            • B (80, 3)
@@ -95,7 +95,7 @@ print(can_a + can_b,   # cộng từng cặp phần tử
 
 **Kết quả mẫu:**
 
-```
+```text
 [140   5   7] [20  1 -3] [120   4  10]
 ```
 
@@ -123,7 +123,7 @@ Bạn muốn ước lượng giá căn hộ từ hồ sơ. Kinh nghiệm cho b�
 
 **Công thức:**
 
-```
+```text
   w · x = w₁x₁ + w₂x₂ + ... + wₙxₙ
 ```
 
@@ -135,7 +135,7 @@ Bạn muốn ước lượng giá căn hộ từ hồ sơ. Kinh nghiệm cho b�
 
 ### 4.3. Tính thử
 
-```
+```text
  w = [ 0.05,  0.3,  -0.1 ]     (trọng số)
  x = [ 60  ,  2  ,   5   ]     (căn A)
        ↓      ↓      ↓
@@ -158,7 +158,7 @@ print("Giá dự đoán:", w @ x + b)
 
 **Kết quả mẫu:**
 
-```
+```text
 [ 3.   0.6 -0.5] 3.1 3.1 3.1
 Giá dự đoán: 3.6
 ```
@@ -197,7 +197,7 @@ Muốn gợi ý cho An các món mà người **có khẩu vị giống An** hay
 
 **Công thức:**
 
-```
+```text
   d(u, v) = √[ (u₁ − v₁)² + (u₂ − v₂)² + ... + (uₙ − vₙ)² ]
 ```
 
@@ -219,7 +219,7 @@ print(np.linalg.norm(an - binh).round(3), np.linalg.norm(an - chi).round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 1.732 6.325
 ```
 
@@ -236,7 +236,7 @@ print(np.linalg.norm(an - dung).round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 6.245
 ```
 
@@ -244,7 +244,7 @@ Khoảng cách 6,245, xa gần bằng Chi! Nhưng rõ ràng Dũng và An cùng "
 
 - **Cosine similarity:** Đo **góc** giữa hai vector. Cùng hướng → 1. Vuông góc (không liên quan) → 0. Ngược hướng → −1.
 
-```
+```text
        ▲                 ▲  ↗ dung (dài hơn,         ▲
        │   ↗ binh        │ ↗   cùng hướng)            │ ↑ chi
        │ ↗ ↗ an          │↗ an                        │
@@ -254,7 +254,7 @@ Khoảng cách 6,245, xa gần bằng Chi! Nhưng rõ ràng Dũng và An cùng "
 
 **Công thức:**
 
-```
+```text
                     u · v
   cos(u, v) = ─────────────────
                ‖u‖  ×  ‖v‖
@@ -280,7 +280,7 @@ print(round(cosine(an, binh), 3), round(cosine(an, chi), 3), round(cosine(an, du
 
 **Kết quả mẫu:**
 
-```
+```text
 0.965 0.513 1.0
 ```
 
@@ -318,7 +318,7 @@ print(X.shape)       # 4 căn × 3 đặc trưng
 
 **Kết quả mẫu:**
 
-```
+```text
 (4, 3)
 ```
 
@@ -332,13 +332,13 @@ print(X @ w + b)    # dự đoán giá cho CẢ 4 căn trong một phép tính
 
 **Kết quả mẫu:**
 
-```
+```text
 [3.6  5.2  2.25 6.3 ]
 ```
 
 **Chuyện gì xảy ra bên trong?** Mỗi **hàng** của X được nhân vô hướng với w:
 
-```
+```text
           X (4×3)                w (3,)        X @ w (4,)     + b
   ┌                 ┐        ┌      ┐       ┌      ┐
   │  60    2    5   │        │ 0.05 │       │ 3.1  │       3.6   ← căn A
@@ -363,7 +363,7 @@ print(X.T.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 [[ 60  80  45 100]
  [  2   3   1   3]
  [  5   2   8   1]]
@@ -378,7 +378,7 @@ Bạn sẽ gặp `.T` thường xuyên khi cần "xoay" dữ liệu cho khớp k
 
 ### 7.1. Quy tắc vàng
 
-```
+```text
      A          @        B          =        C
   (m × n)              (n × p)              (m × p)
        └──── phải bằng ────┘
@@ -392,7 +392,7 @@ Bạn sẽ gặp `.T` thường xuyên khi cần "xoay" dữ liệu cho khớp k
 
 ### 7.2. Tính thử
 
-```
+```text
   A (3×2)        B (2×3)
   ┌      ┐      ┌          ┐
   │ 1  2 │      │  7  8  9 │
@@ -413,7 +413,7 @@ print((A @ B).shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 [[ 27  30  33]
  [ 61  68  75]
  [ 95 106 117]]
@@ -431,7 +431,7 @@ except ValueError as e:
 
 **Kết quả mẫu:**
 
-```
+```text
 Lỗi: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 2)
 ```
 
@@ -445,7 +445,7 @@ print(A * A)     # * : nhân TỪNG PHẦN TỬ tương ứng (cần cùng shape
 
 **Kết quả mẫu:**
 
-```
+```text
 [[ 1  4]
  [ 9 16]
  [25 36]]

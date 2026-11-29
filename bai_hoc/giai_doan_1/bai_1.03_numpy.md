@@ -48,7 +48,7 @@ print(f"NumPy nhanh hơn khoảng {(t1 - t0) / (t2 - t1):.0f} lần")
 
 **Kết quả mẫu** (thời gian trên máy bạn sẽ khác):
 
-```
+```text
 Vòng lặp: 333332833333500000 - 0.0822 giây
 NumPy   : 333332833333500000 - 0.0048 giây
 NumPy nhanh hơn khoảng 17 lần
@@ -58,7 +58,7 @@ Cùng kết quả, nhưng NumPy nhanh hơn **hàng chục lần** (thường 10�
 
 **Vì sao nhanh?**
 
-```
+```text
 List Python:  [ ●→int ][ ●→int ][ ●→int ] ...  mỗi ô là một "mũi tên" trỏ tới số nằm rải rác
                Python phải kiểm tra kiểu từng phần tử, từng bước một.
 
@@ -107,7 +107,7 @@ print(np.zeros(3),               # 3 số 0
 
 **Kết quả mẫu:**
 
-```
+```text
 [2.5 3.1 4.  5.2] float64 (4,)
 [0. 0. 0.] [1. 1. 1.] [0 2 4 6 8] [0.   0.25 0.5  0.75 1.  ]
 ```
@@ -131,7 +131,7 @@ print(gia_nha + np.array([0.1, 0.2, 0.3, 0.4]))   # cộng từng cặp
 
 **Kết quả mẫu:**
 
-```
+```text
 [2500. 3100. 4000. 5200.]
 [50.  47.7 50.  52. ]
 [2.6 3.3 4.3 5.6]
@@ -139,7 +139,7 @@ print(gia_nha + np.array([0.1, 0.2, 0.3, 0.4]))   # cộng từng cặp
 
 Hình dung phép chia từng cặp:
 
-```
+```text
 gia_nha*1000:  [ 2500 , 3100 , 4000 , 5200 ]
                    ÷      ÷      ÷      ÷
 dien_tich:     [   50 ,   65 ,   80 ,  100 ]
@@ -164,7 +164,7 @@ print(gia_nha.std().round(3))   # độ lệch chuẩn (sẽ học kỹ ở bài
 
 **Kết quả mẫu:**
 
-```
+```text
 14.8 3.7 2.5 5.2 3
 1.017
 ```
@@ -190,13 +190,13 @@ print(X.shape, X.ndim)    # (số hàng, số cột), số chiều
 
 **Kết quả mẫu:**
 
-```
+```text
 (4, 3) 2
 ```
 
 ### 6.1. Lấy dữ liệu: `X[hàng, cột]`
 
-```
+```text
               cột 0   cột 1   cột 2
              (m²)    (phòng)  (km)
    hàng 0  [  50       2       5  ]
@@ -214,7 +214,7 @@ print(X[:2, :2])     # 2 hàng đầu, 2 cột đầu
 
 **Kết quả mẫu:**
 
-```
+```text
 [50  2  5]
 [ 50  65  80 100]
 3
@@ -226,7 +226,7 @@ print(X[:2, :2])     # 2 hàng đầu, 2 cột đầu
 
 Đây là chỗ người mới hay nhầm nhất.
 
-```
+```text
 axis=0: "đi dọc xuống", gộp các HÀNG lại → mỗi CỘT ra 1 số
 axis=1: "đi ngang qua", gộp các CỘT lại → mỗi HÀNG ra 1 số
 
@@ -244,7 +244,7 @@ print(X.mean(axis=1).round(2))   # trung bình mỗi hàng (ít ý nghĩa ở đ
 
 **Kết quả mẫu:**
 
-```
+```text
 [73.75  2.5   4.25]
 [19.   23.33 30.   35.  ]
 ```
@@ -272,7 +272,7 @@ print(np.where(gia_nha > 3.5, "Đắt", "Vừa"))
 
 **Kết quả mẫu:**
 
-```
+```text
 [False False  True  True]
 [4.  5.2]
 [65 80]
@@ -282,7 +282,7 @@ print(np.where(gia_nha > 3.5, "Đắt", "Vừa"))
 
 Hình dung:
 
-```
+```text
 gia_nha:        [ 2.5 ,  3.1 ,  4.0 ,  5.2 ]
 gia_nha > 3.5:  [ False, False, True , True ]   ← cái "mặt nạ"
 kết quả:                        [ 4.0 ,  5.2 ]   ← chỉ lộ ra chỗ True
@@ -300,7 +300,7 @@ kết quả:                        [ 4.0 ,  5.2 ]   ← chỉ lộ ra chỗ Tru
 
 Quy tắc này còn áp dụng cho mảng: bảng (4, 3) trừ đi một hàng (3,) → hàng đó được "sao chép" xuống cả 4 hàng.
 
-```
+```text
 X (4×3)          trừ     X.mean(axis=0) (3,)  →  được kéo giãn thành (4×3)
 [ 50  2  5]              [73.75 2.5 4.25]        [73.75 2.5 4.25]
 [ 65  2  3]                                      [73.75 2.5 4.25]
@@ -314,7 +314,7 @@ print(X - X.mean(axis=0))   # mỗi giá trị trừ đi trung bình của cột
 
 **Kết quả mẫu:**
 
-```
+```text
 [[-23.75  -0.5    0.75]
  [ -8.75  -0.5   -1.25]
  [  6.25   0.5    2.75]
@@ -335,7 +335,7 @@ print(a.reshape(-1, 1).shape) # -1 = "NumPy tự tính". Thành 1 cột, 6 hàng
 
 **Kết quả mẫu:**
 
-```
+```text
 [[0 1 2]
  [3 4 5]]
 (6, 1)
@@ -357,7 +357,7 @@ print(rng.normal(loc=3.5, scale=0.5, size=3).round(2))  # 3 số quanh 3.5 (sẽ
 
 **Kết quả mẫu** (cùng seed 42 sẽ ra đúng như vậy):
 
-```
+```text
 [1 5 4 3 3]
 [3.97 2.52 2.85]
 ```
@@ -372,7 +372,7 @@ print(0.1 + 0.2, 0.1 + 0.2 == 0.3, np.isclose(0.1 + 0.2, 0.3))
 
 **Kết quả mẫu:**
 
-```
+```text
 0.30000000000000004 False True
 ```
 
@@ -388,7 +388,7 @@ print(gia_nha)       # gia_nha cũng bị đổi!
 
 **Kết quả mẫu:**
 
-```
+```text
 [999.    3.1   4.    5.2]
 ```
 

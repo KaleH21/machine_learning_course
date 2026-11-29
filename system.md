@@ -64,13 +64,18 @@ Project 2: mạng nơ-ron phân loại dữ liệu dạng bảng hoặc chữ s�
 ## PHẦN B: NHÁNH CHUYÊN SÂU (chọn một hoặc học cả hai)
 
 ### Nhánh CV: Computer Vision
-CV1. Xử lý ảnh cơ bản với OpenCV (Tuần 15–17): Pixel, RGB/BGR/HSV/Grayscale; filtering, thresholding; edge detection, contour; morphology, histogram; image transformation; video và camera.
-  Project CV-1: hệ thống xử lý ảnh và phát hiện vật thể bằng OpenCV.
-CV2. CNN & Transfer Learning (Tuần 18–20): Convolution, Pooling, các kiến trúc kinh điển (LeNet, VGG, ResNet, EfficientNet), Data Augmentation, Transfer Learning, Fine-tuning.
-  Project CV-2: phân loại hình ảnh bằng CNN.
-CV3. Object Detection (Tuần 21–23): so sánh Classification / Detection / Segmentation; Bounding Box, IoU, NMS; YOLO; gắn nhãn dữ liệu (annotation); Precision, Recall, mAP; inference trên video; Object Tracking.
-  Project CV-3: nhận diện và theo dõi đối tượng từ camera.
-CV4. Mở rộng (tùy chọn): Segmentation (U-Net, SAM), OCR, nhận diện khuôn mặt, Vision Transformer, mô hình đa phương thức (CLIP, Vision-Language Model).
+
+Đọc bảng mã và kiến thức tiên quyết trong mục **Chi tiết nhánh Computer Vision** của `lo_trinh.md` trước khi biên soạn. Nhánh mở rộng có 63 bài, 128 buổi. Các bài CV1.1–CV1.7, CV2.1–CV2.6 và CV3.1–CV3.6 đã có trong thư mục bài học. Dùng mã hiện có khi sửa các bài này.
+
+- **CV1. Xử lý ảnh số và đặc trưng cổ điển** (11 bài, 20 buổi). Tách vật bằng quy tắc ảnh, ghép điểm và kiểm tra một phép biến đổi.
+- **CV2. Học đặc trưng và phân loại ảnh** (10 bài, 19 buổi). Xây mô hình phân loại, đối chứng thay đổi và đọc lỗi theo lớp.
+- **CV3. Phát hiện và theo dõi đối tượng** (10 bài, 20 buổi). Khoanh vật theo lớp, liên kết qua video và định lượng lỗi ở cả hai bước.
+- **CV4. Phân đoạn và dự đoán theo pixel** (7 bài, 15 buổi). Tạo mặt nạ, định lượng chất lượng theo pixel và chọn phương pháp phân đoạn phù hợp.
+- **CV5. Hình học camera và thị giác 3D** (9 bài, 19 buổi). Hiệu chuẩn camera, ước lượng tư thế và tái tạo hình học từ nhiều ảnh.
+- **CV6. Mô hình nền tảng, hiểu video và sinh ảnh** (8 bài, 17 buổi). Dùng biểu diễn ảnh đã học, kết nối ảnh với văn bản và kiểm tra chất lượng theo tác vụ.
+- **CV7. Chuyên đề ứng dụng và triển khai Computer Vision** (8 bài, 18 buổi). Đo chất lượng trên dữ liệu thật và vận hành được hệ thống trong điều kiện sử dụng.
+
+Trục cơ sở là CV1–CV4. CV5 có thể học sau CV1 và phần toán tiên quyết. CV6 dựa trên CV2 và 3.12, dùng thêm CV3–CV4 cho các tác vụ định vị theo vùng. CV7 chuyên sâu theo đầu ra dự án và áp dụng các bài triển khai chung ở Phần C. Có thể học C.1 và C.6 song song với CV7.5–CV7.7. Với giáo trình CV, bám đầu ra kiểm tra trong lộ trình để chọn ví dụ, dữ liệu và thước đo phù hợp.
 
 ### Nhánh NLP: Xử lý ngôn ngữ tự nhiên
 NLP1. Xử lý văn bản cơ bản (Tuần 15–16): tokenization (đặc biệt với tiếng Việt: tách từ), stopwords, chuẩn hóa văn bản, Bag of Words, TF-IDF, phân loại văn bản bằng ML cổ điển.
@@ -81,7 +86,7 @@ NLP3. Transformer & mô hình ngôn ngữ (Tuần 19–21): Attention, Self-Atte
 NLP4. LLM ứng dụng (Tuần 22–23): Prompt Engineering, Embedding & Vector Database, RAG, fine-tuning hiệu quả (LoRA), đánh giá LLM, AI Agent cơ bản.
   Project NLP-3: chatbot hỏi đáp trên tài liệu riêng (RAG).
 
-## PHẦN C: TRIỂN KHAI SẢN PHẨM (chung cho cả hai nhánh) (Tuần 24–27)
+## PHẦN C: TRIỂN KHAI SẢN PHẨM (sau chặng chuyên sâu đã chọn)
 - Đóng gói mô hình (TorchScript/ONNX), model serving với FastAPI.
 - Giao diện: React dashboard hoặc Streamlit/Gradio.
 - Xử lý thời gian thực (video stream, WebSocket, streaming câu trả lời LLM).

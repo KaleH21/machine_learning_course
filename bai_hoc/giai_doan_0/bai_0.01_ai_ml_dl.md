@@ -17,7 +17,7 @@ Anh Nam là lập trình viên ở một công ty thương mại điện tử. S
 
 **Ngày 1.** Anh Nam viết một luật:
 
-```
+```text
 nếu email chứa "trúng thưởng" → SPAM
 ```
 
@@ -47,7 +47,7 @@ Chạy tốt. Anh Nam vui.
 
 Sơ đồ so sánh:
 
-```
+```text
 LẬP TRÌNH TRUYỀN THỐNG
    Dữ liệu ──┐
              ├──►  [ Máy tính ]  ──►  Kết quả
@@ -85,7 +85,7 @@ MACHINE LEARNING
 
 Hình dung như búp bê Nga lồng nhau:
 
-```
+```text
 
 
 
@@ -164,7 +164,7 @@ Mẹo nhớ: **dữ liệu dạng bảng → thử ML cổ điển trước**. �
 
 ## 5. Bản đồ các lĩnh vực AI (và lộ trình của bạn)
 
-```
+```text
                          ┌──────────────────────┐
                          │   NỀN TẢNG CHUNG      │
                          │ Python → ML → DL      │  ← Giai đoạn 0–3
@@ -246,7 +246,7 @@ for e in email_moi:
 
 **Kết quả mẫu để đối chiếu:**
 
-```
+```text
 Email: Chúc mừng, bạn nhận quà miễn phí ngay
   Luật thủ công : Bình thường
   Machine Learning: SPAM

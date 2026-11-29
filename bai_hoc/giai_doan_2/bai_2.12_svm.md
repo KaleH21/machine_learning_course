@@ -20,7 +20,7 @@
 
 Có hai nhóm điểm trên mặt phẳng: ○ và ●. Ba người vẽ ba đường thẳng, **cả ba đều tách đúng 100%** dữ liệu train:
 
-```
+```text
       A                       B                       C
   ○ ○  ╲     ●            ○ ○      │  ●           ○ ○     ╱    ●
  ○  ○   ╲  ●  ●          ○  ○      │ ●  ●        ○  ○   ╱   ●  ●
@@ -42,7 +42,7 @@ Hầu hết mọi người chọn **B**: nó cách **đều và xa nhất** cả
 - **SVM – Support Vector Machine (Máy vector hỗ trợ):** Tìm đường biên tách hai lớp sao cho **khoảng trống hai bên đường (lề) rộng nhất**.
 - **Ví dụ đời thực:** Bạn cần làm một **con đường** chạy giữa hai ngôi làng. Muốn đường càng **rộng** càng tốt mà không đè lên nhà nào. Tim đường là đường biên. Mép đường chạm vào vài ngôi nhà gần nhất.
 
-```
+```text
         ○                      ●
      ○     ○  ┊       │       ┊   ●
    ○    ○    (○)      │      (●)     ●
@@ -77,7 +77,7 @@ print("Độ rộng lề:", round(2 / np.linalg.norm(s.coef_[0]), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 [[2. 1.]
  [1. 2.]
  [4. 4.]]
@@ -130,7 +130,7 @@ for C in [0.01, 1, 100, 10000]:
 
 **Kết quả mẫu:**
 
-```
+```text
 C =   0.01: acc train = 0.839 | test = 0.825 | số support vector = 280
 C =      1: acc train = 0.968 | test = 0.950 | số support vector = 66
 C =    100: acc train = 0.975 | test = 0.967 | số support vector = 27
@@ -160,7 +160,7 @@ for ten, mh in [("Logistic", LogisticRegression()),
 
 **Kết quả mẫu:**
 
-```
+```text
 Logistic    : acc test = 0.817
 SVM linear  : acc test = 0.825
 SVM poly 3  : acc test = 0.867
@@ -173,7 +173,7 @@ Các mô hình đường thẳng kẹt ở khoảng 82%. SVM với kernel RBF đ
 
 Ví dụ 1 chiều: các điểm trên trục số. Lớp ● ở giữa (|x| ≤ 1), lớp ○ ở hai bên.
 
-```
+```text
  1 chiều: không có điểm cắt nào tách được ● khỏi ○
    ○     ○     ●     ●     ●     ○     ○
   ─┼─────┼─────┼─────┼─────┼─────┼─────┼──► x
@@ -182,7 +182,7 @@ Ví dụ 1 chiều: các điểm trên trục số. Lớp ● ở giữa (|x| �
 
 Thêm một chiều mới **x²**: mỗi điểm (x) thành (x, x²). Với x = −3, −2, −1, 0, 1, 2, 3, ta có x² = 9, 4, 1, 0, 1, 4, 9.
 
-```
+```text
  2 chiều (x, x²): giờ có thể kẻ một đường NGANG tách hai lớp!
  x² ▲
   9 ┤ ○                       ○
@@ -213,7 +213,7 @@ Phép toán SVM cần thực chất chỉ là **tích vô hướng** giữa các
 
 **RBF (Radial Basis Function):** đo độ giống nhau giữa hai điểm theo khoảng cách:
 
-```
+```text
   K(x, x') = e^(−γ · ‖x − x'‖²)
 ```
 
@@ -247,7 +247,7 @@ plt.show()
 
 **Kết quả mẫu:**
 
-```
+```text
 gamma =   0.1: acc train = 0.843 | test = 0.833 | số support vector = 116
 gamma =     1: acc train = 0.964 | test = 0.950 | số support vector = 63
 gamma =    10: acc train = 0.982 | test = 0.967 | số support vector = 92
@@ -261,7 +261,7 @@ gamma =   100: acc train = 0.996 | test = 0.958 | số support vector = 238
 
 **Tóm tắt hai tham số:**
 
-```
+```text
               gamma nhỏ           gamma lớn
               (đường mượt)        (đường lởm chởm, đảo nhỏ)
   C nhỏ       underfit nặng       ...
@@ -295,7 +295,7 @@ print("Có chuẩn hóa:", round(m1.score(Xte, yte), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 (569, 30) {1: 357, 0: 212} ['malignant', 'benign']
 Không chuẩn hóa: 0.923
 Có chuẩn hóa: 0.979
@@ -316,7 +316,7 @@ print(round(roc_auc_score(yte, m2.predict_proba(Xte)[:, 1]), 4),
 
 **Kết quả mẫu:**
 
-```
+```text
 [ 1.33 -2.3   0.15] [1 0 1]
 0.9969 0.9969
 ```

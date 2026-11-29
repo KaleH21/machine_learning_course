@@ -94,7 +94,7 @@ print(df[["nguoi_moi_ho", "log_nguoi_moi_ho"]].corrwith(y).round(3).to_dict())
 
 **Kết quả mẫu:**
 
-```
+```text
 {'phong_moi_ho': 0.108, 'log_phong_moi_ho': 0.177}
 {'nguoi_moi_ho': -0.037, 'log_nguoi_moi_ho': -0.238}
 ```
@@ -116,7 +116,7 @@ print(df["nhom_tuoi_nha"].value_counts().sort_index().to_dict())
 
 **Kết quả mẫu:**
 
-```
+```text
 {'0-10': 1273, '11-20': 3806, '21-30': 3800, '31-40': 4396, '41-52': 2911}
 ```
 
@@ -148,7 +148,7 @@ print(don)
 
 **Kết quả mẫu:**
 
-```
+```text
             thoi_gian  gio  thu  cuoi_tuan  gio_sin  gio_cos
 0 2026-11-09 07:30:00    7    0          0    0.966   -0.259
 1 2026-11-14 12:05:00   12    5          1    0.000   -1.000
@@ -162,7 +162,7 @@ Với cột `gio` thô: 23 giờ và 0 giờ cách nhau **23 đơn vị**, trong
 
 **Ý tưởng:** đặt 24 giờ lên **mặt đồng hồ** (một vòng tròn). Mỗi giờ là một điểm có tọa độ (sin, cos). 23 giờ và 0 giờ nằm sát nhau trên mặt đồng hồ.
 
-```
+```text
                  0h (0; 1)
            21h ●    ●    ● 3h
                 ╲   │   ╱
@@ -182,7 +182,7 @@ print("Khoảng cách 23h–0h:", round(np.linalg.norm(gio23 - gio0), 3),
 
 **Kết quả mẫu:**
 
-```
+```text
 Khoảng cách 23h–0h: 0.261 | 23h–12h: 1.983
 ```
 
@@ -206,7 +206,7 @@ print(credit["purpose"].value_counts().to_dict())
 
 **Kết quả mẫu:**
 
-```
+```text
 {'radio/tv': 280, 'new car': 234, 'furniture/equipment': 181, 'used car': 103, 'business': 97, 'education': 50, 'repairs': 22, 'domestic appliance': 12, 'other': 12, 'retraining': 9}
 ```
 
@@ -223,7 +223,7 @@ print(credit["purpose_gon"].value_counts().to_dict())
 
 **Kết quả mẫu:**
 
-```
+```text
 {'radio/tv': 280, 'new car': 234, 'furniture/equipment': 181, 'used car': 103, 'business': 97, 'khac': 55, 'education': 50}
 ```
 
@@ -241,7 +241,7 @@ print(credit.groupby("purpose")["vo_no"].mean().round(3).sort_values().to_dict()
 
 **Kết quả mẫu:**
 
-```
+```text
 {'retraining': 0.111, 'used car': 0.165, 'radio/tv': 0.221, 'furniture/equipment': 0.32, 'domestic appliance': 0.333, 'business': 0.351, 'repairs': 0.364, 'new car': 0.38, 'other': 0.417, 'education': 0.44}
 ```
 
@@ -261,7 +261,7 @@ print(pd.DataFrame({"purpose": Xte["purpose"].values[:4], "ma_hoa": te.transform
 
 **Kết quả mẫu:**
 
-```
+```text
     purpose  ma_hoa
 0  business   0.329
 1  used car   0.191
@@ -286,7 +286,7 @@ print(credit.groupby("tre")["vo_no"].mean().round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 tra_moi_thang
 (24.055, 89.6]         0.400
 (89.6, 130.333]        0.276
@@ -341,7 +341,7 @@ for ten, cot in [("8 cột gốc", goc), ("18 cột (tỉ lệ thô + log)", day
 
 **Kết quả mẫu** (khoảng 1 phút):
 
-```
+```text
 8 cột gốc                 : R² LinReg = 0.602 (phần kém nhất 0.577) | R² LightGBM = 0.817
 18 cột (tỉ lệ thô + log)  : R² LinReg = 0.576 (phần kém nhất 0.256) | R² LightGBM = 0.829
 13 cột (chỉ dùng log)     : R² LinReg = 0.653 (phần kém nhất 0.642) | R² LightGBM = 0.827
@@ -372,7 +372,7 @@ for ten, X in [("48 cột cơ bản", co_ban), ("+3 đặc trưng mới", them)]
 
 **Kết quả mẫu:**
 
-```
+```text
 48 cột cơ bản     : AUC = 0.781 ± 0.021
 +3 đặc trưng mới  : AUC = 0.782 ± 0.021
 ```
@@ -385,7 +385,7 @@ for ten, X in [("48 cột cơ bản", co_ban), ("+3 đặc trưng mới", them)]
 
 ## 9. Checklist Feature Engineering
 
-```
+```text
 □ Tỉ lệ: chia các cột "tổng" cho cột "quy mô" (theo đầu người, theo hộ, theo m²...)
 □ Log: cho cột lệch phải mạnh (giá, thu nhập, dân số, số lượt xem)
 □ Chia nhóm: khi quan hệ có dạng bậc thang/chữ U (chủ yếu cho mô hình tuyến tính)

@@ -55,7 +55,7 @@ X_test, y_test = tao_du_lieu(200)       # 200 xe để kiểm tra
 
 Đường thẳng không uốn cong được. Mẹo: tạo thêm các cột x², x³, ..., xᵏ rồi đưa vào Linear Regression. Mô hình vẫn "tuyến tính theo hệ số", nhưng đường vẽ ra thì **cong**. Gọi là **Polynomial Regression (Hồi quy đa thức)**, và k gọi là **bậc**.
 
-```
+```text
  x = 2  ──►  PolynomialFeatures(3)  ──►  [1, 2, 4, 8]   (1, x, x², x³)
 ```
 
@@ -82,7 +82,7 @@ plt.show()
 
 **Kết quả mẫu:**
 
-```
+```text
 Bậc  1: RMSE train =  3.21 | RMSE test =     2.70
 Bậc  3: RMSE train =  1.50 | RMSE test =     1.71
 Bậc 15: RMSE train =  1.18 | RMSE test =    15.95
@@ -90,7 +90,7 @@ Bậc 15: RMSE train =  1.18 | RMSE test =    15.95
 
 **Bạn sẽ thấy:**
 
-```
+```text
    Bậc 1 (UNDERFIT)         Bậc 3 (VỪA ĐỦ)          Bậc 15 (OVERFIT)
   •                        •                         •╲
    ╲  •                     ╲•                        ╲_•
@@ -129,7 +129,7 @@ Mô hình bậc 15 có lỗi train **thấp nhất** nhưng lỗi test **gấp g
 - **Bias (Độ chệch):** Lỗi do mô hình **quá cứng nhắc**, có "định kiến" sai về hình dạng quy luật. Bậc 1 có bias cao: nó **luôn** nghĩ quy luật là đường thẳng.
 - **Variance (Phương sai):** Lỗi do mô hình **quá nhạy** với dữ liệu train cụ thể. Đổi 20 xe khác, mô hình bậc 15 sẽ vẽ ra một đường cong **hoàn toàn khác**. Variance cao.
 
-```
+```text
             Bias thấp, Variance thấp    Bias cao, Variance thấp
                  ┌─────────┐                ┌─────────┐
                  │  ╭───╮  │                │  ╭───╮  │
@@ -147,7 +147,7 @@ Mô hình bậc 15 có lỗi train **thấp nhất** nhưng lỗi test **gấp g
 
 ### 3.4. Đánh đổi Bias–Variance
 
-```
+```text
   Lỗi ▲
       │╲                              ╱  ← Lỗi test (tổng)
       │ ╲                          ╱
@@ -187,7 +187,7 @@ print(round(root_mean_squared_error(y_nhieu, mh.predict(X_nhieu)), 2),
 
 **Kết quả mẫu:**
 
-```
+```text
 1.54 1.4
 ```
 
@@ -210,7 +210,7 @@ print("Tổng |w| của Linear Regression bậc 15:", round(np.abs(mh0[-1].coef_
 
 **Kết quả mẫu:**
 
-```
+```text
 Tổng |w| của Linear Regression bậc 15: 135355.1
 ```
 
@@ -222,7 +222,7 @@ Hệ số **khổng lồ** (hàng trăm nghìn), dương âm triệt tiêu nhau 
 
 ### 5.2. Ridge Regression (L2)
 
-```
+```text
   Loss_Ridge = MSE  +  α × (w₁² + w₂² + ... + wₙ²)
 ```
 
@@ -249,7 +249,7 @@ for alpha in [0.001, 0.1, 1, 10, 100]:
 
 **Kết quả mẫu:**
 
-```
+```text
 alpha =  0.001: RMSE train =  1.29 | test =  3.37 | tổng |w| =    120.4
 alpha =    0.1: RMSE train =  1.58 | test =  1.78 | tổng |w| =     34.0
 alpha =      1: RMSE train =  2.28 | test =  2.05 | tổng |w| =     19.0
@@ -266,7 +266,7 @@ alpha =    100: RMSE train =  5.17 | test =  5.69 | tổng |w| =      3.0
 
 ### 5.3. Lasso Regression (L1)
 
-```
+```text
   Loss_Lasso = MSE  +  α × (|w₁| + |w₂| + ... + |wₙ|)
 ```
 
@@ -283,7 +283,7 @@ for alpha in [0.001, 0.01, 0.1, 1]:
 
 **Kết quả mẫu:**
 
-```
+```text
 alpha = 0.001: RMSE test =  3.04 | số hệ số khác 0 = 6/16
 alpha =  0.01: RMSE test =  1.78 | số hệ số khác 0 = 5/16
 alpha =   0.1: RMSE test =  1.64 | số hệ số khác 0 = 3/16
@@ -331,7 +331,7 @@ for seed in [1, 2, 3]:
 
 **Kết quả mẫu:**
 
-```
+```text
 1 LR: [-56.1  27.9 -32.1  57.5  68.9] | Ridge: [-35.1  18.7 -25.1  40.5  62.7]
 2 LR: [-82.3  54.3 -57.7  73.6  78.4] | Ridge: [-41.9  30.5 -39.2  41.4  68. ]
 3 LR: [-28.   -8.  -50.1  83.   71.2] | Ridge: [-21.7  17.3 -35.4  37.5  67.7]
@@ -367,7 +367,7 @@ for ten, mh in cac_mo_hinh.items():
 
 **Kết quả mẫu** (Lasso có thể mất khoảng 1 phút):
 
-```
+```text
 LinReg bậc 1 : số đặc trưng =   8 | khác 0 =   8 | R² train = 0.595 | R² test = 0.587
 LinReg bậc 3 : số đặc trưng = 165 | khác 0 = 164 | R² train = 0.742 | R² test = -0.358
 Ridge bậc 3  : số đặc trưng = 165 | khác 0 = 164 | R² train = 0.683 | R² test = 0.672

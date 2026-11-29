@@ -21,7 +21,7 @@
 
 Hãy nghĩ về hai loại đèn:
 
-```
+```text
  Núm vặn đèn (dimmer)                 Bảng điểm "khả năng vỡ nợ"
  ───────────────────────              ───────────────────────────
  Vặn từ từ: tối → sáng                0% ─────────────────── 100%
@@ -54,7 +54,7 @@ print(credit[["checking_status", "duration", "credit_amount", "age", "class"]].h
 
 **Kết quả mẫu:**
 
-```
+```text
 (1000, 21)
   checking_status  duration  credit_amount  age class
 0              <0         6           1169   67  good
@@ -84,7 +84,7 @@ print(credit.groupby("checking_status")["vo_no"].agg(["count", "mean"]).round(3)
 
 **Kết quả mẫu:**
 
-```
+```text
 0.3
                  count   mean
 checking_status              
@@ -112,13 +112,13 @@ print(lr.predict([[4], [24], [72]]).round(3))    # "xác suất" vỡ nợ khi v
 
 **Kết quả mẫu:**
 
-```
+```text
 [0.162 0.325 0.718]
 ```
 
 Trông có vẻ ổn. Nhưng đường thẳng kéo dài vô tận: với khoản vay 120 tháng, nó sẽ ra "xác suất" trên 1. Với khoản vay rất ngắn, có thể ra số âm. **Xác suất phải nằm trong [0, 1].** Ta cần "bẻ cong" đầu ra.
 
-```
+```text
  Xác suất ▲
    1.0 ┤                          ╱  ← Linear: vượt quá 1
        │                 ________╱___
@@ -136,7 +136,7 @@ Trông có vẻ ổn. Nhưng đường thẳng kéo dài vô tận: với khoả
 
 ### 4.1. Công thức
 
-```
+```text
                 1
   σ(z) = ─────────────
            1 + e^(−z)
@@ -150,7 +150,7 @@ Trông có vẻ ổn. Nhưng đường thẳng kéo dài vô tận: với khoả
 
 **Logistic Regression = Linear Regression + Sigmoid:**
 
-```
+```text
   x ──► z = w·x + b ──► p = σ(z) ──► nếu p ≥ 0,5 → lớp 1, ngược lại → lớp 0
        (điểm thô)       (xác suất)    (quyết định)
 ```
@@ -171,7 +171,7 @@ for z in [-4, -2, 0, 1, 2, 4]:
 
 **Kết quả mẫu:**
 
-```
+```text
 -4 0.018
 -2 0.119
 0 0.5
@@ -200,7 +200,7 @@ Với sigmoid, MSE tạo ra một "thung lũng" gồ ghề nhiều hố, Gradien
 
 ### 5.2. Công thức
 
-```
+```text
   Với một mẫu:  Loss = −[ y·log(p) + (1 − y)·log(1 − p) ]
 ```
 
@@ -223,7 +223,7 @@ for p in [0.9, 0.6, 0.1]:              # mô hình đoán xác suất vỡ nợ 
 
 **Kết quả mẫu:**
 
-```
+```text
 0.9 0.105
 0.6 0.511
 0.1 2.303
@@ -261,7 +261,7 @@ Xtr_s, Xte_s = sc.transform(Xtr), sc.transform(Xte)
 
 **Kết quả mẫu:**
 
-```
+```text
 ['duration', 'credit_amount', 'age', 'checking_status_<0', 'checking_status_>=200', 'checking_status_no checking']
 ```
 
@@ -280,7 +280,7 @@ print(round(mh.score(Xte_s, yte), 3))          # accuracy: tỉ lệ đoán đú
 
 **Kết quả mẫu:**
 
-```
+```text
 [[0.66  0.34 ]
  [0.699 0.301]
  [0.536 0.464]
@@ -304,7 +304,7 @@ print(round(z, 3), round(sigmoid(z), 3))         # sigmoid(z) phải khớp pred
 
 **Kết quả mẫu:**
 
-```
+```text
 -0.661 0.34
 ```
 
@@ -320,7 +320,7 @@ print(round(log_loss(yte, mh.predict_proba(Xte_s)[:, 1]), 3),        # mô hình
 
 **Kết quả mẫu:**
 
-```
+```text
 0.491 0.611
 ```
 
@@ -339,7 +339,7 @@ print(round(mh.intercept_[0], 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 checking_status_no checking   -0.712
 age                           -0.104
 checking_status_>=200         -0.102

@@ -57,7 +57,7 @@ print(yte.value_counts().to_dict())        # tập test có bao nhiêu khách m�
 
 **Kết quả mẫu:**
 
-```
+```text
 {0: 140, 1: 60}
 ```
 
@@ -70,7 +70,7 @@ print(yte.value_counts().to_dict())        # tập test có bao nhiêu khách m�
 - **Định nghĩa:** Bảng đếm có bao nhiêu mẫu rơi vào mỗi cặp (nhãn thật, nhãn dự đoán).
 - **Ví dụ đời thực:** Bảng tổng kết sau một mùa kiểm tra an ninh sân bay: bắt đúng bao nhiêu người mang đồ cấm, chặn nhầm bao nhiêu người vô tội...
 
-```
+```text
                          DỰ ĐOÁN
                     Âm (0)         Dương (1)
              ┌───────────────┬───────────────┐
@@ -102,7 +102,7 @@ print(tn, fp, fn, tp)
 
 **Kết quả mẫu:**
 
-```
+```text
 [[129  11]
  [ 41  19]]
 129 11 41 19
@@ -114,7 +114,7 @@ print(tn, fp, fn, tp)
 
 ## 4. Accuracy và nghịch lý
 
-```
+```text
                TP + TN
   Accuracy = ───────────    = tỉ lệ đoán đúng trên tổng số
               tổng số
@@ -136,7 +136,7 @@ print(accuracy_score(yte, d_moc), recall_score(yte, d_moc),
 
 **Kết quả mẫu:**
 
-```
+```text
 0.7 0.0 0.0
 ```
 
@@ -151,7 +151,7 @@ Mốc "không làm gì" đạt **70%**, chỉ kém mô hình 4 điểm phần tr
 - **Câu hỏi:** "Trong những người **mô hình báo** là vỡ nợ, bao nhiêu % **thật sự** vỡ nợ?"
 - **Ví dụ đời thực:** Bộ lọc spam: trong những email bị đưa vào thư mục Spam, bao nhiêu % thật là spam? Precision thấp = **email quan trọng bị chôn oan** trong Spam.
 
-```
+```text
                  TP
   Precision = ─────────
                TP + FP
@@ -164,7 +164,7 @@ Mốc "không làm gì" đạt **70%**, chỉ kém mô hình 4 điểm phần tr
 - **Câu hỏi:** "Trong những người **thật sự** vỡ nợ, mô hình **bắt được** bao nhiêu %?"
 - **Ví dụ đời thực:** Xét nghiệm ung thư: trong những người có bệnh, xét nghiệm phát hiện được bao nhiêu %? Recall thấp = **bỏ sót người bệnh**.
 
-```
+```text
                TP
   Recall = ─────────
              TP + FN
@@ -172,7 +172,7 @@ Mốc "không làm gì" đạt **70%**, chỉ kém mô hình 4 điểm phần tr
 
 **Tính:** 19 / (19 + 41) = 19 / 60 ≈ **0,317**.
 
-```
+```text
   Precision nhìn vào CỘT "dự đoán Dương"     Recall nhìn vào HÀNG "thật Dương"
            ┌─────┬─────┐                          ┌─────┬─────┐
            │ TN  │ FP ◄┼── Precision = TP/(TP+FP) │ TN  │ FP  │
@@ -185,7 +185,7 @@ Mốc "không làm gì" đạt **70%**, chỉ kém mô hình 4 điểm phần tr
 
 - **Định nghĩa:** Trung bình **điều hòa** của Precision và Recall. Cao khi **cả hai** cùng cao.
 
-```
+```text
             2 × Precision × Recall
   F1 = ────────────────────────────
            Precision + Recall
@@ -207,7 +207,7 @@ print(classification_report(yte, du_doan, target_names=["Trả tốt", "Vỡ n�
 
 **Kết quả mẫu:**
 
-```
+```text
 0.74 0.633 0.317 0.422
               precision    recall  f1-score   support
 
@@ -252,7 +252,7 @@ for t in [0.2, 0.3, 0.4, 0.5, 0.6]:
 
 **Kết quả mẫu:**
 
-```
+```text
 Ngưỡng 0.2: TP=54 FP= 75 FN= 6 TN= 65 | Precision=0.42 Recall=0.90 F1=0.57 | Chi phí=105
 Ngưỡng 0.3: TP=49 FP= 54 FN=11 TN= 86 | Precision=0.48 Recall=0.82 F1=0.60 | Chi phí=109
 Ngưỡng 0.4: TP=43 FP= 23 FN=17 TN=117 | Precision=0.65 Recall=0.72 F1=0.68 | Chi phí=108
@@ -260,7 +260,7 @@ Ngưỡng 0.5: TP=19 FP= 11 FN=41 TN=129 | Precision=0.63 Recall=0.32 F1=0.42 | 
 Ngưỡng 0.6: TP=13 FP=  2 FN=47 TN=138 | Precision=0.87 Recall=0.22 F1=0.35 | Chi phí=237
 ```
 
-```
+```text
  ngưỡng thấp ◄──────────────────────────────► ngưỡng cao
  "Nghi ngờ tất cả"                             "Chỉ báo khi rất chắc"
  Recall cao, Precision thấp                    Precision cao, Recall thấp
@@ -275,7 +275,7 @@ Ngưỡng 0.6: TP=13 FP=  2 FN=47 TN=138 | Precision=0.87 Recall=0.22 F1=0.35 | 
 
 Tài liệu gốc của bộ German Credit cho một **ma trận chi phí**: cho kẻ vỡ nợ vay (FN) gây thiệt hại **gấp 5 lần** từ chối nhầm khách tốt (FP).
 
-```
+```text
   Chi phí = 5 × FN + 1 × FP
 ```
 
@@ -313,13 +313,13 @@ print(round(roc_auc_score(yte, p), 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 0.803
 ```
 
 **Bạn sẽ thấy:** đường cong xanh vồng lên phía **góc trên bên trái**, nằm trên đường chéo nét đứt. Ví dụ ở FPR ≈ 0,17 (báo nhầm 17% khách tốt), TPR đã đạt khoảng 0,72 (bắt được 72% kẻ vỡ nợ).
 
-```
+```text
  TPR ▲
   1  ┤       ___________●  ← mô hình hoàn hảo đi qua góc (0, 1)
      │     ╱‾
@@ -347,7 +347,7 @@ print(round((p_vo_no[:, None] > p_tot[None, :]).mean(), 3))   # None: thêm chi�
 
 **Kết quả mẫu:**
 
-```
+```text
 0.803
 ```
 

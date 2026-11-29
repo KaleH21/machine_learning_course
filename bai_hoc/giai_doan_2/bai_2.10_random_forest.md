@@ -54,7 +54,7 @@ for seed in [1, 2, 3]:
 
 **Kết quả mẫu:**
 
-```
+```text
 1 checking_status_no checking 0.726
 2 checking_status_no checking 0.692
 3 checking_status_no checking 0.666
@@ -80,7 +80,7 @@ for i in range(3):
 
 **Kết quả mẫu:**
 
-```
+```text
 ['E' 'D' 'C' 'B' 'B']
 ['A' 'A' 'A' 'A' 'E']
 ['D' 'E' 'C' 'D' 'E']
@@ -98,7 +98,7 @@ print(round(np.mean(ti_le), 3), round(1 - (1 - 1 / n) ** n, 3))           # mô 
 
 **Kết quả mẫu:**
 
-```
+```text
 0.633 0.632
 ```
 
@@ -114,7 +114,7 @@ Chỉ bootstrap thôi chưa đủ. Nếu có một đặc trưng **rất mạnh*
 
 Random Forest thêm một bước: ở **mỗi nút**, cây chỉ được xét một **tập con ngẫu nhiên** các đặc trưng (mặc định √(số đặc trưng) với phân loại). Với 48 đặc trưng, mỗi nút chỉ được xét khoảng 7 cột ngẫu nhiên. Đôi khi đặc trưng mạnh nhất không có mặt, cây buộc phải tìm câu hỏi khác → các cây **thật sự đa dạng**.
 
-```
+```text
                       Dữ liệu train
           ┌──────────────┼──────────────┐
      Bootstrap 1     Bootstrap 2  ...  Bootstrap 500
@@ -148,7 +148,7 @@ print("Acc train:", round(rf.score(Xtr, ytr), 3), "| Acc test:", round(rf.score(
 
 **Kết quả mẫu:**
 
-```
+```text
 Acc train: 1.0 | Acc test: 0.77 | AUC test: 0.799 | OOB: 0.764
 ```
 
@@ -185,7 +185,7 @@ for n_cay in [1, 10, 50, 100, 300, 1000]:
 
 **Kết quả mẫu:**
 
-```
+```text
    1 cây: AUC test = 0.589
   10 cây: AUC test = 0.719
   50 cây: AUC test = 0.772
@@ -221,7 +221,7 @@ print(imp.head(8).round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 credit_amount                  0.114
 age                            0.087
 duration                       0.087
@@ -251,7 +251,7 @@ print(pis.tail(3).round(3))
 
 **Kết quả mẫu:**
 
-```
+```text
 checking_status_no checking                      0.069
 duration                                         0.018
 checking_status_<0                               0.018
@@ -300,7 +300,7 @@ print(pd.Series(rfr.feature_importances_, index=cot).sort_values(ascending=False
 
 **Kết quả mẫu** (khoảng vài giây):
 
-```
+```text
 R² train: 0.973 | R² test: 0.793 | MAE test: 29.1 | OOB R²: 0.797
 thu_nhap           0.425
 km_tp_lon          0.166
@@ -337,7 +337,7 @@ print(du_doan_tung_cay[:5].round(1), "| TB:", round(du_doan_tung_cay.mean(), 1),
 
 **Kết quả mẫu:**
 
-```
+```text
 [66.1 57.4 49.4 84.4 64.9] | TB: 55.6 | rừng: 55.6 | thật: 52.6 | ĐLC: 9.7
 ```
 

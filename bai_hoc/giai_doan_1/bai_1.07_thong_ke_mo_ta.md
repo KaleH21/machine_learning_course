@@ -21,7 +21,7 @@ Một startup đăng tin tuyển dụng: *"Lương trung bình nhân viên: 64,5
 
 Bạn nộp đơn, được nhận, và nhận lương 15 triệu. Bạn hỏi đồng nghiệp. Ai cũng 12–22 triệu. Hóa ra bảng lương 10 người là:
 
-```
+```text
 12  13  14  15  15  16  18  20  22  500
                                     ↑
                               lương CEO
@@ -37,7 +37,7 @@ print("Trung bình:", luong.mean(), "| Trung vị:", luong.median(), "| Mode:", 
 
 **Kết quả mẫu:**
 
-```
+```text
 Trung bình: 64.5 | Trung vị: 15.5 | Mode: [15]
 ```
 
@@ -56,7 +56,7 @@ Bài này dạy bạn **không bị lừa bởi con số**, và quan trọng hơ
 
 **Công thức:**
 
-```
+```text
         x₁ + x₂ + ... + xₙ
   x̄ = ────────────────────
                n
@@ -105,7 +105,7 @@ Bài này dạy bạn **không bị lừa bởi con số**, và quan trọng hơ
 
 Hai quán cà phê có điểm đánh giá 5 ngày gần nhất (thang 10):
 
-```
+```text
 Quán A: 7  8  8  9  8     → trung bình 8
 Quán B: 4 10  6 12  8     → trung bình 8
 ```
@@ -119,7 +119,7 @@ Quán B: 4 10  6 12  8     → trung bình 8
 
 **Công thức (phương sai mẫu):**
 
-```
+```text
         (x₁ − x̄)² + (x₂ − x̄)² + ... + (xₙ − x̄)²
   s² = ─────────────────────────────────────────
                       n − 1
@@ -165,7 +165,7 @@ for ten, x in [("Quán A", a), ("Quán B", b)]:
 
 **Kết quả mẫu:**
 
-```
+```text
 Quán A TB = 8.0 | phương sai = 0.5 | ĐLC = 0.71
 Quán B TB = 8.0 | phương sai = 10.0 | ĐLC = 3.16
 ```
@@ -180,7 +180,7 @@ print(np.var(b), np.var(b, ddof=1), pd.Series(b).var())
 
 **Kết quả mẫu:**
 
-```
+```text
 8.0 10.0 10.0
 ```
 
@@ -202,7 +202,7 @@ print(luong.quantile([0.25, 0.5, 0.75, 0.9]).tolist())   # phân vị 25%, 50%, 
 
 **Kết quả mẫu:**
 
-```
+```text
 [14.25, 15.5, 19.5, 69.79999999999983]
 ```
 
@@ -233,7 +233,7 @@ print(luong.quantile([0.25, 0.5, 0.75, 0.9]).tolist())   # phân vị 25%, 50%, 
 
 ### 5.2. Ba hình dáng hay gặp
 
-```
+```text
    Phân phối chuẩn           Lệch phải                  Lệch trái
    (đối xứng)                (đuôi dài bên phải)        (đuôi dài bên trái)
 
@@ -266,13 +266,13 @@ for k in [1, 2, 3]:
 
 **Kết quả mẫu:**
 
-```
+```text
 Trong khoảng ±1 ĐLC: 68.4%
 Trong khoảng ±2 ĐLC: 95.5%
 Trong khoảng ±3 ĐLC: 99.7%
 ```
 
-```
+```text
                       ▄▄███▄▄
                    ▄██████████▄
                 ▄████████████████▄
@@ -304,7 +304,7 @@ for c in ["gia_nha", "thu_nhap", "dan_so", "tuoi_nha"]:
 
 **Kết quả mẫu:**
 
-```
+```text
 gia_nha TB = 207300.91 | Trung vị = 180400.0 | skew = 0.97
 thu_nhap TB = 3.88 | Trung vị = 3.54 | skew = 1.63
 dan_so TB = 1429.57 | Trung vị = 1167.0 | skew = 5.19
@@ -344,7 +344,7 @@ plt.show()
 
 **Kết quả mẫu:**
 
-```
+```text
 Skew sau log: -0.97
 ```
 
@@ -360,7 +360,7 @@ Skew sau log: -0.97
 - **Hệ số tương quan Pearson (r):** con số từ −1 đến +1 đo mức độ đó.
 - **Ví dụ đời thực:** Diện tích nhà và giá nhà: nhà càng rộng càng đắt → tương quan dương mạnh.
 
-```
+```text
  r ≈ +1               r ≈ 0                 r ≈ −1
  (cùng tăng)          (không liên quan      (cái này tăng,
                        theo đường thẳng)     cái kia giảm)
@@ -381,7 +381,7 @@ Skew sau log: -0.97
 
 ### 6.2. Công thức
 
-```
+```text
               Σ (xᵢ − x̄)(yᵢ − ȳ)
   r = ──────────────────────────────────
        √Σ(xᵢ − x̄)²  ×  √Σ(yᵢ − ȳ)²
@@ -422,7 +422,7 @@ print(round(r, 4), np.corrcoef(dien_tich, gia)[0, 1].round(4))   # tự tính vs
 
 **Kết quả mẫu:**
 
-```
+```text
 0.9944 0.9944
 ```
 
@@ -434,7 +434,7 @@ print(df[["thu_nhap", "tuoi_nha", "dan_so", "gia_nha"]].corr().round(2))
 
 **Kết quả mẫu:**
 
-```
+```text
           thu_nhap  tuoi_nha  dan_so  gia_nha
 thu_nhap      1.00     -0.12   -0.00     0.69
 tuoi_nha     -0.12      1.00   -0.30     0.11
@@ -456,7 +456,7 @@ print(df.drop(columns="log_dan_so").corr()["gia_nha"].sort_values(ascending=Fals
 
 **Kết quả mẫu:**
 
-```
+```text
 gia_nha           1.000
 thu_nhap          0.692
 tong_phong        0.131
@@ -483,7 +483,7 @@ print(round(np.corrcoef(x, y)[0, 1], 4))
 
 **Kết quả mẫu:**
 
-```
+```text
 0.0
 ```
 
@@ -499,7 +499,7 @@ print(df[["thu_nhap", "gia_nha"]].corr(method="spearman").round(3).iloc[0, 1])
 
 **Kết quả mẫu:**
 
-```
+```text
 0.681
 ```
 

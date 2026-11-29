@@ -77,7 +77,7 @@ print(sorted(pipe.get_params().keys())[:6])        # xem tên các siêu tham s�
 
 **Kết quả mẫu:**
 
-```
+```text
 ['chuan_hoa', 'chuan_hoa__copy', 'chuan_hoa__with_mean', 'chuan_hoa__with_std', 'memory', 'steps']
 ```
 
@@ -96,7 +96,7 @@ print(f"{time.time() - t0:.1f} giây | Tốt nhất: {gs.best_params_} | AUC CV 
 
 **Kết quả mẫu:**
 
-```
+```text
 4.1 giây | Tốt nhất: {'svm__C': 10, 'svm__gamma': 0.01} | AUC CV = 0.9971
 ```
 
@@ -111,7 +111,7 @@ print(kq.pivot_table(index="param_svm__C", columns="param_svm__gamma", values="m
 
 **Kết quả mẫu:**
 
-```
+```text
 param_svm__gamma   0.001   0.010   0.100   1.000
 param_svm__C                                    
 0.1               0.9859  0.9893  0.9810  0.9506
@@ -140,7 +140,7 @@ print("AUC test (mặc định): ", round(roc_auc_score(yte, mac_dinh.decision_f
 
 **Kết quả mẫu:**
 
-```
+```text
 AUC test (tinh chỉnh): 0.9987
 AUC CV  (mặc định):   0.9951
 AUC test (mặc định):  0.9969
@@ -156,7 +156,7 @@ Tinh chỉnh cải thiện nhẹ (CV: 0,9951 → 0,9971; test: 0,9969 → 0,9987
 
 Thường chỉ **vài** siêu tham số thật sự quan trọng, nhưng bạn không biết trước là cái nào.
 
-```
+```text
  Grid Search 3×3 = 9 lần thử             Random Search 9 lần thử
  Tham số B (không quan trọng)            Tham số B
    ▲                                       ▲
@@ -184,7 +184,7 @@ print(np.sort(loguniform(1e-3, 1e2).rvs(size=8, random_state=0)).round(4))   # 8
 
 **Kết quả mẫu:**
 
-```
+```text
 [ 0.1313  0.1541  0.5302  0.5547  1.0323  1.6962  3.7666 28.765 ]
 ```
 
@@ -229,7 +229,7 @@ print("MAE CV tốt nhất:", round(-rs.best_score_, 2))
 
 **Kết quả mẫu** (khoảng 1–2 phút):
 
-```
+```text
 79 giây
 {'colsample_bytree': 0.6002, 'learning_rate': 0.0332, 'min_child_samples': 7, 'num_leaves': 110, 'reg_lambda': 0.0046, 'subsample': 0.8136}
 MAE CV tốt nhất: 26.49
@@ -249,7 +249,7 @@ print("MAE test mặc định:", round(mean_absolute_error(yte, mac_dinh.predict
 
 **Kết quả mẫu:**
 
-```
+```text
 MAE CV mặc định: 27.72
 MAE test mặc định: 26.8 | MAE test tinh chỉnh: 25.85
 ```
@@ -266,7 +266,7 @@ print(kq2[["param_learning_rate", "param_num_leaves", "mean_test_score"]].tail(2
 
 **Kết quả mẫu:**
 
-```
+```text
     param_learning_rate  param_num_leaves  mean_test_score
 24                0.033               110          -26.489
 15                0.015                80          -27.085

@@ -59,9 +59,9 @@ Bạn là ML Engineer tại một công ty tư vấn dữ liệu. Tuần này b�
 
 ---
 
-# PHẦN A: DỰ ĐOÁN GIÁ NHÀ
+## PHẦN A: DỰ ĐOÁN GIÁ NHÀ
 
-## A1. Chuẩn bị và chia dữ liệu
+### A1. Chuẩn bị và chia dữ liệu
 
 **Yêu cầu:** đọc dữ liệu, đổi tên cột, bỏ các khu bị giới hạn trần giá, đổi giá sang nghìn USD, chia 80/20 với `random_state=42`.
 
@@ -87,11 +87,11 @@ print(train_raw.shape, test_raw.shape)
 
 **Kết quả mẫu:**
 
-```
+```text
 (12948, 9) (3238, 9)
 ```
 
-## A2. Tạo đặc trưng
+### A2. Tạo đặc trưng
 
 **Yêu cầu:** viết hàm `them_dac_trung(d)` tạo các đặc trưng đã kiểm chứng ở bài 2.16 (tỉ lệ, khoảng cách tới LA/SF, log). Áp dụng cho cả train và test.
 
@@ -118,7 +118,7 @@ Xtr, ytr = train[DAC_TRUNG], train["gia_nha"]
 Xte, yte = test[DAC_TRUNG], test["gia_nha"]
 ```
 
-## A3. So sánh mô hình bằng cross-validation
+### A3. So sánh mô hình bằng cross-validation
 
 **Yêu cầu:** so sánh ít nhất: mốc, Linear Regression (có chuẩn hóa), Random Forest, LightGBM. Dùng `KFold(5, shuffle=True, random_state=42)` và MAE.
 
@@ -147,7 +147,7 @@ for ten, m in ung_vien.items():
 
 **Kết quả mẫu** (khoảng 1 phút):
 
-```
+```text
 Mốc (trung bình)  : MAE CV =  78.8 ± 1.4
 Linear Regression : MAE CV =  42.2 ± 0.8
 Random Forest     : MAE CV =  30.3 ± 0.7
@@ -156,7 +156,7 @@ LightGBM          : MAE CV =  27.9 ± 0.7
 
 LightGBM tốt nhất, và chênh lệch với Random Forest (2,4) **lớn hơn nhiều** độ dao động (±0,7): có thể tin là thật.
 
-## A4. Tinh chỉnh
+### A4. Tinh chỉnh
 
 **Yêu cầu:** tinh chỉnh LightGBM bằng `RandomizedSearchCV` (20–30 lần thử). So với mặc định.
 
@@ -178,14 +178,14 @@ print("MAE CV tốt nhất:", round(-rs.best_score_, 2))
 
 **Kết quả mẫu** (khoảng 2–3 phút):
 
-```
+```text
 {'colsample_bytree': 0.5078, 'learning_rate': 0.0356, 'min_child_samples': 5, 'num_leaves': 77, 'reg_lambda': 1.8275, 'subsample': 0.8827}
 MAE CV tốt nhất: 27.31
 ```
 
 Cải thiện từ 27,9 xuống 27,3, tức 0,6 nghìn USD, xấp xỉ bằng độ dao động giữa các fold (±0,7). Có ích nhưng không lớn: ghi trung thực như vậy vào báo cáo, đừng thổi phồng.
 
-## A5. Đánh giá trên test và phân tích lỗi
+### A5. Đánh giá trên test và phân tích lỗi
 
 **Yêu cầu:**
 1. Tính MAE, R², MAPE trên test (**một lần**).
@@ -206,7 +206,7 @@ print("Trung vị sai số:", round(np.median(sai), 1), "| 10% tệ nhất sai t
 
 **Kết quả mẫu:**
 
-```
+```text
 TEST: MAE = 26.4 | R² = 0.832 | MAPE = 15.5%
 Trung vị sai số: 17.3 | 10% tệ nhất sai trên: 60.6
 ```
@@ -228,7 +228,7 @@ print(ket.groupby("nhom_gia", observed=True).agg(
 
 **Kết quả mẫu:**
 
-```
+```text
            so_khu   gia_tb     mae   mape
 nhom_km                                  
 <25 km        861  223.639  29.305  0.131
@@ -254,7 +254,7 @@ print(pd.Series(pi.importances_mean, index=DAC_TRUNG).sort_values(ascending=Fals
 
 **Kết quả mẫu:**
 
-```
+```text
 vi_do               36.1
 kinh_do             32.5
 log_km_tp_lon       18.7
@@ -266,7 +266,7 @@ dtype: float64
 
 Xáo trộn vĩ độ → MAE tăng thêm 36 nghìn USD. **Vị trí** là yếu tố số 1 (vĩ độ, kinh độ, khoảng cách tới thành phố lớn), rồi đến **thu nhập**. (Thu nhập có 2 cột: `thu_nhap` và `log_thu_nhap` gần như trùng thông tin, nên permutation importance của từng cột bị "chia nhỏ", bài 2.10.)
 
-## A6. Đóng gói mô hình
+### A6. Đóng gói mô hình
 
 **Yêu cầu:** tạo một pipeline nhận **dữ liệu thô** (9 cột gốc) và trả về giá dự đoán. Lưu bằng joblib.
 
@@ -290,7 +290,7 @@ joblib.dump(mo_hinh_nha, "mo_hinh_gia_nha.joblib")
 
 **Kết quả mẫu:**
 
-```
+```text
 [ 52.  179.4] [ 52.6 178.4]
 ```
 
@@ -298,9 +298,9 @@ joblib.dump(mo_hinh_nha, "mo_hinh_gia_nha.joblib")
 
 ---
 
-# PHẦN B: CHẤM ĐIỂM TÍN DỤNG
+## PHẦN B: CHẤM ĐIỂM TÍN DỤNG
 
-## B1. Chuẩn bị, chia dữ liệu, dựng tiền xử lý
+### B1. Chuẩn bị, chia dữ liệu, dựng tiền xử lý
 
 **Yêu cầu:** tải dữ liệu, tạo y (1 = vỡ nợ), chia 80/20 **có stratify**, dựng `ColumnTransformer` cho cột số và cột chữ.
 
@@ -328,7 +328,7 @@ tien_xu_ly = ColumnTransformer([
 ])
 ```
 
-## B2. So sánh mô hình
+### B2. So sánh mô hình
 
 **Yêu cầu:** so sánh ít nhất 3 mô hình bằng AUC với `StratifiedKFold(5, shuffle=True, random_state=42)`. Thử thêm Logistic Regression với regularization mạnh hơn (C = 0,1).
 
@@ -355,7 +355,7 @@ for ten, m in ung_vien_c.items():
 
 **Kết quả mẫu:**
 
-```
+```text
 Logistic (C=1)   : AUC CV = 0.771 ± 0.053
 Logistic (C=0.1) : AUC CV = 0.784 ± 0.050
 Random Forest    : AUC CV = 0.794 ± 0.040
@@ -365,7 +365,7 @@ LightGBM         : AUC CV = 0.783 ± 0.034
 - Regularization mạnh hơn giúp Logistic tăng từ 0,771 lên 0,784 (bài 2.17 đã thấy Logistic C=1 hơi overfit).
 - Random Forest cao nhất (0,794). Chênh lệch giữa các mô hình nhỏ hơn độ dao động: **chưa thể khẳng định** chắc chắn. Chọn Random Forest vì vừa cao nhất vừa ổn định. Logistic (C = 0,1) là lựa chọn thay thế tốt nếu ngân hàng cần **giải thích từng hệ số**.
 
-## B3. Chọn ngưỡng theo chi phí (trên train, bằng CV)
+### B3. Chọn ngưỡng theo chi phí (trên train, bằng CV)
 
 **Yêu cầu:** chi phí = 5 × FN + 1 × FP. Tìm ngưỡng làm chi phí nhỏ nhất, **không dùng tập test**.
 
@@ -392,7 +392,7 @@ print("Ngưỡng tốt nhất:", nguong_tot)
 
 **Kết quả mẫu:**
 
-```
+```text
                 0      1       2      3       4      5       6      7       8      9       10      11       12      13       14
 nguong        0.05    0.1    0.15    0.2    0.25    0.3    0.35    0.4    0.45    0.5    0.55     0.6     0.65     0.7     0.75
 chi_phi_cv  542.00  481.0  423.00  429.0  407.00  468.0  516.00  608.0  758.00  822.0  994.00  1093.0  1158.00  1191.0  1195.00
@@ -401,7 +401,7 @@ Ngưỡng tốt nhất: 0.25
 
 Chi phí thấp nhất ở ngưỡng **0,25** (407), gần một nửa so với ngưỡng mặc định 0,5 (822).
 
-## B4. Đánh giá trên test
+### B4. Đánh giá trên test
 
 **Yêu cầu:** huấn luyện mô hình cuối trên toàn bộ train, đánh giá trên test với ngưỡng 0,5 và ngưỡng đã chọn. So sánh với hai chiến lược "ngây thơ": **cho vay tất cả** và **từ chối tất cả**.
 
@@ -424,7 +424,7 @@ print("Từ chối tất cả: chi phí", (yte_c == 0).sum())              # m�
 
 **Kết quả mẫu:**
 
-```
+```text
 AUC test: 0.801
 Ngưỡng 0.5: TP=24 FP=10 FN=36 TN=130 | Recall=0.40 Precision=0.71 | Chi phí=190 | Từ chối 17%
 Ngưỡng 0.25: TP=52 FP=64 FN=8 TN=76 | Recall=0.87 Precision=0.45 | Chi phí=104 | Từ chối 58%
@@ -445,7 +445,7 @@ Từ chối tất cả: chi phí 140
 - Với ngưỡng 0,25: bắt được **87%** khách xấu, nhưng **từ chối 58%** số hồ sơ, trong đó 64 / 140 khách tốt (46%) bị từ chối oan.
 - **Giới hạn của ma trận chi phí:** nó chưa tính **lợi nhuận** từ khách tốt được cho vay, cũng chưa tính khách bị từ chối sẽ sang ngân hàng khác. Một ngân hàng thật sẽ không chấp nhận từ chối 58% hồ sơ. **Đề xuất:** dùng 3 vùng thay vì 2: điểm thấp → duyệt tự động; điểm cao → từ chối; vùng giữa → **chuyển nhân viên thẩm định**. Mô hình hỗ trợ con người, không thay thế.
 
-## B5. Giải thích mô hình
+### B5. Giải thích mô hình
 
 **Yêu cầu:** dùng permutation importance (AUC) trên test, lấy 6 yếu tố quan trọng nhất.
 
@@ -458,7 +458,7 @@ print(pd.Series(pi_c.importances_mean, index=X.columns).sort_values(ascending=Fa
 
 **Kết quả mẫu:**
 
-```
+```text
 checking_status    0.134
 credit_history     0.020
 duration           0.019
@@ -472,7 +472,7 @@ Vì permutation importance áp dụng trên **dữ liệu thô** đưa vào pipe
 
 > ⚠️ **Lưu ý đạo đức:** dữ liệu có cột `personal_status` (gộp giới tính và tình trạng hôn nhân) và `foreign_worker` (lao động nước ngoài). Dùng chúng để từ chối cho vay có thể là **phân biệt đối xử** và vi phạm pháp luật ở nhiều nước. Bài tập mở rộng: bỏ hai cột này, đo lại AUC và chi phí. Nếu mô hình gần như không kém đi, **không có lý do gì** để giữ chúng.
 
-## B6. Đóng gói
+### B6. Đóng gói
 
 ```python
 joblib.dump({"mo_hinh": chon, "nguong": nguong_tot}, "mo_hinh_tin_dung.joblib")   # lưu cả ngưỡng!
@@ -482,7 +482,7 @@ print(chon.predict_proba(kh)[:, 1].round(3), yte_c.iloc[:2].values)
 
 **Kết quả mẫu:**
 
-```
+```text
 [0.272 0.277] [0 0]
 ```
 
@@ -492,7 +492,7 @@ Hai khách này có điểm rủi ro 0,27–0,28, **vượt** ngưỡng 0,25 →
 
 ## 5. Báo cáo mẫu (dán vào Notion)
 
-```
+```text
 BÁO CÁO PROJECT 1
 
 ━━━━ A. CÔNG CỤ ƯỚC GIÁ NHÀ ━━━━

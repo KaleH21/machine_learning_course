@@ -42,7 +42,7 @@ Ký hiệu: **P(A)** = xác suất sự việc A xảy ra.
 
 **Công thức đơn giản nhất** (khi mọi khả năng đều như nhau):
 
-```
+```text
             số trường hợp A xảy ra
   P(A) = ───────────────────────────
             tổng số trường hợp
@@ -66,7 +66,7 @@ for n in [10, 100, 10_000, 1_000_000]:
 
 **Kết quả mẫu:**
 
-```
+```text
        10 lần tung: tỉ lệ ra mặt 6 = 0.1000
       100 lần tung: tỉ lệ ra mặt 6 = 0.1300
     10000 lần tung: tỉ lệ ra mặt 6 = 0.1628
@@ -98,7 +98,7 @@ Càng tung nhiều, tỉ lệ càng gần 1/6 = 0,1667. Đây là **Luật số 
 
 **Công thức:**
 
-```
+```text
                P(A và B)
   P(A | B) = ─────────────
                 P(B)
@@ -121,7 +121,7 @@ print(pd.crosstab(emails["co_mien_phi"], emails["spam"], margins=True))
 
 **Kết quả mẫu:**
 
-```
+```text
 spam          0   1  All
 co_mien_phi             
 0            66  12   78
@@ -143,7 +143,7 @@ print(p_spam, p_mf_neu_spam, round(p_spam_neu_mf, 3))
 
 **Kết quả mẫu:**
 
-```
+```text
 0.3 0.6 0.818
 ```
 
@@ -162,7 +162,7 @@ Khi lọc spam, ta **biết** email có chữ gì, và **muốn tính** P(spam |
 
 ### 4.1. Công thức
 
-```
+```text
                P(B | A) × P(A)
   P(A | B) = ───────────────────
                     P(B)
@@ -177,7 +177,7 @@ Khi lọc spam, ta **biết** email có chữ gì, và **muốn tính** P(spam |
 
 **Tính P(B)** bằng cách cộng hai đường dẫn tới B:
 
-```
+```text
   P(B) = P(B | A) × P(A)  +  P(B | không A) × P(không A)
 ```
 
@@ -202,7 +202,7 @@ A = có bệnh, B = dương tính.
 
 **Vì sao thấp vậy?** Hình dung 10.000 người đi xét nghiệm:
 
-```
+```text
                       10.000 người
                ┌──────────┴──────────┐
          100 có bệnh (1%)      9.900 khỏe (99%)
@@ -230,7 +230,7 @@ print(benh.sum(), duong.sum(), (benh & duong).sum(), round(benh[duong].mean(), 4
 
 **Kết quả mẫu** (số ngẫu nhiên; nếu chạy các ô theo thứ tự khác, kết quả sẽ hơi khác):
 
-```
+```text
 9847 59615 9737 0.1633
 ```
 
@@ -254,7 +254,7 @@ Trong 59.615 người dương tính, chỉ 16,3% thật sự có bệnh. Khớp 
 
 **Công thức:**
 
-```
+```text
   E[X] = x₁·p₁ + x₂·p₂ + ... + xₙ·pₙ
 ```
 
@@ -287,7 +287,7 @@ print(gia_tri @ xac_suat, xac_suat.sum())    # kỳ vọng = tích vô hướng;
 
 **Kết quả mẫu:**
 
-```
+```text
 24500.0 1.0
 ```
 
@@ -315,7 +315,7 @@ print(rng.uniform(0, 1, size=5).round(3))      # 5 số đều trong [0, 1)
 
 **Kết quả mẫu** (số ngẫu nhiên):
 
-```
+```text
 [1 0 1 1 1 0 1 1 0 1]
 [2 5 3 2 5 5 3] 3.5714285714285716
 [0.424 0.482 0.741 0.415 0.718]
@@ -340,7 +340,7 @@ Kỳ vọng của Binomial là n × p = 100 × 0,03 = **3** khách/ngày. Trung 
 
 1. P(báo) = 0,95 × 0,02 + 0,10 × 0,98 = 0,019 + 0,098 = 0,117. P(gian lận | báo) = 0,019 / 0,117 ≈ **0,1624 ≈ 16%**.
 
-```
+```text
               10.000 giao dịch
           ┌──────────┴──────────┐
     200 gian lận            9.800 bình thường

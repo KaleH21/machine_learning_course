@@ -32,7 +32,7 @@ Nhánh này bắt đầu sau nền tảng chung Giai đoạn 0–3. CV1–CV4 x�
 
 - Bản mở rộng gồm **63 bài, 128 buổi**, tương đương khoảng **192–256 giờ**. Nếu học 4–6 buổi mỗi tuần thì dành khoảng **22–32 tuần sau nền tảng chung** để hoàn thành toàn nhánh. Tiến độ dự án thực tế phụ thuộc vào việc thu và gán nhãn dữ liệu.
 - CV1–CV4 gồm **38 bài, 74 buổi**. Học theo thứ tự các mã trong mỗi giai đoạn. CV5 có thể học sau CV1.11 nếu đã ôn toán. CV6 dùng kiến thức CV2, CV3 và Attention ở 3.12. CV7 chọn chuyên đề theo đầu ra dự án. Có thể học C.1 và C.6 song song với CV7.5–CV7.7. Dùng kết quả CV7.8 làm nền cho đồ án C.9 nếu tiếp tục triển khai cùng hệ thống.
-- **Đã biên soạn 27 bài** gồm [CV1.1–CV1.11](bai_hoc/giai_doan_cv1), [CV2.1–CV2.10](bai_hoc/giai_doan_cv2) và CV3.1–CV3.6. Các mã còn lại là đề cương. Dùng `TẠO BÀI [mã bài]` để yêu cầu biên soạn từng bài. Project CV-1, CV-2 và CV-3 là mốc thực hành giữa chặng.
+- **Đã biên soạn 31 bài** gồm [CV1.1–CV1.11](bai_hoc/giai_doan_cv1), [CV2.1–CV2.10](bai_hoc/giai_doan_cv2) và [CV3.1–CV3.10](bai_hoc/giai_doan_cv3). Các mã còn lại là đề cương. Dùng `TẠO BÀI [mã bài]` để yêu cầu biên soạn từng bài. Project CV-1, CV-2 và CV-3 là mốc thực hành giữa chặng.
 - Chủ đề U-Net trong CV4 cũ nằm ở CV4.1; SAM chuyển thành CV4.4. Vision Transformer và CLIP/VLM chuyển sang CV6.1 và CV6.3–CV6.4. OCR và khuôn mặt nằm ở CV7.1–CV7.2.
 
 | Mục tiêu | Thứ tự học phù hợp |

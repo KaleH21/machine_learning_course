@@ -8,7 +8,7 @@
 - Đọc được `explained_variance_ratio_`, chọn số thành phần cần giữ.
 - Dùng PCA để **vẽ dữ liệu nhiều chiều** lên mặt phẳng 2D.
 - Dùng PCA để **nén** dữ liệu và tăng tốc mô hình, và biết khi nào **không nên** dùng.
-- Biết vì sao PCA **bắt buộc chuẩn hóa**.
+- Phân biệt trừ trung bình với chuẩn hóa theo độ lệch chuẩn và chọn theo mục tiêu.
 
 **Chia buổi:**
 - **Buổi 1:** Mục 1 → 4 (trực giác, ví dụ 2 chiều, phương sai giải thích).
@@ -94,6 +94,48 @@ Tương quan 0,981 (bài 1.7): hai cột gần như "nói cùng một điều": 
         3  4  5  6  7  8  9
 ```
 
+### Cầu nối từ ma trận hai cột đến hướng PCA
+
+Bốn cặp điểm Toán–Lý giả lập là `(1, 1)`, `(5, 5)`, `(2, 4)`, `(4, 2)`. Hai cột cùng đơn vị điểm. Ta giữ thang gốc và đưa tâm `(3, 3)` về gốc. Gọi `Z` là ma trận sau khi trừ trung bình, có shape `(4, 2)`. Hàng đầu của `Z` là `(-2, -2)`.
+
+**Covariance matrix (ma trận hiệp phương sai)** gom phương sai từng cột lên đường chéo và mức biến thiên cùng nhau vào các ô còn lại. Với `n = 4`, tính `C = Z.T @ Z / (n - 1)`, có shape `(2, 2)` và đơn vị điểm bình phương. Ô ngoài đường chéo là `(4 + 4 − 1 − 1) / 3 = 2`. Hai ô đường chéo đều bằng `10 / 3`.
+
+```text
+    C = 1/3 × [[10,  6],
+               [ 6, 10]]
+```
+
+**Eigenvector (vectơ riêng)** là hướng giữ nguyên phương khi nhân với ma trận. Hệ số nhân là **eigenvalue (trị riêng)**. Với `C` ở trên, lấy `v = [1, 1] / √2` cho `C @ v = (16/3) × v`. Hướng vuông góc `[1, -1] / √2` có trị riêng `4/3`. Trị riêng là phương sai của điểm khi chiếu theo hướng đơn vị tương ứng. Chọn hướng có trị riêng lớn nhất làm PC1. Chiếu hàng đầu lên PC1 được `(-2 - 2) / √2 ≈ -2,83` điểm. PC1 giữ `(16/3) / (16/3 + 4/3) = 80%` phương sai.
+
+Chạy ô độc lập để tìm PC1 từ `C` rồi đối chiếu bằng scikit-learn. `eigh` trả vectơ riêng theo cột. Căn dấu để hai bộ tọa độ cùng chiều trên trục.
+
+```python
+import numpy as np
+from sklearn.decomposition import PCA
+
+X_nho = np.array([[1, 1], [5, 5], [2, 4], [4, 2]], dtype=float)
+Z = X_nho - X_nho.mean(axis=0)
+C = Z.T @ Z / (len(Z) - 1)
+tri_rieng, vec_rieng = np.linalg.eigh(C)
+i_pc1 = tri_rieng.argmax()
+pc1 = vec_rieng[:, i_pc1]
+toa_do = Z @ pc1
+
+pca_nho = PCA(n_components=1).fit(X_nho)
+dau = 1 if pc1 @ pca_nho.components_[0] >= 0 else -1
+print("Độ lớn hệ số:", np.abs(pc1).round(3))
+print("Tỉ lệ phương sai:", round(tri_rieng[i_pc1] / tri_rieng.sum(), 2))
+print(np.allclose(dau * toa_do, pca_nho.transform(X_nho).ravel()))
+```
+
+```text
+Độ lớn hệ số: [0.707 0.707]
+Tỉ lệ phương sai: 0.8
+True
+```
+
+Đổi dấu vectơ chỉ đảo chiều tọa độ, vẫn giữ cùng trục và cùng phương sai. **Singular Value Decomposition (phân rã giá trị kỳ dị, SVD)** cũng tìm được các hướng PCA trực tiếp từ ma trận đã trừ trung bình. Thư viện có bộ giải dựa trên SVD. Ở CV5, cách chọn hướng từ ma trận còn xuất hiện khi tìm nghiệm cho hệ ràng buộc hình học. [Machine Learning cơ bản, Vũ Hữu Tiệp, chương 7 và 20–21](../../sach_tham_khao/book_ML.pdf) · [Tài liệu PCA của scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html)
+
 ### 3.3. Code
 
 ```python
@@ -159,9 +201,11 @@ Chỉ lưu **1 con số** cho mỗi học sinh (thay vì 2), vẫn khôi phục 
 
 ## 5. Dữ liệu thật: 30 chỉ số tế bào ung thư → 2 chiều
 
-### 5.1. Bắt buộc chuẩn hóa
+### 5.1. Trừ trung bình và quyết định có đổi thang đo
 
-PCA tìm hướng có **phương sai lớn nhất**. Nếu một cột có đơn vị lớn (diện tích tế bào: hàng trăm, hàng nghìn), nó sẽ "chiếm" PC1 chỉ vì con số lớn.
+**Centering (trừ trung bình)** đưa trung bình từng cột về 0. `PCA` của scikit-learn tự học và trừ trung bình khi fit. **Standardization (chuẩn hóa theo độ lệch chuẩn)** chia tiếp mỗi cột cho độ lệch chuẩn để các cột có biến thiên trên cùng thang. Đây là lựa chọn theo đơn vị và mục tiêu. Với hai tọa độ cùng tính bằng pixel, giữ thang gốc nếu muốn phương sai phản ánh hình học theo pixel. Với chỉ số khác đơn vị như diện tích và độ tròn, thử chuẩn hóa nếu muốn mỗi chỉ số có cơ hội đóng góp tương đương về phương sai ban đầu.
+
+Ví dụ, cột `[10, 14]` có trung bình 12. Trừ trung bình được `[-2, 2]`. Nếu chia tiếp cho độ lệch chuẩn 2 tính theo quy ước của `StandardScaler`, ta được `[-1, 1]` không còn đơn vị. Khi PCA đứng trước một mô hình dự đoán, đặt cả hai bước trong pipeline và fit từng bước bằng train của fold.
 
 ```python
 from sklearn.datasets import load_breast_cancer
@@ -169,7 +213,7 @@ from sklearn.preprocessing import StandardScaler
 
 bc = load_breast_cancer(as_frame=True)
 
-p_raw = PCA().fit(bc.data)                        # ❌ không chuẩn hóa
+p_raw = PCA().fit(bc.data)  # Trừ trung bình, giữ thang đo gốc.
 print(p_raw.explained_variance_ratio_[:2].round(4))
 print(pd.Series(p_raw.components_[0], index=bc.data.columns).sort_values(key=abs, ascending=False).head(2).round(3))
 ```
@@ -183,12 +227,12 @@ mean area     0.517
 dtype: float64
 ```
 
-Không chuẩn hóa: PC1 "giải thích" 98,2%, nhưng thực chất PC1 **chỉ là cột diện tích** (worst area, mean area), vì diện tích có con số lớn nhất. 28 cột khác bị bỏ qua. Kết quả vô nghĩa.
+Trên thang đo gốc, PC1 giữ 98,2% phương sai và có hệ số lớn nhất ở hai cột diện tích. Kết quả phù hợp nếu cần giữ biến thiên của các đại lượng theo thang gốc. Mục sau đổi thang để xem cấu trúc chung của cả 30 chỉ số.
 
 ### 5.2. Có chuẩn hóa
 
 ```python
-Xs = StandardScaler().fit_transform(bc.data)      # ✅ chuẩn hóa trước
+Xs = StandardScaler().fit_transform(bc.data)  # Khám phá 30 chỉ số.
 pca = PCA().fit(Xs)
 print(pca.explained_variance_ratio_[:5].round(3), "| 2 PC đầu:", pca.explained_variance_ratio_[:2].sum().round(3))
 
@@ -248,32 +292,56 @@ plt.show()
 
 ## 6. PCA trước một mô hình
 
+Chạy sau mục 5.1 để có bộ dữ liệu `bc`. Giữ riêng 25% làm test, dùng phần còn lại để chia train và validation có phân tầng. Mục tiêu ví dụ là giữ ít thành phần nhất trong số các ứng viên có validation accuracy cách điểm cao nhất tối đa 0,02, tức 2 điểm phần trăm. Ví dụ, nếu điểm cao nhất là 0,98 thì 0,96 đạt tiêu chí. Ứng viên 30 thành phần giữ đủ chiều để đối chiếu.
+
 ```python
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.linear_model import LogisticRegression
 
-Xtr, Xte, ytr, yte = train_test_split(bc.data, bc.target, test_size=0.25, random_state=42, stratify=bc.target)
+X_dev, Xte, y_dev, yte = train_test_split(
+    bc.data, bc.target, test_size=0.25, random_state=42, stratify=bc.target
+)
+Xtr, Xval, ytr, yval = train_test_split(
+    X_dev, y_dev, test_size=0.25, random_state=42, stratify=y_dev
+)
+
+ung_vien = {}
 for k in [1, 2, 5, 10, 30]:
-    m = make_pipeline(StandardScaler(), PCA(n_components=k), LogisticRegression(max_iter=1000)).fit(Xtr, ytr)
-    print(f"{k:>2} thành phần: acc test = {m.score(Xte, yte):.3f}")
+    model = make_pipeline(
+        StandardScaler(), PCA(n_components=k),
+        LogisticRegression(max_iter=1000),
+    ).fit(Xtr, ytr)
+    diem = model.score(Xval, yval)
+    ung_vien[k] = (diem, model)
+    print(f"{k:>2} thành phần: accuracy validation = {diem:.3f}")
+
+diem_cao_nhat = max(diem for diem, _ in ung_vien.values())
+k_chon = min(k for k, (diem, _) in ung_vien.items()
+             if diem >= diem_cao_nhat - 0.02)
+print("Số thành phần đã chốt:", k_chon)
 ```
 
-**Kết quả mẫu:**
+Sau khi chốt, chạy ô báo cáo test cho mô hình đã chọn.
+
+```python
+mo_hinh = ung_vien[k_chon][1]
+print(f"Accuracy test: {mo_hinh.score(Xte, yte):.3f}")
+```
+
+**Kết quả mẫu**
 
 ```text
- 1 thành phần: acc test = 0.909
- 2 thành phần: acc test = 0.944
- 5 thành phần: acc test = 0.965
-10 thành phần: acc test = 0.979
-30 thành phần: acc test = 0.986
+1 thành phần: accuracy validation = 0.907
+ 2 thành phần: accuracy validation = 0.953
+ 5 thành phần: accuracy validation = 0.991
+10 thành phần: accuracy validation = 1.000
+30 thành phần: accuracy validation = 1.000
+Số thành phần đã chốt: 5
+Accuracy test: 0.965
 ```
 
-- Chỉ **1 con số** (PC1) đã phân loại đúng 91%.
-- 10 thành phần đạt 97,9%, gần bằng dùng đủ 30 (98,6%).
-- Ở đây giảm chiều **không làm tốt hơn**, vì Logistic Regression với 30 cột vốn đã ổn. PCA giúp khi: mô hình chậm, nhiều cột trùng thông tin, hoặc thuật toán dựa trên khoảng cách (KNN, K-Means).
-
-> ⚠️ Đặt PCA **trong pipeline**, sau StandardScaler. PCA cũng "học" (học hướng các trục) nên phải fit chỉ trên train (bài 1.11).
+Đặt cả `StandardScaler` và PCA trong pipeline để chúng học thống kê và hướng chiếu từ train. Nếu dùng CV, pipeline học lại các bước này trong mỗi fold. Khi chọn số thành phần, ghi rõ mức giảm điểm chấp nhận được và lợi ích cần đạt, chẳng hạn giảm số chiều để giảm chi phí tính toán.
 
 ---
 
@@ -286,7 +354,7 @@ from sklearn.datasets import load_digits
 
 dg = load_digits()
 print(dg.data.shape)
-pd_ = PCA().fit(dg.data)          # ảnh: các điểm ảnh cùng thang đo 0–16, không cần chuẩn hóa
+pd_ = PCA().fit(dg.data)          # Giữ thang pixel 0–16 để nén ảnh theo đơn vị gốc.
 tl = np.cumsum(pd_.explained_variance_ratio_)
 print("Số PC cần để đạt 50%, 80%, 90%, 95%:", [int(np.argmax(tl >= t)) + 1 for t in [0.5, 0.8, 0.9, 0.95]])
 print(PCA(n_components=0.95).fit(dg.data).n_components_)   # n_components < 1: tự chọn số PC đạt tỉ lệ đó
@@ -319,7 +387,7 @@ Nén 64 số xuống **29 số** (giảm hơn một nửa) mà vẫn giữ 95% t
 |---|---|
 | Nhanh, đơn giản, có sẵn mọi nơi | Thành phần mới **khó giải thích** (PC1 = 0,26 × độ lõm + 0,24 × chu vi + ...) |
 | Gộp các cột trùng thông tin | Chỉ bắt được quan hệ **tuyến tính** |
-| Giúp vẽ, tăng tốc, chống lời nguyền số chiều | Bắt buộc chuẩn hóa (khi cột khác đơn vị) |
+| Giúp vẽ, tăng tốc, chống lời nguyền số chiều | Kết quả nhạy với đơn vị đo và lựa chọn thang |
 | | Hướng "trải rộng nhất" **chưa chắc** là hướng tốt nhất để phân loại |
 
 **Khi nào KHÔNG nên dùng PCA:**
@@ -375,7 +443,7 @@ for k in [5, 10, 20, 64]:
 | PC2 liên quan PC1 thế nào? | Vuông góc với PC1, trải rộng nhất trong phần còn lại. |
 | `explained_variance_ratio_`? | Tỉ lệ phương sai mỗi thành phần giữ lại. |
 | Chọn bao nhiêu thành phần? | Đủ để tổng tích lũy đạt 90–95% (hoặc 2–3 để vẽ). |
-| PCA có cần chuẩn hóa? | Có, khi các cột khác đơn vị. |
+| PCA trừ trung bình hay chuẩn hóa? | PCA trừ trung bình. Chia thêm cho độ lệch chuẩn tùy đơn vị và mục tiêu. |
 | PCA có dùng nhãn y? | Không; là học không giám sát. |
 | `inverse_transform` làm gì? | Khôi phục dữ liệu gần đúng từ các thành phần đã giữ. |
 | Nhược điểm lớn của PCA? | Thành phần mới khó giải thích; chỉ bắt quan hệ tuyến tính. |

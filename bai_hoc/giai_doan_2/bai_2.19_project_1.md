@@ -40,8 +40,8 @@ Bạn là ML Engineer tại một công ty tư vấn dữ liệu. Tuần này b�
 
 **Quy tắc bắt buộc:**
 1. Chia train/test **ngay từ đầu**. Test chỉ mở **một lần** ở bước đánh giá cuối.
-2. Mọi lựa chọn (đặc trưng, mô hình, siêu tham số, ngưỡng) dựa trên **cross-validation có xáo trộn** trên train.
-3. Mọi bước "học" từ dữ liệu nằm trong **Pipeline**.
+2. Mọi lựa chọn (đặc trưng, mô hình, siêu tham số, ngưỡng) dựa trên **cross-validation trên train**. Hai phần của project dùng cách chia CV xáo trộn để mô phỏng dự đoán cho mẫu mới từ cùng nguồn.
+3. Mọi bước tiền xử lý "học" từ dữ liệu nằm trong **Pipeline**.
 4. Luôn so với **mốc** (baseline).
 5. Notebook chạy lại từ đầu đến cuối không lỗi (`Runtime → Restart and run all`).
 
@@ -63,9 +63,7 @@ Bạn là ML Engineer tại một công ty tư vấn dữ liệu. Tuần này b�
 
 ### A1. Chuẩn bị và chia dữ liệu
 
-**Yêu cầu:** đọc dữ liệu, đổi tên cột, bỏ các khu bị giới hạn trần giá, đổi giá sang nghìn USD, chia 80/20 với `random_state=42`.
-
-**Gợi ý:** bài 1.12 (bước 1–3, 8), bài 2.16 (mục 3.1).
+Dùng đúng hai tệp California Housing đã khóa ở bài 1.12. Tệp train là nguồn để khám phá, chọn đặc trưng, so sánh mô hình và tinh chỉnh. Giữ riêng tệp test đến A5. Phạm vi dự án gồm các khu có giá ghi nhận dưới 500.001 USD theo quy tắc đã chốt ở bài 1.12. Đổi giá sang nghìn USD sau khi lọc.
 
 ### Lời giải tham khảo A1
 
@@ -75,25 +73,29 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-url = "https://download.mlcc.google.com/mledu-datasets/california_housing_train.csv"
-raw = pd.read_csv(url)
-raw.columns = ["kinh_do", "vi_do", "tuoi_nha", "tong_phong", "tong_phong_ngu",
-               "dan_so", "so_ho", "thu_nhap", "gia_nha"]
-raw = raw[raw["gia_nha"] < 500001].reset_index(drop=True)      # bỏ giới hạn trần (ghi vào báo cáo!)
-raw["gia_nha"] = raw["gia_nha"] / 1000
-train_raw, test_raw = train_test_split(raw, test_size=0.2, random_state=42)   # tách test NGAY
-print(train_raw.shape, test_raw.shape)
+nguon = "https://download.mlcc.google.com/mledu-datasets/"
+cot_goc = ["kinh_do", "vi_do", "tuoi_nha", "tong_phong", "tong_phong_ngu",
+           "dan_so", "so_ho", "thu_nhap", "gia_nha"]
+
+def doc_du_lieu_nha(ten_tep):
+    raw = pd.read_csv(nguon + ten_tep)
+    raw.columns = cot_goc
+    duoi_tran = raw.loc[raw["gia_nha"] < 500001].copy()
+    so_loai = len(raw) - len(duoi_tran)
+    duoi_tran["gia_nha"] = duoi_tran["gia_nha"] / 1000
+    return duoi_tran, so_loai
+
+train_raw, so_loai_train = doc_du_lieu_nha("california_housing_train.csv")
+print(train_raw.shape, "Dòng train chạm trần:", so_loai_train)
 ```
 
-**Kết quả mẫu:**
-
 ```text
-(12948, 9) (3238, 9)
+(16186, 9) Dòng train chạm trần: 814
 ```
 
 ### A2. Tạo đặc trưng
 
-**Yêu cầu:** viết hàm `them_dac_trung(d)` tạo các đặc trưng đã kiểm chứng ở bài 2.16 (tỉ lệ, khoảng cách tới LA/SF, log). Áp dụng cho cả train và test.
+**Yêu cầu:** viết hàm `them_dac_trung(d)` tạo các đặc trưng đã kiểm chứng ở bài 2.16 (tỉ lệ, khoảng cách tới LA/SF, log). Chạy ô A1 rồi áp dụng cho train. Dùng lại hàm cho test ở A5.
 
 ### Lời giải tham khảo A2
 
@@ -113,12 +115,17 @@ def them_dac_trung(d):
 
 DAC_TRUNG = ["kinh_do", "vi_do", "tuoi_nha", "tong_phong", "tong_phong_ngu", "dan_so", "so_ho", "thu_nhap",
              "ti_le_phong_ngu", "log_phong_moi_ho", "log_nguoi_moi_ho", "log_km_tp_lon", "log_thu_nhap"]
-train, test = them_dac_trung(train_raw), them_dac_trung(test_raw)
+train = them_dac_trung(train_raw)
 Xtr, ytr = train[DAC_TRUNG], train["gia_nha"]
-Xte, yte = test[DAC_TRUNG], test["gia_nha"]
 ```
 
 ### A3. So sánh mô hình bằng cross-validation
+
+Chạy A1–A2 trước. Nếu Colab thiếu LightGBM, cài trong một ô riêng rồi quay lại ô so sánh.
+
+```python
+%pip install lightgbm
+```
 
 **Yêu cầu:** so sánh ít nhất: mốc, Linear Regression (có chuẩn hóa), Random Forest, LightGBM. Dùng `KFold(5, shuffle=True, random_state=42)` và MAE.
 
@@ -143,18 +150,21 @@ ung_vien = {
 for ten, m in ung_vien.items():
     s = -cross_val_score(m, Xtr, ytr, cv=cv, scoring="neg_mean_absolute_error")
     print(f"{ten:<18}: MAE CV = {s.mean():5.1f} ± {s.std():.1f}")
+
+# Fit mốc trên cùng train để chấm cùng test sau khi chọn mô hình.
+moc_nha = DummyRegressor().fit(Xtr, ytr)
 ```
 
 **Kết quả mẫu** (khoảng 1 phút):
 
 ```text
-Mốc (trung bình)  : MAE CV =  78.8 ± 1.4
-Linear Regression : MAE CV =  42.2 ± 0.8
-Random Forest     : MAE CV =  30.3 ± 0.7
-LightGBM          : MAE CV =  27.9 ± 0.7
+Mốc (trung bình)  : MAE CV =  78.5 ± 0.6
+Linear Regression : MAE CV =  42.1 ± 0.8
+Random Forest     : MAE CV =  29.4 ± 0.9
+LightGBM          : MAE CV =  27.3 ± 0.7
 ```
 
-LightGBM tốt nhất, và chênh lệch với Random Forest (2,4) **lớn hơn nhiều** độ dao động (±0,7): có thể tin là thật.
+LightGBM có MAE CV thấp nhất trong lần chạy mẫu, 27,3 nghìn USD so với 29,4 của Random Forest. Số sau dấu ± là độ lệch chuẩn giữa các fold. Dùng bảng này để chọn hướng tinh chỉnh trên train.
 
 ### A4. Tinh chỉnh
 
@@ -176,14 +186,14 @@ print({k: (float(round(v, 4)) if isinstance(v, float) else v) for k, v in rs.bes
 print("MAE CV tốt nhất:", round(-rs.best_score_, 2))
 ```
 
-**Kết quả mẫu** (khoảng 2–3 phút):
+**Kết quả mẫu** (scikit-learn 1.7.2, LightGBM 4.7.0):
 
 ```text
-{'colsample_bytree': 0.5078, 'learning_rate': 0.0356, 'min_child_samples': 5, 'num_leaves': 77, 'reg_lambda': 1.8275, 'subsample': 0.8827}
-MAE CV tốt nhất: 27.31
+{'colsample_bytree': 0.8609, 'learning_rate': 0.0203, 'min_child_samples': 18, 'num_leaves': 117, 'reg_lambda': 0.0015, 'subsample': 0.8843}
+MAE CV tốt nhất: 26.59
 ```
 
-Cải thiện từ 27,9 xuống 27,3, tức 0,6 nghìn USD, xấp xỉ bằng độ dao động giữa các fold (±0,7). Có ích nhưng không lớn: ghi trung thực như vậy vào báo cáo, đừng thổi phồng.
+Trên cùng các fold, MAE giảm từ 27,3 xuống 26,59 nghìn USD. Mức giảm khoảng 0,7 nghìn USD. Cấu hình và thời gian chạy có thể dao động theo phiên bản LightGBM và số lõi. Chốt mô hình theo kết quả CV trước khi chạy A5.
 
 ### A5. Đánh giá trên test và phân tích lỗi
 
@@ -198,7 +208,14 @@ Cải thiện từ 27,9 xuống 27,3, tức 0,6 nghìn USD, xấp xỉ bằng đ
 from sklearn.metrics import mean_absolute_error, r2_score, mean_absolute_percentage_error
 from sklearn.inspection import permutation_importance
 
+# Cấu hình đã chốt ở A4. Đến đây mới mở tệp test đã giữ riêng.
+test_raw, so_loai_test = doc_du_lieu_nha("california_housing_test.csv")
+print("Số khu đánh giá:", len(test_raw), "| Chạm trần:", so_loai_test)
+test = them_dac_trung(test_raw)
+Xte, yte = test[DAC_TRUNG], test["gia_nha"]
 p = rs.predict(Xte)
+mae_moc = mean_absolute_error(yte, moc_nha.predict(Xte))
+print(f"MAE test của mốc: {mae_moc:.1f} nghìn USD")
 print(f"TEST: MAE = {mean_absolute_error(yte, p):.1f} | R² = {r2_score(yte, p):.3f} | MAPE = {mean_absolute_percentage_error(yte, p):.1%}")
 sai = np.abs(yte - p)
 print("Trung vị sai số:", round(np.median(sai), 1), "| 10% tệ nhất sai trên:", round(np.percentile(sai, 90), 1))
@@ -207,11 +224,13 @@ print("Trung vị sai số:", round(np.median(sai), 1), "| 10% tệ nhất sai t
 **Kết quả mẫu:**
 
 ```text
-TEST: MAE = 26.4 | R² = 0.832 | MAPE = 15.5%
-Trung vị sai số: 17.3 | 10% tệ nhất sai trên: 60.6
+Số khu đánh giá: 2875 | Chạm trần: 125
+MAE test của mốc: 77.9 nghìn USD
+TEST: MAE = 26.4 | R² = 0.820 | MAPE = 15.2%
+Trung vị sai số: 16.3 | 10% tệ nhất sai trên: 61.4
 ```
 
-MAE test (26,4) rất gần MAE CV (27,3): cross-validation đã ước lượng chính xác. **Không có dấu hiệu rò rỉ hay overfit.**
+Đối chiếu MAE test với MAE CV. Đọc kết quả trong phạm vi các khu dưới trần giá. Nếu phân tích lỗi gợi ý thay đổi mô hình, hãy kiểm chứng thay đổi trên train bằng CV và dùng một tập test mới cho lần đánh giá cuối tiếp theo.
 
 ```python
 ket = test.assign(du_doan=p, sai=sai)
@@ -229,22 +248,22 @@ print(ket.groupby("nhom_gia", observed=True).agg(
 **Kết quả mẫu:**
 
 ```text
-           so_khu   gia_tb     mae   mape
-nhom_km                                  
-<25 km        861  223.639  29.305  0.131
-25-100 km    1187  222.581  28.033  0.141
->100 km      1188  135.498  22.707  0.185
+so_khu   gia_tb     mae   mape
+nhom_km
+<25 km        806  221.789  28.074  0.131
+25-100 km    1023  221.985  27.653  0.142
+>100 km      1046  142.625  23.901  0.179
           so_khu   mae  lech
-nhom_gia                    
-<100         612  16.5  13.3
-100-200     1361  20.4   8.2
-200-300      822  29.0  -1.3
-300-500      443  54.1 -39.3
+nhom_gia
+<100         525  17.9  14.7
+100-200     1220  20.1   7.8
+200-300      708  28.2  -3.5
+300-500      422  52.2 -36.9
 ```
 
 **Phân tích lỗi:**
-- **Vùng xa thành phố (>100 km):** sai số tuyệt đối nhỏ nhất (22,7) nhưng sai số **tương đối** lớn nhất (18,5%), vì nhà ở đó rẻ.
-- **Theo mức giá:** mô hình đoán **cao hơn** thật với nhà rẻ (+13,3) và đoán **thấp hơn** thật rất nhiều với nhà đắt (−39,3). Đây là hiện tượng **"kéo về trung bình"**: khi không chắc chắn, mô hình có xu hướng đoán gần mức trung bình. Với nhà 300–500 nghìn USD, sai số trung bình **54.000 USD**: môi giới cần đặc biệt cẩn thận ở phân khúc cao cấp.
+- **Vùng xa thành phố (>100 km):** sai số tuyệt đối nhỏ nhất (23,9 nghìn USD) nhưng sai số **tương đối** lớn nhất (17,9%), vì nhà ở đó rẻ.
+- **Theo mức giá:** mô hình đoán **cao hơn** thật với nhà rẻ (+14,7 nghìn USD) và đoán **thấp hơn** thật rất nhiều với nhà đắt (−36,9 nghìn USD). Đây là hiện tượng **"kéo về trung bình"**: khi không chắc chắn, mô hình có xu hướng đoán gần mức trung bình. Với nhà 300–500 nghìn USD, sai số trung bình **52.200 USD**: môi giới cần đặc biệt cẩn thận ở phân khúc cao cấp.
 
 ```python
 pi = permutation_importance(rs.best_estimator_, Xte, yte, scoring="neg_mean_absolute_error",
@@ -255,20 +274,20 @@ print(pd.Series(pi.importances_mean, index=DAC_TRUNG).sort_values(ascending=Fals
 **Kết quả mẫu:**
 
 ```text
-vi_do               36.1
-kinh_do             32.5
-log_km_tp_lon       18.7
-thu_nhap            10.5
-log_nguoi_moi_ho     8.7
-log_thu_nhap         3.7
+vi_do               41.9
+kinh_do             39.8
+log_km_tp_lon       21.7
+thu_nhap            15.9
+log_nguoi_moi_ho    11.3
+log_phong_moi_ho     3.6
 dtype: float64
 ```
 
-Xáo trộn vĩ độ → MAE tăng thêm 36 nghìn USD. **Vị trí** là yếu tố số 1 (vĩ độ, kinh độ, khoảng cách tới thành phố lớn), rồi đến **thu nhập**. (Thu nhập có 2 cột: `thu_nhap` và `log_thu_nhap` gần như trùng thông tin, nên permutation importance của từng cột bị "chia nhỏ", bài 2.10.)
+Xáo trộn vĩ độ → MAE tăng thêm khoảng 42 nghìn USD. **Vị trí** là yếu tố số 1 (vĩ độ, kinh độ, khoảng cách tới thành phố lớn), rồi đến **thu nhập**. (Thu nhập có 2 cột: `thu_nhap` và `log_thu_nhap` gần như trùng thông tin, nên permutation importance của từng cột bị "chia nhỏ", bài 2.10.)
 
 ### A6. Đóng gói mô hình
 
-**Yêu cầu:** tạo một pipeline nhận **dữ liệu thô** (9 cột gốc) và trả về giá dự đoán. Lưu bằng joblib.
+**Yêu cầu:** tạo một pipeline nhận **dữ liệu thô** (8 cột đầu vào) và trả về giá dự đoán. Lưu bằng joblib.
 
 ### Lời giải tham khảo A6
 
@@ -291,7 +310,7 @@ joblib.dump(mo_hinh_nha, "mo_hinh_gia_nha.joblib")
 **Kết quả mẫu:**
 
 ```text
-[ 52.  179.4] [ 52.6 178.4]
+[410.5 191.3] [344.7 176.5]
 ```
 
 > ⚠️ File joblib lưu hàm `tao_dac_trung` theo **tên**, không lưu nội dung hàm. Khi tải lại ở chương trình khác, hàm (và `them_dac_trung`, `DAC_TRUNG`) phải được định nghĩa hoặc import trước. Ở Phần C, ta sẽ đặt chúng trong một file `.py` riêng. Đây cũng là lý do **không dùng `lambda`** trong pipeline cần lưu.
@@ -496,17 +515,17 @@ Hai khách này có điểm rủi ro 0,27–0,28, **vượt** ngưỡng 0,25 →
 BÁO CÁO PROJECT 1
 
 ━━━━ A. CÔNG CỤ ƯỚC GIÁ NHÀ ━━━━
-TÓM TẮT: Mô hình LightGBM ước giá nhà theo khu vực, sai số trung bình 26.400 USD
-(khoảng 15% giá nhà), giải thích 83% sự khác biệt giá giữa các khu.
+TÓM TẮT: LightGBM ước giá nhà theo khu vực, sai số tuyệt đối trung bình 26.400 USD
+trên các khu dưới trần giá trong tập test.
 
-KẾT QUẢ (tập test, 3.238 khu chưa từng thấy):
-- MAE 26,4 nghìn USD | R² 0,832 | MAPE 15,5%
-- So với mốc "đoán giá trung bình": sai số giảm 66% (78,8 → 26,4)
-- Một nửa số khu sai dưới 17.300 USD; 10% khu sai trên 60.600 USD
+KẾT QUẢ (2.875 khu trong tệp test giữ riêng, 125 khu chạm trần bị loại):
+- MAE 26,4 nghìn USD | R² 0,820 | MAPE 15,2%
+- So với mốc "đoán giá trung bình" trên cùng test: MAE giảm 66% (77,9 → 26,4)
+- Sai số trung vị 16.300 USD. 10% khu có sai số lớn nhất vượt khoảng 61.400 USD.
 
 KHI NÀO CẦN CẨN THẬN:
-- Nhà trên 300.000 USD: mô hình thường đoán THẤP hơn thật khoảng 39.000 USD
-- Nhà dưới 100.000 USD: thường đoán CAO hơn thật khoảng 13.000 USD
+- Nhà trên 300.000 USD: mô hình thường đoán THẤP hơn thật khoảng 36.900 USD
+- Nhà dưới 100.000 USD: thường đoán CAO hơn thật khoảng 14.700 USD
 - KHÔNG dùng cho khu trên 500.000 USD (dữ liệu huấn luyện không có)
 - Dữ liệu năm 1990: cần huấn luyện lại với dữ liệu mới trước khi dùng thật
 
@@ -539,7 +558,7 @@ quốc tịch trước khi dùng.
 Luyện trả lời thành tiếng, mỗi câu dưới 1 phút.
 
 1. *"Vì sao em bỏ 814 khu có giá 500.001? Như vậy có phải 'làm đẹp' số liệu không?"*
-2. *"MAE test 26,4 thấp hơn MAE CV 27,3. Có phải em đã chỉnh mô hình dựa trên tập test?"*
+2. *"MAE test 26,4 thấp hơn MAE CV 26,59. Có phải em đã chỉnh mô hình dựa trên tập test?"*
 3. *"Mô hình tín dụng của em từ chối 58% khách. Em có thật sự khuyên ngân hàng dùng nó không?"*
 4. *"Nếu chỉ được chọn một: AUC hay chi phí, em báo cáo cái nào cho giám đốc?"*
 5. *"Làm sao em biết mô hình không phân biệt đối xử với người nước ngoài?"*
@@ -549,7 +568,7 @@ Luyện trả lời thành tiếng, mỗi câu dưới 1 phút.
 > Mẹo Notion: chọn tiêu đề "Gợi ý trả lời" → `Turn into → Toggle heading 3`.
 
 1. "Giá 500.001 là giá bị chặn trần, giá thật không biết. Giữ lại thì mô hình học sai rằng giá không vượt 500.001. Em đã bỏ và **ghi rõ giới hạn**: mô hình không dùng cho nhà trên 500.000 USD. Không ẩn giấu, mà thu hẹp phạm vi một cách minh bạch."
-2. "Không. Em chọn mọi thứ bằng cross-validation trên train, test chỉ dùng một lần ở cuối. Chênh 0,9 nằm trong dao động bình thường; mô hình cuối được huấn luyện trên toàn bộ train (nhiều dữ liệu hơn mỗi fold) nên tốt hơn một chút là hợp lý."
+2. "Em khóa tệp test ở bài 1.12 và chỉ mở sau khi đã chốt bằng CV. MAE là 26,59 trên các fold và 26,4 trên tập test. Hai phép đo dùng các mẫu đánh giá khác nhau và mô hình cuối được fit trên toàn bộ train. Em kiểm tra nhật ký chọn cấu hình để xác nhận test được giữ riêng."
 3. "Không dùng nguyên trạng. Ma trận chi phí 5:1 chưa tính lợi nhuận từ khách tốt. Em đề xuất chia 3 vùng điểm, vùng giữa chuyển thẩm định viên, và tính lại ngưỡng khi có số liệu lợi nhuận thật."
 4. "Chi phí, vì nó nói bằng ngôn ngữ của giám đốc: tiền. AUC dùng nội bộ để so sánh mô hình trước khi chọn ngưỡng."
 5. "Em chưa thể khẳng định. Cần đo các chỉ số theo từng nhóm (tỉ lệ từ chối, recall theo nhóm người nước ngoài/bản địa), thử bỏ các cột nhạy cảm và xem kết quả thay đổi thế nào. Đó là bước bắt buộc trước khi triển khai."

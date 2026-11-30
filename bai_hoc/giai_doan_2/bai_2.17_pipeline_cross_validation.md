@@ -281,7 +281,7 @@ LightGBM     : AUC CV = 0.783 ± 0.034 | từng phần: [0.823 0.794 0.779 0.722
 
 ---
 
-## 5. Lỗi chia dữ liệu: K-Fold không xáo trộn
+## 5. Thứ tự dòng và cách chọn bộ chia fold
 
 `cross_val_score(..., cv=5)` (truyền số nguyên) với bài toán **hồi quy** dùng `KFold` **không xáo trộn**: chia theo đúng thứ tự dòng. Dữ liệu nhà California được sắp xếp theo kinh độ (bài 1.11)!
 
@@ -303,18 +303,20 @@ cv=5 (không xáo) : [-0.074  0.602  0.585  0.574  0.577] → 0.453
 KFold có xáo     : [0.816 0.824 0.807 0.827 0.81 ] → 0.817
 ```
 
-Không xáo trộn: phần đầu tiên toàn là các khu **phía đông** (kinh độ lớn nhất), mô hình phải dự đoán cho vùng nó **chưa từng thấy**, R² âm. Cùng một mô hình, cùng dữ liệu, kết luận khác hẳn: 0,453 so với 0,817.
+Không xáo trộn: phần đầu tiên toàn là các khu **phía đông** (kinh độ lớn nhất), mô hình phải dự đoán cho vùng nó **chưa từng thấy**, R² âm. Với mục tiêu chấm trên khu mới từ cùng nguồn, thứ tự địa lý khiến hai cách chia cho điểm rất khác nhau, 0,453 và 0,817. Nếu mục tiêu là dự đoán cho vùng chưa gặp, hãy chủ động giữ nguyên từng vùng khi chia và đọc điểm theo mục tiêu đó.
 
-> ⚠️ `cv=5` (số nguyên) dùng `StratifiedKFold` **không xáo trộn** cho phân loại, và `KFold` **không xáo trộn** cho hồi quy. **Luôn truyền một đối tượng có `shuffle=True`**, trừ khi dữ liệu theo thời gian.
+> ⚠️ `cv=5` (số nguyên) dùng `StratifiedKFold` **không xáo trộn** cho phân loại, và `KFold` **không xáo trộn** cho hồi quy. Khi các dòng có thể hoán đổi và mục tiêu là dự đoán mẫu mới từ cùng nguồn, bật `shuffle=True` để thứ tự dòng không quyết định fold. Nếu cần dự đoán cho người, cơ sở hoặc vùng chưa thấy, giữ trọn từng nhóm trong một fold. Nếu dự đoán tương lai, giữ thứ tự thời gian.
 
-### Các kiểu chia đặc biệt
+### Chọn bộ chia theo dữ liệu và mục tiêu
 
 | Tình huống | Dùng | Lý do |
 |---|---|---|
-| Phân loại | `StratifiedKFold(shuffle=True)` | Giữ tỉ lệ lớp ở mỗi phần |
-| Hồi quy | `KFold(shuffle=True)` | |
+| Phân loại, các dòng có thể hoán đổi | `StratifiedKFold(shuffle=True)` | Giữ tỉ lệ lớp ở mỗi phần |
+| Hồi quy, các dòng có thể hoán đổi | `KFold(shuffle=True)` | Trộn thứ tự dòng trước khi chia |
 | **Dữ liệu theo thời gian** (doanh thu, giá cổ phiếu) | `TimeSeriesSplit` | Luôn huấn luyện trên quá khứ, kiểm tra trên tương lai |
-| **Nhiều dòng thuộc cùng một đối tượng** (nhiều lần khám của cùng bệnh nhân, nhiều đơn của cùng khách) | `GroupKFold` | Không để cùng một người vừa ở train vừa ở validation |
+| **Nhiều dòng thuộc cùng một đối tượng** (nhiều lần khám của cùng bệnh nhân, nhiều đơn của cùng khách) | `GroupKFold` | Truyền mã nhóm qua `groups`. Người, nguồn hoặc vùng dùng làm validation được giữ riêng khỏi train trong fold đó |
+
+Áp dụng cùng nguyên tắc khi giữ riêng test ban đầu. Ví dụ, nếu chấm khả năng dự đoán cho bệnh nhân mới, ID bệnh nhân phải tách rời cả giữa train và test, lẫn giữa train và validation trong mỗi fold. [Tài liệu GroupKFold của scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html)
 
 ---
 
@@ -348,7 +350,7 @@ File chỉ khoảng 8 KB. Ứng dụng web chỉ cần tải file này và gọi
  1. Chia train / test (test cất vào "két sắt")
  2. Viết hàm tạo đặc trưng không-học (tỉ lệ, log...) → áp dụng cho cả hai
  3. Dựng Pipeline: ColumnTransformer (tiền xử lý) + mô hình
- 4. So sánh các mô hình bằng cross-validation TRÊN TRAIN (có shuffle!)
+ 4. So sánh trên train bằng CV phù hợp cách dùng mô hình (ngẫu nhiên, nhóm hoặc thời gian)
  5. Tinh chỉnh tham số bằng cross-validation (bài 2.18)
  6. Fit mô hình cuối cùng trên TOÀN BỘ train
  7. Đánh giá trên test MỘT LẦN → báo cáo
@@ -372,7 +374,7 @@ File chỉ khoảng 8 KB. Ứng dụng web chỉ cần tải file này và gọi
 
 > Mẹo Notion: chọn tiêu đề "Đáp án" → `Turn into → Toggle heading 3`.
 
-1. **Có**, rò rỉ nhẹ: scaler học μ, σ từ toàn bộ dữ liệu, kể cả phần sẽ làm validation trong mỗi lần chia. Ngoài ra `cv=5` không xáo trộn. Sửa:
+1. **Có**, rò rỉ nhẹ: scaler học μ, σ từ toàn bộ dữ liệu, kể cả phần sẽ làm validation trong mỗi lần chia. Với giả định các dòng độc lập trong bài tập, có thể dùng chia phân tầng có xáo trộn. Sửa:
 ```python
 mh_dung = make_pipeline(StandardScaler(), LogisticRegression())
 print(cross_val_score(mh_dung, X_so, y, cv=StratifiedKFold(5, shuffle=True, random_state=42)).mean())
@@ -405,7 +407,7 @@ print(cross_val_score(m, Xtr, ytr, cv=cv, scoring="roc_auc").mean().round(3))
 | Bước nào phải nằm trong pipeline? | Mọi bước "học" từ dữ liệu: điền thiếu, chuẩn hóa, encoding, chọn đặc trưng, PCA. |
 | K-Fold CV làm gì? | Chia train thành K phần, mỗi phần làm validation một lần, lấy trung bình ± độ lệch chuẩn. |
 | Vì sao cần CV thay vì một lần chia? | Một lần chia có nhiều may rủi; CV cho ước lượng ổn định hơn và cho biết độ dao động. |
-| `cv=5` (số nguyên) có xáo trộn không? | Không! Luôn dùng `KFold`/`StratifiedKFold` với `shuffle=True`. |
+| `cv=5` (số nguyên) có xáo trộn không? | Không. Bật shuffle khi các dòng có thể hoán đổi. Nếu tổng quát hóa sang nhóm mới hoặc tương lai, chọn bộ chia tương ứng. |
 | Dữ liệu thời gian dùng kiểu chia nào? | `TimeSeriesSplit`. |
 | Nhiều dòng cùng một người dùng kiểu chia nào? | `GroupKFold`. |
 | Lưu mô hình thế nào? | `joblib.dump(pipeline, "file.joblib")`; tải bằng `joblib.load`. |

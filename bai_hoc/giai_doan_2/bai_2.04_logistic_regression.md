@@ -239,6 +239,42 @@ Nếu p → 0, −log(p) → vô cùng. Log Loss **không tha thứ** cho sự t
 
 ---
 
+### 5.4. Từ xác suất Bernoulli đến Binary Cross-Entropy
+
+Quay lại Bernoulli ở bài 1.10. Gọi `y_i` là nhãn của lần thử thứ `i` và `p` là xác suất lần thử cho kết quả 1. Ví dụ, bốn lượt gửi thông báo độc lập có kết quả mở `[1, 1, 1, 0]`. Tạm giả sử mọi lượt có cùng xác suất mở.
+
+**Likelihood (hàm hợp lý)** cho biết xác suất của dữ liệu đã quan sát khi thay đổi tham số. Ở đây, mỗi số 1 đóng góp `p`, mỗi số 0 đóng góp `1 - p`, nên likelihood của đúng chuỗi trên là `L(p) = p³(1 - p)`. Với `p = 0,5`, likelihood là 0,0625. Với `p = 0,75`, likelihood là khoảng 0,1055. **Maximum Likelihood Estimation (ước lượng hợp lý cực đại, MLE)** chọn `p` làm `L(p)` lớn nhất. Với `n` lần thử và cả hai kết quả đều có mặt, nghiệm là số lần thấy 1 chia cho `n`. Tính cho ví dụ này được `3 / 4 = 0,75`. Có thể kiểm tra bằng đạo hàm của `ln L`, ở đây là `3/p - 1/(1 - p)`.
+
+Vì log tự nhiên tăng theo đầu vào, tối đa hóa likelihood tương đương tối thiểu hóa âm log-likelihood. Với mô hình có xác suất riêng `p_i` cho mỗi dòng, xác suất quan sát nhãn là `p_i` nếu `y_i = 1` và `1 - p_i` nếu `y_i = 0`. Giả sử các nhãn độc lập khi đã biết đầu vào, ta nhân các xác suất này. Lấy log biến tích thành tổng, rồi chia cho số mẫu để có BCE trung bình.
+
+```text
+L = ∏ [p_i^y_i × (1 - p_i)^(1 - y_i)]
+BCE = -ln(L) / n = -(1/n) × Σ [y_i ln(p_i) + (1 - y_i) ln(1 - p_i)]
+```
+
+`∏` nhân và `Σ` cộng qua các mẫu từ 1 đến `n`. Các xác suất không có đơn vị. Loss dùng log tự nhiên, tính bằng nat trên mỗi mẫu. Với bốn lượt trên, BCE tại `p = 0,75` là `−ln(0,10546875) / 4 ≈ 0,5623` nat/mẫu. Trong Logistic Regression, sigmoid tính `p_i` từ đặc trưng của từng dòng, rồi mô hình học hệ số bằng cách tối thiểu hóa BCE, có thể kèm hạng điều chuẩn.
+
+Ô độc lập kiểm tra bằng bốn quan sát giả lập. Các xác suất đem thử nằm giữa 0 và 1 nên log hữu hạn.
+
+```python
+import numpy as np
+
+y_thu = np.array([1, 1, 1, 0])
+for p_thu in [0.5, y_thu.mean(), 0.9]:
+    p_nhan = np.where(y_thu == 1, p_thu, 1 - p_thu)
+    likelihood = p_nhan.prod()
+    bce = -np.log(p_nhan).mean()
+    print(f"p={p_thu:.2f}, L={likelihood:.6f}, BCE={bce:.6f}")
+```
+
+```text
+p=0.50, L=0.062500, BCE=0.693147
+p=0.75, L=0.105469, BCE=0.562335
+p=0.90, L=0.072900, BCE=0.654667
+```
+
+**Đọc thêm về MAP.** Trong Bayes, **prior (thông tin tiên nghiệm)** đặt trọng số lên các giá trị tham số trước khi quan sát dữ liệu. **Maximum A Posteriori (ước lượng hậu nghiệm cực đại, MAP)** chọn tham số tại đỉnh của posterior (phân bố hậu nghiệm). Ví dụ, một prior đối xứng có mật độ tỉ lệ với `p(1 - p)` ưu tiên các giá trị gần 0,5. Nhân với likelihood ở trên được mật độ hậu nghiệm tỉ lệ với `p⁴(1 - p)²`, đạt đỉnh ở `4 / 6 ≈ 0,667`. Một prior đều cho cùng đỉnh với MLE trong ví dụ này. [Machine Learning cơ bản, Vũ Hữu Tiệp, chương 4](../../sach_tham_khao/book_ML.pdf)
+
 ## 6. Huấn luyện mô hình chấm điểm tín dụng
 
 ### 6.1. Chuẩn bị và chia dữ liệu

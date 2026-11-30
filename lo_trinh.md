@@ -24,6 +24,12 @@
 | **NLP4. LLM ứng dụng** (Tuần 22–23) | 7 | **NLP4.1** Prompt Engineering (1)<br>**NLP4.2** Embedding & Vector Database (1)<br>**NLP4.3** RAG (2)<br>**NLP4.4** Fine-tuning hiệu quả với LoRA (2)<br>**NLP4.5** Đánh giá LLM (1)<br>**NLP4.6** AI Agent cơ bản (1)<br>**NLP4.7** Project NLP-3 (3) | Xây ứng dụng LLM trên dữ liệu riêng; biết khi nào prompt, RAG hay fine-tune | **Project NLP-3:** chatbot hỏi đáp trên tài liệu riêng (RAG) |
 | **C. Triển khai sản phẩm** (sau chặng chuyên sâu đã chọn) | 9 | **C.1** Đóng gói mô hình: TorchScript/ONNX (1)<br>**C.2** Model serving với FastAPI (2)<br>**C.3** Giao diện: Streamlit/Gradio hoặc React dashboard (2)<br>**C.4** Thời gian thực: video stream, WebSocket, streaming câu trả lời LLM (2)<br>**C.5** Logging, cấu hình, theo dõi thí nghiệm (MLflow/W&B) (1)<br>**C.6** Tối ưu inference: quantization, batching (2)<br>**C.7** Docker (2)<br>**C.8** Triển khai cloud, MLOps, CI/CD (2)<br>**C.9** Project cuối (4) | Đưa mô hình thành sản phẩm chạy thật, theo dõi và cập nhật được | **Project cuối:** ứng dụng AI hoàn chỉnh (CV, NLP hoặc kết hợp) |
 
+## Kiểm tra đầu ra nền tảng chung
+
+Sau Project 3.13, làm [bài kiểm tra đầu ra Giai đoạn 0–3](bai_hoc/giai_doan_3/kiem_tra_dau_ra_nen_tang.md) trước khi rẽ nhánh CV/NLP. Bài kiểm tra gồm trắc nghiệm, tự luận ngắn, tìm lỗi rò rỉ và project huấn luyện từ notebook trống.
+
+Các chuyên đề tự chọn sau nền tảng gồm hệ gợi ý, đối ngẫu SVM và GAN. Hoàn thành phần chung và chọn nhánh theo mục tiêu ứng dụng của bạn.
+
 ## Chi tiết nhánh Computer Vision
 
 Nhánh này bắt đầu sau nền tảng chung Giai đoạn 0–3. CV1–CV4 xây trục xử lý ảnh, học đặc trưng, phát hiện và dự đoán theo pixel. CV5–CV7 mở rộng sang hình học 3D, mô hình nền tảng và vận hành trên dữ liệu thực tế. Các bài trong trục cơ sở cung cấp kiến thức dùng chung cho nhiều chuyên đề.

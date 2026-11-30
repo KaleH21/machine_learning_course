@@ -34,13 +34,9 @@ print("Test:", acc_test)                               # (3) chạy lại nhiề
 
 **Tìm 3 vấn đề** khiến mô hình overfit và kết quả đánh giá không đáng tin. Suy nghĩ 3 phút trước khi đọc đáp án.
 
-### Đáp án
+Lời giải ở cuối bài.
 
-1. **Mạng quá lớn so với dữ liệu:** 2 lớp 512 nơ-ron có khoảng **265.000 tham số** cho chỉ **150 mẫu**. Mạng thừa sức "học thuộc" từng mẫu, kể cả nhiễu.
-2. **Chạy cố định 5000 epoch, không theo dõi validation:** bài 3.5 (mục 6.2) đã thấy val loss tốt nhất ở khoảng epoch 30, sau đó tệ dần. Mô hình cuối cùng ở epoch 5000 là mô hình **tệ**.
-3. **Chọn cấu hình bằng test set:** thử nhiều lần rồi giữ cấu hình test cao nhất là **dùng test để huấn luyện** gián tiếp (bài 2.17). Con số "80%" lạc quan hơn thực tế. Phải chọn bằng **validation**, test chỉ mở **một lần** ở cuối.
-
-Bài này dạy các công cụ để sửa vấn đề 1 và 2. Vấn đề 3 là kỷ luật quy trình, bạn đã học ở Giai đoạn 2.
+Mục 6 áp dụng cả ba cách sửa. Ta kiểm soát độ phức tạp, theo dõi validation và chỉ mở test sau khi đã chốt mô hình.
 
 ---
 
@@ -214,82 +210,98 @@ class EarlyStopping:
 
 ---
 
-## 6. So sánh trên "bệnh nhân"
+## 6. So sánh trên dữ liệu hai mặt trăng
 
-### 6.1. Vòng huấn luyện đầy đủ
+### 6.1. Huấn luyện ứng viên và chọn bằng validation
+
+Chạy các định nghĩa `sigmoid`, `relu`, `khoi_tao`, `log_loss` ở bài 3.4 và lớp `Adam` ở bài 3.5. Sau đó chạy `forward`, `backward` ở mục 4.3 và lớp `EarlyStopping` ở mục 5.2 của bài này. Dữ liệu mô phỏng lấy từ `make_moons` của scikit-learn. Các seed được đặt trong mã để đối chiếu lần chạy.
+
+Ô đầu trả về trọng số đem đi so sánh, lịch sử loss và epoch của bộ trọng số đó. Với lịch cố định, dùng trọng số cuối. Với Early Stopping, dùng trọng số đã khôi phục. Epoch 0 là lúc chưa cập nhật lần nào.
 
 ```python
+import numpy as np
 from sklearn.datasets import make_moons
 from sklearn.model_selection import train_test_split
 
 X, y = make_moons(n_samples=300, noise=0.35, random_state=0)
-Xtr, Xval, ytr, yval = train_test_split(X, y, test_size=0.5, random_state=0)
-Xte, yte = make_moons(n_samples=1000, noise=0.35, random_state=1)        # test: dữ liệu mới hoàn toàn
+Xtr, Xval, ytr, yval = train_test_split(
+    X, y, test_size=0.5, random_state=0
+)
 
-def huan_luyen(p_drop=0.0, weight_decay=0.0, early_stopping=None, n_epochs=2001, seed=42):
+def huan_luyen(p_drop=0.0, weight_decay=0.0, patience=None,
+               n_epochs=2000, seed=42):
     params = khoi_tao([2, 64, 64, 1], seed)
     opt = Adam(0.01)
     rng = np.random.default_rng(seed)
+    dung_som = EarlyStopping(patience) if patience is not None else None
     ls_train, ls_val = [], []
-    for epoch in range(n_epochs):
-        # Đánh giá ở chế độ eval (training=False): không dropout
+    for epoch in range(n_epochs + 1):
+        # Đo ở chế độ đánh giá. Epoch 0 đo trọng số khởi tạo.
         ls_train.append(log_loss(forward(Xtr, params)[0].ravel(), ytr))
         ls_val.append(log_loss(forward(Xval, params)[0].ravel(), yval))
-        if early_stopping and early_stopping(ls_val[-1], params, epoch):
+        if dung_som and dung_som(ls_val[-1], params, epoch):
             break
-        # Huấn luyện ở chế độ train (training=True): có dropout
+        if epoch == n_epochs:
+            break
         P, cache = forward(Xtr, params, p_drop, training=True, rng=rng)
         opt.step(params, backward(ytr, params, cache, weight_decay))
-    if early_stopping:
-        params = early_stopping.best_params                              # khôi phục trọng số tốt nhất
-    acc_test = ((forward(Xte, params)[0].ravel() >= 0.5) == yte).mean()
-    return ls_train, ls_val, acc_test
-
-cau_hinh = {
-    "Gốc (không gì cả)":      {},
-    "L2 λ=1e-3":              {"weight_decay": 1e-3},
-    "L2 λ=1e-2":              {"weight_decay": 1e-2},
-    "Dropout p=0.3":          {"p_drop": 0.3},
-    "Dropout p=0.5":          {"p_drop": 0.5},
-    "Early Stopping (50)":    {"early_stopping": EarlyStopping(patience=50)},
-    "Dropout 0.5 + L2 1e-2":  {"p_drop": 0.5, "weight_decay": 1e-2},
-}
-for ten, kw in cau_hinh.items():
-    lt, lv, acc = huan_luyen(**kw)
-    print(f"{ten:<23} | epoch chạy: {len(lt):>4} | val cuối {lv[-1]:.3f} | val tốt nhất {min(lv):.3f} "
-          f"(epoch {int(np.argmin(lv))}) | acc test {acc:.3f}")
+    if dung_som:
+        return dung_som.best_params, ls_train, ls_val, dung_som.best_epoch
+    return params, ls_train, ls_val, epoch
 ```
 
-**Kết quả mẫu:**
+Chạy tiếp ô sau. Chấm từng ứng viên bằng validation loss của đúng bộ trọng số dự kiến bàn giao. Nếu hòa, giữ cấu hình xuất hiện trước trong danh sách.
+
+```python
+cau_hinh = {
+    "Gốc": {},
+    "L2 0.001": {"weight_decay": 1e-3},
+    "L2 0.01": {"weight_decay": 1e-2},
+    "Dropout 0.3": {"p_drop": 0.3},
+    "Dropout 0.5": {"p_drop": 0.5},
+    "Early Stopping (50)": {"patience": 50},
+    "Dropout 0.5 + L2 0.01": {"p_drop": 0.5, "weight_decay": 1e-2},
+}
+ket_qua = {}
+for ten, kw in cau_hinh.items():
+    params, lt, lv, epoch_giu = huan_luyen(**kw)
+    ket_qua[ten] = (lv[epoch_giu], params)
+    print(f"{ten:<22} | dừng {len(lv) - 1:>4} | giữ {epoch_giu:>4} "
+          f"| val loss {lv[epoch_giu]:.3f}")
+
+ten_chon = min(ket_qua, key=lambda ten: ket_qua[ten][0])
+_, params_chon = ket_qua[ten_chon]
+print("Đã chốt:", ten_chon)
+```
+
+**Kết quả mẫu**
 
 ```text
-Gốc (không gì cả)       | epoch chạy: 2001 | val cuối 1.518 | val tốt nhất 0.228 (epoch 30) | acc test 0.807
-L2 λ=1e-3               | epoch chạy: 2001 | val cuối 0.443 | val tốt nhất 0.231 (epoch 31) | acc test 0.797
-L2 λ=1e-2               | epoch chạy: 2001 | val cuối 0.239 | val tốt nhất 0.237 (epoch 1767) | acc test 0.855
-Dropout p=0.3           | epoch chạy: 2001 | val cuối 0.632 | val tốt nhất 0.236 (epoch 89) | acc test 0.808
-Dropout p=0.5           | epoch chạy: 2001 | val cuối 0.569 | val tốt nhất 0.262 (epoch 173) | acc test 0.838
-Early Stopping (50)     | epoch chạy:   81 | val cuối 0.323 | val tốt nhất 0.228 (epoch 30) | acc test 0.875
-Dropout 0.5 + L2 1e-2   | epoch chạy: 2001 | val cuối 0.239 | val tốt nhất 0.233 (epoch 738) | acc test 0.866
+Gốc                    | dừng 2000 | giữ 2000 | val loss 1.525
+L2 0.001               | dừng 2000 | giữ 2000 | val loss 0.454
+L2 0.01                | dừng 2000 | giữ 2000 | val loss 0.239
+Dropout 0.3            | dừng 2000 | giữ 2000 | val loss 0.632
+Dropout 0.5            | dừng 2000 | giữ 2000 | val loss 0.569
+Early Stopping (50)    | dừng   80 | giữ   30 | val loss 0.228
+Dropout 0.5 + L2 0.01  | dừng 2000 | giữ 2000 | val loss 0.239
+Đã chốt: Early Stopping (50)
 ```
 
-### 6.2. Đọc kết quả
+### 6.2. Báo cáo trên tập test giữ riêng
 
-| Kỹ thuật | Tác dụng quan sát được |
-|---|---|
-| **Gốc** | Val cuối 1,518: overfit nặng. Acc test 80,7% |
-| **L2 1e-3** | Quá nhẹ: val vẫn tăng (0,443), acc test không cải thiện |
-| **L2 1e-2** | Val **không còn tăng**: tốt nhất ở tận epoch 1767, cuối vẫn 0,239. Acc test 85,5% |
-| **Dropout 0.3 / 0.5** | **Làm chậm** overfitting (điểm tốt nhất lùi từ epoch 30 sang 89, 173) nhưng không chặn được hẳn khi chạy 2000 epoch |
-| **Early Stopping** | Đơn giản nhất mà **tốt nhất ở đây**: 87,5%. Chỉ chạy 81 epoch, nhanh gấp 25 lần |
-| **Dropout + L2** | Val ổn định đến cuối (0,239), acc 86,6% |
+Chỉ chạy ô này sau khi đã chốt `params_chon`. Các mẫu test được sinh bằng seed riêng. Chấm mô hình đã chọn ở ngưỡng 0,5 cố định, như quy trình chọn checkpoint ở bài 3.13.
 
-**Bài học:**
-1. **Early Stopping gần như luôn nên dùng:** rẻ, không cần chọn λ hay p, và tiết kiệm thời gian. Nó chỉ cần một tập validation.
-2. **L2 và Dropout** giúp mô hình **không tệ đi** dù huấn luyện lâu. Chúng có tác dụng lớn hơn khi mạng rất lớn và dữ liệu nhiều hơn ví dụ đồ chơi này.
-3. **Độ mạnh phải vừa phải:** λ = 1e-3 gần như không có tác dụng. Thử thêm λ = 3e-2 sẽ thấy mô hình bị **underfit** (val tốt nhất lên 0,283). Chọn λ, p bằng validation (bài 2.18).
-4. Với dữ liệu nhiều nhiễu như thế này, acc test khoảng 87% có thể đã gần mức **tối đa có thể** đạt được: một phần mẫu của hai mặt trăng nằm lẫn hẳn sang phía bên kia.
+```python
+Xte, yte = make_moons(n_samples=1000, noise=0.35, random_state=1)
+p_test = forward(Xte, params_chon, training=False)[0].ravel()
+print(f"Test accuracy: {((p_test >= 0.5) == yte).mean():.3f}")
+```
 
-> Đừng coi bảng trên là "luật". Trên dữ liệu khác, thứ tự có thể khác. Điều không đổi là **quy trình**: luôn theo dõi val, thử vài mức regularization, chọn bằng val.
+```text
+Test accuracy: 0.875
+```
+
+Với cách chia và cấu hình trong ví dụ, Early Stopping giữ epoch 30 và dừng sau 80 lần cập nhật. Lịch cố định của mạng gốc chạy tới 2.000 lần cập nhật và giữ trọng số có validation loss cao. L2 và Dropout thay đổi diễn biến loss, nên khi so sánh cần ghi rõ bộ trọng số nào được giữ. Thứ hạng có thể đổi với seed, dữ liệu hoặc cách đặt lịch huấn luyện. Nếu sigmoid của bài 3.4 báo tràn số khi tính hàm mũ ở các epoch muộn, có thể dùng `scipy.special.expit`, phiên bản sigmoid ổn định về số.
 
 ---
 
@@ -515,23 +527,25 @@ Từ bài 3.8, mỗi thành phần này sẽ có một "bản PyTorch" tương �
 1. **Tính tay:** một lớp có đầu ra a = [1; 3; 0; 5; 2], dropout p = 0,4, mặt nạ ngẫu nhiên giữ các nơ-ron 1, 2, 4. Tính đầu ra sau inverted dropout.
 2. **Tính tay** BatchNorm cho batch z = [1; 1; 4; 10] với γ = 1, β = 0 (bỏ qua ε).
 3. Tính độ lệch chuẩn khởi tạo He cho các lớp của mạng 784 – 256 – 128 – 10.
-4. Trong thí nghiệm ở mục 6, thử thêm 3 cấu hình: **Early Stopping + Dropout 0,3**, **Early Stopping + L2 1e-2**, và **L2 λ = 3e-2**. So sánh acc test với Early Stopping đơn thuần (0,875).
-5. **Thử thách:** sửa `khoi_tao` để có tham số `cach="he"` (dùng độ lệch √(2/n_vào)). Huấn luyện mạng **sâu** [2, 32, 32, 32, 32, 32, 32, 1] trên hai mặt trăng (500 mẫu, noise 0,2) bằng Adam lr = 0,01, 300 epoch, so sánh khởi tạo cũ (độ lệch 0,5) và He. In loss cuối và acc test.
+4. Trong thí nghiệm ở mục 6, thử thêm **Early Stopping + Dropout 0,3**, **Early Stopping + L2 1e-2**, và **L2 λ = 3e-2**. So sánh validation loss của trọng số được giữ với Early Stopping đơn thuần. Dùng train và validation cho toàn bộ bài tập.
+5. **Thử thách:** sửa `khoi_tao` để có tham số `cach="he"` (dùng độ lệch √(2/n_vào)). Huấn luyện mạng **sâu** [2, 32, 32, 32, 32, 32, 32, 1] trên hai mặt trăng (500 mẫu, noise 0,2) bằng Adam lr = 0,01, 300 epoch, so sánh khởi tạo cũ (độ lệch 0,5) và He. In loss đầu, loss cuối trên train và accuracy trên validation.
 
 ### Đáp án
 
 > Mẹo Notion: chọn tiêu đề "Đáp án" → `Turn into → Toggle heading 3`.
 
+#### Tìm lỗi ở mục 1
+
+1. Mạng 2 lớp ẩn, mỗi lớp 512 nơ-ron, có khoảng 265.000 tham số cho 150 mẫu. Mạng dễ học cả nhiễu. Mục 6 dùng 64 nơ-ron mỗi lớp ẩn.
+2. Lịch 5.000 epoch thiếu theo dõi validation. Loss trên validation có thể tăng khi train loss vẫn giảm. Dùng Early Stopping để giữ trọng số ở epoch đã chọn.
+3. Giữ cấu hình có test accuracy cao nhất đưa kết quả test vào bước chọn. So ứng viên trên validation, chốt cấu hình và báo cáo sau cùng trên tập test giữ riêng.
+
+#### Bài tập mục 13
+
 1. Hệ số bù 1/(1 − 0,4) = 1/0,6 ≈ 1,667. Đầu ra: [1 × 1,667; 3 × 1,667; 0; 5 × 1,667; 0] = **[1,667; 5; 0; 8,333; 0]**. (Nơ-ron 3 vốn đã bằng 0 nên được giữ hay không cũng như nhau.)
 2. μ = (1 + 1 + 4 + 10) / 4 = **4**. σ² = (9 + 9 + 0 + 36) / 4 = **13,5**. √13,5 ≈ 3,674. ẑ = [−3; −3; 0; 6] / 3,674 = **[−0,816; −0,816; 0; 1,633]**. Trung bình 0, phương sai 1. ✓
 3. Lớp 1: √(2/784) ≈ **0,0505**. Lớp 2: √(2/256) ≈ **0,0884**. Lớp 3: √(2/128) = **0,125**.
-4. Kết quả mẫu (chạy với hàm `huan_luyen` ở mục 6.1):
-   ```text
-   Early Stopping + Dropout 0.3 | epoch chạy:  140 | val tốt nhất 0.236 (epoch 89)  | acc test 0.863
-   Early Stopping + L2 1e-2     | epoch chạy:  156 | val tốt nhất 0.242 (epoch 105) | acc test 0.855
-   L2 λ=3e-2                    | epoch chạy: 2001 | val tốt nhất 0.283 (epoch 31)  | acc test 0.838
-   ```
-   Kết hợp **không** tốt hơn Early Stopping đơn thuần trên dữ liệu nhỏ này: Dropout/L2 làm chậm quá trình học, và Early Stopping đã đủ chặn overfitting. L2 = 3e-2 là quá mạnh: val tốt nhất **cao hơn** (0,283), dấu hiệu underfit. Bài học: thêm nhiều kỹ thuật không chắc đã tốt hơn, **phải kiểm chứng bằng validation**.
+4. Truyền lần lượt `huan_luyen(patience=50, p_drop=0.3)`, `huan_luyen(patience=50, weight_decay=1e-2)` và `huan_luyen(weight_decay=3e-2)`. Với mỗi lần chạy, lấy `lv[epoch_giu]`. Trong lần chạy mẫu, Dropout dừng sớm giữ epoch 89 với loss 0,236. L2 dừng sớm giữ epoch 105 với loss 0,242. L2 mạnh dùng lịch cố định giữ epoch 2.000 với loss 0,356. Cả ba cao hơn 0,228 của Early Stopping đơn thuần.
 5. Code:
 ```python
 def khoi_tao(kich_thuoc, seed=42, cach="co_dinh"):
@@ -543,24 +557,26 @@ def khoi_tao(kich_thuoc, seed=42, cach="co_dinh"):
     return params
 
 X, y = make_moons(n_samples=500, noise=0.2, random_state=42)
-Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.2, random_state=42)
+Xtr, Xval, ytr, yval = train_test_split(X, y, test_size=0.2, random_state=42)
 for cach in ["co_dinh", "he"]:
     params = khoi_tao([2] + [32] * 6 + [1], cach=cach); opt = Adam(0.01)
+    loss_dau = log_loss(forward(Xtr, params)[0].ravel(), ytr)
     for epoch in range(300):
         P, cache = forward(Xtr, params)
         opt.step(params, backward(ytr, params, cache))
-    print(cach, round(log_loss(forward(Xtr, params)[0].ravel(), ytr), 4),
-          ((forward(Xte, params)[0].ravel() >= 0.5) == yte).mean())
+    loss_cuoi = log_loss(forward(Xtr, params)[0].ravel(), ytr)
+    acc_val = ((forward(Xval, params)[0].ravel() >= 0.5) == yval).mean()
+    print(cach, round(loss_dau, 4), round(loss_cuoi, 4), acc_val)
 ```
-   Kết quả mẫu với 3 seed (loss ở epoch 0 → acc test sau 300 epoch):
 
-   | Seed | Cố định 0,5 | He |
-   |---|---|---|
-   | 42 | loss đầu 4,11 → acc 0,94 | loss đầu 0,64 → acc **0,97** |
-   | 0 | loss đầu 11,34 → acc 0,94 | loss đầu 0,88 → acc 0,94 |
-   | 1 | loss đầu 6,17 → acc 0,94 | loss đầu 0,79 → acc **0,96** |
+Kết quả mẫu gồm loss train ban đầu, loss train cuối và accuracy validation.
 
-   Với 6 lớp ẩn 32 nơ-ron, độ lệch 0,5 là **quá lớn** (He cho n_vào = 32 chỉ là 0,25): tín hiệu bị khuếch đại qua từng lớp, nên loss ở epoch đầu lên tới 4–11 (mô hình "tự tin sai" rất nặng). He bắt đầu ở mức hợp lý (dưới 1, gần ln 2 ≈ 0,69). Adam vẫn kéo được cả hai về loss train rất thấp, nhưng He cho acc test **bằng hoặc tốt hơn** ở cả 3 seed. Với mạng sâu hơn nữa (hàng chục lớp), khác biệt sẽ rõ rệt hơn nhiều.
+```text
+co_dinh 4.105 0.0118 0.94
+he 0.6419 0.0091 0.95
+```
+
+Độ lệch khởi tạo He ở các lớp ẩn có 32 đầu vào là 0,25. Hãy so loss ban đầu để xem tác động của khởi tạo và so accuracy validation sau 300 epoch để xem tác động còn lại sau huấn luyện.
 
 ---
 

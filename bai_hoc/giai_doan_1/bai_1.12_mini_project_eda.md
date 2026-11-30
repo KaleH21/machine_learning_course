@@ -25,7 +25,7 @@ Bạn vừa vào làm Data Analyst ở một công ty bất động sản. Trư�
 > 1. *Dữ liệu có vấn đề gì không, em đã xử lý thế nào.*
 > 2. *Yếu tố nào ảnh hưởng mạnh nhất đến giá nhà.*
 > 3. *Em đề xuất đặc trưng nào cho mô hình.*
-> 4. *File train/test sạch để team dùng luôn.*
+> 4. *File train sạch và tên tệp test để mở khi đánh giá.*
 >
 > *Viết ngắn gọn, sếp lớn không rành kỹ thuật cũng phải đọc hiểu nhé."*
 
@@ -38,7 +38,7 @@ Bạn vừa vào làm Data Analyst ở một công ty bất động sản. Trư�
 ## 2. Quy trình EDA 9 bước
 
 ```text
- 1. Hiểu bài toán & từ điển dữ liệu        ← bài 1.4
+ 1. Hiểu bài toán, khóa tập test và lập từ điển dữ liệu
  2. Khám tổng quát                          ← bài 1.4
  3. Kiểm tra chất lượng (giới hạn trần,      ← bài 1.6
     outlier, giá trị vô lý)
@@ -46,7 +46,7 @@ Bạn vừa vào làm Data Analyst ở một công ty bất động sản. Trư�
  5. Phân tích quan hệ với cột đích          ← bài 1.5, 1.7
  6. Tạo đặc trưng mới                       ← bài 1.4, 1.8
  7. Kiểm chứng giả thuyết                    ← bài 1.5, 1.7
- 8. Quyết định làm sạch, chia train/test    ← bài 1.6, 1.11
+ 8. Chốt quy tắc làm sạch và bàn giao train ← bài 1.6, 1.11
  9. Viết báo cáo                            ← (mới)
 ```
 
@@ -58,10 +58,14 @@ Dán quy trình này vào Notion. Bạn sẽ dùng lại nó cho **mọi** dự 
 
 > Hãy **tự viết code trước** cho mỗi bước dựa trên yêu cầu, chỉ xem code mẫu khi bí. Đối chiếu kết quả với "Kết quả mẫu".
 
-### Bước 1 – Hiểu bài toán và từ điển dữ liệu
+### Bước 1 – Hiểu bài toán, khóa tập test và lập từ điển dữ liệu
 
 - **Mục tiêu:** dự đoán `gia_nha` (cột đích) → bài toán **hồi quy** (bài 0.1).
 - **Đơn vị phân tích:** mỗi dòng là một **khu dân cư**, không phải một căn nhà (bài 1.4).
+
+**Khóa tập test ngay từ đầu.** Google phát hành hai tệp riêng. Dùng `california_housing_train.csv` để khám phá và dành riêng `california_housing_test.csv` cho Project 2.19. ID của một dòng là cặp tên tệp nguồn và vị trí dòng trong tệp gốc. Tệp test đã cố định danh sách ID, nên ở bài này chỉ ghi lại tên tệp và giữ nguyên tập đã định. [Bài thực hành train, validation và test của Google](https://colab.research.google.com/github/google/eng-edu/blob/main/ml/cc/exercises/validation_and_test_sets.ipynb)
+
+Chạy các bước 2–8 theo thứ tự. Mọi thống kê, biểu đồ, tương quan và đề xuất đặc trưng đều lấy từ `df`, tức tập train. Khi dùng lại mã vẽ ở bài 1.5, hãy giữ `df` hiện có và chỉ chạy phần vẽ. Nếu nhãn test góp phần quyết định giữ cột nào, kết quả test về sau có thể lạc quan. [Hướng dẫn về rò rỉ dữ liệu của scikit-learn](https://scikit-learn.org/stable/common_pitfalls.html#data-leakage)
 
 **Từ điển dữ liệu (data dictionary):** tạo bảng này trong Notion. Đây là thói quen chuyên nghiệp đầu tiên.
 
@@ -287,9 +291,9 @@ Name: gia_nha, dtype: float64
 
 `ti_le_phong_ngu` âm: khu có **tỉ lệ phòng ngủ cao** (ít phòng khách, phòng làm việc) thường là nhà nhỏ, giá rẻ hơn.
 
-### Bước 8 – Quyết định làm sạch và chia dữ liệu
+### Bước 8 – Chốt quy tắc làm sạch và bàn giao train
 
-**Quyết định về 814 khu giá 500.001:** có hai lựa chọn.
+**Quyết định về 814 khu train có giá ghi là 500.001 USD.** Chọn phạm vi đánh giá gồm các khu có giá ghi nhận dưới mức trần. Project 2.19 sẽ áp dụng cùng quy tắc khi mở test và công bố số dòng bị loại.
 
 | Phương án | Ưu | Nhược |
 |---|---|---|
@@ -314,28 +318,21 @@ nguoi_moi_ho skew gốc = 112.25 | sau log = 2.25
 
 Log giúp giảm độ lệch rất nhiều → **đề xuất** thử log cho các cột này khi làm mô hình (Project 1).
 
-**Chia và lưu:**
+**Lưu phần train bàn giao.** Chạy sau bước 7. Lưu 9 cột gốc để Project 2.19 có thể tái tạo đặc trưng nhất quán.
 
 ```python
-from sklearn.model_selection import train_test_split
-
-sach = df[df["gia_nha"] < 500001].copy()                     # bỏ dòng bị giới hạn trần giá
-sach = sach.drop(columns=["nhom_thu_nhap", "nhom_km", "km_LA", "km_SF"])   # bỏ cột phụ chỉ dùng để phân tích
-print(len(sach))
-train, test = train_test_split(sach, test_size=0.2, random_state=42)   # xáo trộn + seed (bài 1.11)
-print(train.shape, test.shape)
-train.to_csv("nha_train.csv", index=False)
-test.to_csv("nha_test.csv", index=False)
+cot_goc = ["kinh_do", "vi_do", "tuoi_nha", "tong_phong", "tong_phong_ngu",
+           "dan_so", "so_ho", "thu_nhap", "gia_nha"]
+train = df.loc[df["gia_nha"] < 500001, cot_goc].copy()
+train.to_csv("nha_train.csv", index_label="id_dong")
+print(train.shape)
 ```
-
-**Kết quả mẫu:**
 
 ```text
-16186
-(12948, 13) (3238, 13)
+(16186, 9)
 ```
 
-> 💡 Chưa chuẩn hóa ở đây: việc đó sẽ làm trong Pipeline của Project 1, fit trên train (bài 1.11). Trên Colab, nhớ lưu 2 file này vào Google Drive.
+`id_dong` là số thứ tự dòng dữ liệu tính từ 0 trong tệp train gốc. Giữ ID để truy vết. Project 2.19 có thể đọc lại tệp nguồn và áp dụng cùng quy tắc để chạy độc lập.
 
 ### Bước 9 – Viết báo cáo
 
@@ -347,13 +344,13 @@ test.to_csv("nha_test.csv", index=False)
 BÁO CÁO EDA – DỮ LIỆU GIÁ NHÀ CALIFORNIA
 
 TÓM TẮT
-Giá nhà phụ thuộc mạnh nhất vào thu nhập của khu dân cư và khoảng cách tới
-Los Angeles / San Francisco. Dữ liệu đã được làm sạch và chia sẵn cho mô hình.
+Trên tập train, thu nhập và khoảng cách tới Los Angeles / San Francisco
+có tương quan mạnh nhất với giá nhà trong các cột đã khảo sát.
 
 1. CHẤT LƯỢNG DỮ LIỆU
-- 17.000 khu dân cư, không có ô trống hay dòng trùng.
+- 17.000 khu dân cư trong tập train, không có ô trống hay dòng trùng.
 - 814 khu (4,8%) có giá bị ghi chung là 500.001 USD (giá thật không rõ).
-  → Đã loại khỏi dữ liệu huấn luyện. Mô hình sẽ KHÔNG dùng được cho khu trên 500.000 USD.
+  → Đã loại khỏi train. Báo cáo mô hình sẽ giới hạn trong phạm vi dưới trần giá.
 - Khoảng 80 khu có cấu trúc bất thường (ký túc xá, khu nghỉ dưỡng). Giữ lại, cần theo dõi.
 
 2. YẾU TỐ ẢNH HƯỞNG GIÁ NHÀ
@@ -368,7 +365,8 @@ Los Angeles / San Francisco. Dữ liệu đã được làm sạch và chia sẵ
 - Ưu tiên thử thêm mô hình dạng cây vì quan hệ vị trí – giá không phải đường thẳng.
 
 4. FILE BÀN GIAO
-- nha_train.csv (12.948 dòng), nha_test.csv (3.238 dòng).
+- nha_train.csv (16.186 dòng, giá tính theo USD).
+- Test đã khóa theo california_housing_test.csv. Chỉ mở ở Project 2.19.
 ```
 
 ---
@@ -388,21 +386,23 @@ titanic = sns.load_dataset("titanic")     # tải dataset có sẵn của Seabor
 
 ### Yêu cầu
 
-Thực hiện đủ 9 bước của quy trình và trả lời:
+Sau khi xác định cột đích, chia train/test có phân tầng theo nhãn (bài 1.11). Thực hiện các bước EDA trên train và trả lời:
 1. Lập từ điển dữ liệu. Cột nào là **trùng thông tin** với cột khác? (Gợi ý: so sánh `survived` với `alive`, `pclass` với `class`, `embarked` với `embark_town`.)
 2. Cột nào thiếu dữ liệu, thiếu bao nhiêu %? Bạn xử lý từng cột thế nào, vì sao?
 3. `duplicated()` báo có dòng trùng. Có nên xóa không? (Gợi ý: dataset này không có tên hành khách.)
 4. Tỉ lệ sống sót chung là bao nhiêu? Theo giới tính? Theo hạng vé?
 5. Cột `fare` (giá vé) có lệch không? Nên xử lý thế nào?
 6. Tạo ít nhất **2 đặc trưng mới**. Ví dụ: `quy_mo_gia_dinh = sibsp + parch + 1`, `di_mot_minh`.
-7. Encoding các cột chữ (bài 1.6), chia train/test có **stratify** (bài 1.11).
+7. Học thống kê điền thiếu và cách mã hóa các cột chữ trên train (bài 1.6).
 8. Viết báo cáo theo mẫu ở Bước 9.
 
 ### Con số để tự kiểm tra
 
 > Mẹo Notion: chọn tiêu đề "Con số để tự kiểm tra" → `Turn into → Toggle heading 3` để không bị lộ trước khi làm.
 
-| Câu hỏi | Kết quả đúng |
+Các số dưới đây mô tả bộ Titanic gốc để đối chiếu nguồn. Tính lại trên train để viết báo cáo và ra quyết định tiền xử lý.
+
+| Câu hỏi | Kết quả trên bộ gốc |
 |---|---|
 | Kích thước | (891, 15) |
 | Cột thiếu | `age` 177 ô, `deck` 688 ô, `embarked` và `embark_town` mỗi cột 2 ô |

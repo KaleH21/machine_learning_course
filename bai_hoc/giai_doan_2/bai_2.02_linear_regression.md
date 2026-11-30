@@ -179,6 +179,35 @@ Ba cách cho cùng một đáp án: tự viết Gradient Descent (bài 1.9), cô
 
 Đây chính là tích vô hướng ở bài 1.8. Với 2 đặc trưng, mô hình là một **mặt phẳng** trong không gian 3 chiều. Với nhiều hơn, không hình dung được nữa, nhưng toán y hệt.
 
+### Cầu nối từ ma trận đến bình phương tối thiểu
+
+**Design matrix (ma trận thiết kế)** xếp mỗi mẫu thành một hàng, mỗi đặc trưng thành một cột. Ví dụ, để ước lượng giá sửa phòng, dùng số khối 20 m² và số cửa cần thay. Cột toàn số 1 dành cho chi phí cố định.
+
+Với 4 phương án và 2 đặc trưng, `A` có shape `(4, 3)`, `w` có shape `(3,)` và `y` có shape `(4,)`. Dự đoán là `A @ w`. `y` và các dự đoán đều tính bằng triệu đồng. Ba hệ số trong `w` lần lượt là chi phí cố định, chi phí mỗi 20 m² thêm và chi phí mỗi cửa thêm. **Least squares (bình phương tối thiểu)** tìm `w` sao cho `sum((A @ w - y)**2)` nhỏ nhất. Chia tổng cho 4 cho MSE, với cùng nghiệm tối ưu.
+
+Chạy ô độc lập trên dữ liệu tự tạo. Đầu vào là bốn báo giá đo được.
+
+```python
+import numpy as np
+
+A = np.array([[1, 0, 0], [1, 1, 0], [1, 0, 1], [1, 1, 1]])
+y = np.array([11, 14, 17, 24])
+# Lấy nghiệm nhỏ nhất theo tổng bình phương sai số.
+w = np.linalg.lstsq(A, y, rcond=None)[0]
+y_hat = A @ w
+print(A.shape, w.shape, y_hat.shape)
+print(w.round(2), y_hat.round(2))
+print("Tổng bình phương sai số:", round(np.sum((y_hat - y) ** 2), 2))
+```
+
+```text
+(4, 3) (3,) (4,)
+[10.  5.  8.] [10. 15. 18. 23.]
+Tổng bình phương sai số: 4.0
+```
+
+Tính tay hàng cuối `[1, 1, 1]` được `10 + 5 + 8 = 23` triệu đồng. Giá quan sát 24 nên sai số dự đoán trừ quan sát là −1 triệu đồng. Bốn sai số lần lượt là −1, 1, 1, −1, cho tổng bình phương 4 triệu đồng bình phương. `lstsq` cũng xử lý trường hợp các cột phụ thuộc nhau, khi hệ số tối ưu có thể không duy nhất. Kỹ năng đọc từng hàng như một phương trình sẽ dùng lại khi lập hệ từ các cặp điểm trong hình học camera ở CV5. [Tài liệu NumPy về `lstsq`](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html) · [Deep Learning cơ bản, Nguyễn Thanh Tuấn, chương 3](../../sach_tham_khao/Sách%20Deep%20Learning%20cơ%20bản%20-%20v2%20%281%29.pdf)
+
 ### 6.2. Bắt đầu với một biến trên dữ liệu thật
 
 Dùng ô `nap_du_lieu_nha()` ở bài 2.1 (mục 5.1).

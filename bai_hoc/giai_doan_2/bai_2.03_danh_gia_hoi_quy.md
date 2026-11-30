@@ -266,6 +266,33 @@ Một con số trung bình che giấu chuyện mô hình **rất tệ với mộ
 
 ---
 
+### Cầu nối về độ bất định của điểm đánh giá
+
+Hai mô hình có MAE lần lượt 20 và 21 nghìn USD trên cùng một tập test. Với một nhóm khu dân cư khác, chênh lệch có thể đổi. **Sampling uncertainty (độ bất định do lấy mẫu)** là sự dao động của một thống kê khi đổi mẫu đánh giá. Đây là độ bất định của điểm trung bình, khác với khoảng dự đoán giá của từng khu.
+
+**Paired bootstrap (lấy mẫu lại theo cặp)** ước lượng độ dao động bằng cách rút lại các ID test có hoàn lại. Mỗi lần rút một ID, lấy cả hai sai số trên đúng khu đó. Ví dụ, sai số của A là `[1, 2, 3, 4]`, của B là `[2, 1, 4, 5]` nghìn USD. Chênh lệch MAE (B trừ A) là `(1 − 1 + 1 + 1) / 4 = 0,5` nghìn USD. Nếu rút bốn ID `[0, 1, 1, 3]`, chênh lệch lần đó là `(1 − 1 − 1 + 1) / 4 = 0`.
+
+Ô độc lập dưới đây dùng sai số tuyệt đối của hai mô hình đã chốt trên bốn khu giả lập. `n` là số khu, mỗi lần rút đúng `n` ID. Các mốc 2,5% và 97,5% tạo khoảng bootstrap phân vị 95% xấp xỉ.
+
+```python
+import numpy as np
+
+sai_a = np.array([1, 2, 3, 4])
+sai_b = np.array([2, 1, 4, 5])
+chenh = sai_b - sai_a
+n = len(chenh)
+rng = np.random.default_rng(42)
+ids = rng.integers(0, n, size=(5000, n))  # Lấy lại các cặp sai số.
+chenh_lap = chenh[ids].mean(axis=1)
+print(chenh.mean(), np.percentile(chenh_lap, [2.5, 97.5]))
+```
+
+```text
+0.5 [-0.5  1. ]
+```
+
+Khoảng chứa 0, nên ví dụ này chưa cho kết luận chắc về bên nào có MAE thấp hơn. Bốn khu chỉ đủ để minh họa phép tính. Cách rút theo từng dòng giả định các khu là quan sát độc lập, đại diện cho nơi áp dụng mô hình. Với nhiều dòng cùng người hoặc cùng nguồn, hãy cân nhắc rút lại theo nhóm. Trong Project 2.19, điểm từng fold giúp phát hiện dao động khi phát triển, còn khoảng ở đây mô tả điểm trên tập đánh giá cho các mô hình đã chốt. [Tài liệu SciPy về bootstrap phân vị và lấy mẫu theo cặp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html)
+
 ## 7. Bài tập
 
 1. **Tính tay** MAE, RMSE, R² cho: y thật = [10, 20, 30], ŷ = [12, 18, 33].

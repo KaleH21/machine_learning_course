@@ -40,7 +40,13 @@ export function prepareLesson(lesson) {
 
 const toHtml = unified().use(remarkRehype);
 const highlight = unified().use(rehypeHighlight, { plainText: ['text', 'plaintext', 'output'] });
-const format = unified().use(rehypeKatex, { trust: false }).use(rehypeStringify);
+const format = unified().use(rehypeKatex, { trust: false }).use(() => (_, file) => {
+  const errors = file.messages.filter((message) => message.source === 'rehype-katex');
+  if (errors.length) {
+    const details = errors.map((error) => `${error.name} — ${error.cause?.message ?? error.reason}`);
+    throw new Error(details.join('\n'));
+  }
+}).use(rehypeStringify);
 
 export async function renderLesson(lesson, documents, asset) {
   const tree = await toHtml.run(lesson.tree);
@@ -68,6 +74,8 @@ export async function renderLesson(lesson, documents, asset) {
 
   walk(tree, (node) => {
     try {
+      const mathCode = node.tagName === 'pre' && node.children[0];
+      if (mathCode?.properties?.className?.includes('language-math')) mathCode.position ??= node.position;
       if (node.tagName === 'a' && node.properties.href) node.properties.href = resolve(node.properties.href);
       if (node.tagName === 'img') {
         node.properties.src = resolve(node.properties.src);
@@ -137,7 +145,7 @@ export async function renderLesson(lesson, documents, asset) {
     ]));
   }
 
-  const math = await format.run(highlighted);
+  const math = await format.run(highlighted, { path: lesson.file });
   walk(math, (node) => {
     if (node.properties?.className?.includes('katex-display')) {
       node.properties.tabIndex = 0;

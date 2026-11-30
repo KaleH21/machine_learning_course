@@ -140,6 +140,8 @@ try {
 
   await open(page, base, '/bai-hoc/cv3.8/');
   assert.ok(await page.locator('.katex-display math').count());
+  assert.ok(await page.locator('p > .katex .katex-mathml math').count());
+  assert.equal(await page.locator('.katex-error').count(), 0);
   await open(page, base, '/bai-hoc/3.9/');
   const colab = await checkCode(page, 'bai_hoc/giai_doan_3/bai_3.09_pytorch_training_loop.md');
   assert.ok(colab.length > 3);
@@ -263,6 +265,8 @@ try {
   const secondSource = '# NLP thử nghiệm 2\n\n## Chuẩn hóa\n\nVăn bản kiểm thử.\n';
   await writeFile(second, `${secondSource}\n[Đích lỗi](../../lo_trinh.md#khong-ton-tai)\n`);
   await assert.rejects(build, (error) => error.stderr.includes('Không tìm thấy fragment') && error.stderr.includes('bai_NLP1.02_thu.md'));
+  await writeFile(second, `${secondSource}\n$\\khongTonTai{x}$\n`);
+  await assert.rejects(build, (error) => error.stderr.includes('bai_NLP1.02_thu.md:7:1') && error.stderr.includes('Undefined control sequence'));
   await writeFile(second, secondSource);
   await build('--vercel');
   const fixture = await serve(path.join(temp, 'dist'), { trailingSlash: false });
@@ -281,6 +285,11 @@ try {
   await plain.locator('.lesson-content a[href$="#cv5"]').first().click();
   assert.equal(plain.url(), `${fixture}/lo-trinh#cv5`);
   assert.equal(await plain.locator(':target').getAttribute('id'), 'cv5');
+  await open(plain, fixture, '/bai-hoc/cv7.2');
+  assert.deepEqual(await plain.locator('.katex annotation[encoding="application/x-tex"]').allTextContents(), [
+    'FAR=FA/N_{\\text{khác}}', 'FRR=FR/N_{\\text{cùng}}',
+  ]);
+  assert.equal(await plain.locator('.katex msub mover').count(), 2);
   console.log('Qua liên kết bài trước/sau và #cv5 trong bản Vercel không có dấu / cuối khi tắt JavaScript.');
 
   const learner = await browser.newPage();
@@ -306,7 +315,7 @@ try {
   await learner.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).waitFor();
   await learner.getByRole('link', { name: 'Xem chặng Triển khai' }).click();
   assert.match(learner.url(), /#trien-khai$/);
-  console.log('Qua dừng build khi trùng mã/link lỗi và lưu độc lập CV/NLP sau khi tải lại với dữ liệu NLP thử nghiệm.');
+  console.log('Qua dừng build khi trùng mã, lỗi liên kết hoặc lỗi KaTeX và lưu riêng lịch sử CV/NLP.');
 } finally {
   await browser.close();
   await Promise.all(servers.map((server) => new Promise((resolve) => server.close(resolve))));

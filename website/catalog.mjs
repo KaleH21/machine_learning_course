@@ -13,7 +13,7 @@ export const stages = [
   { id: 'trien-khai', name: 'Triển khai', range: 'C.1–C.9' },
 ];
 
-export const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath, { singleDollarTextMath: false });
+export const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath);
 export const plain = (node) => node.value ?? node.alt ?? node.children?.map(plain).join('') ?? '';
 
 const foundationOutcomes = {

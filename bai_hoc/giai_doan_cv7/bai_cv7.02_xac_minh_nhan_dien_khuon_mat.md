@@ -38,7 +38,7 @@ Xác minh giống đối chiếu một thẻ với hồ sơ đã nêu. Nhận di
 
 Pipeline đi qua phát hiện mặt, mốc căn chỉnh, crop chuẩn, encoder và so điểm. Có thể huấn luyện bằng phân lớp ID với ràng buộc góc hoặc mục tiêu đối sánh. Cặp cùng người cần gần nhau dù thay đổi ánh sáng hoặc góc. Bài thực hành dùng cosine và quy tắc nhận khi score ≥ ngưỡng. Mô hình SFace trong phần mở rộng là encoder đã học sẵn. Không mặc định ngưỡng từ báo cáo của tác giả cho ảnh khác nguồn. [OpenCV Face Detection and Recognition](https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html)
 
-$FAR=FA/N_{khác}$ và $FRR=FR/N_{cùng}$. FA là số cặp khác bị nhận và FR là số cặp cùng bị từ chối. Hai mẫu số là số cặp từng loại. Với 4 cặp khác có 1 lỗi và 4 cặp cùng có 2 lỗi, FAR=0,25 và FRR=0,5. Tăng ngưỡng thường làm FAR giảm hoặc giữ nguyên, FRR tăng hoặc giữ nguyên. Báo số cặp kèm tỷ lệ và số lượt không tìm thấy mặt. Nhiều cặp từ cùng một người không tương đương với nhiều người độc lập.
+$FAR=FA/N_{\text{khác}}$ và $FRR=FR/N_{\text{cùng}}$. FA là số cặp khác bị nhận và FR là số cặp cùng bị từ chối. Hai mẫu số là số cặp từng loại. Với 4 cặp khác có 1 lỗi và 4 cặp cùng có 2 lỗi, FAR=0,25 và FRR=0,5. Tăng ngưỡng thường làm FAR giảm hoặc giữ nguyên, FRR tăng hoặc giữ nguyên. Báo số cặp kèm tỷ lệ và số lượt không tìm thấy mặt. Nhiều cặp từ cùng một người không tương đương với nhiều người độc lập.
 
 ### Thu dữ liệu có sự đồng ý
 

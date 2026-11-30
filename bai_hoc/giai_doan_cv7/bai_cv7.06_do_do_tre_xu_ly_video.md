@@ -36,7 +36,7 @@ Một quầy phục vụ chậm hơn khách đến sẽ tạo hàng chờ. Nếu
 
 ### Công thức và mốc thời gian
 
-Với frame i, $L_i=t_{xong,i}-t_{đến,i}$ tính theo ms. Ví dụ đến ở 40 ms và xong 110 ms thì trễ 70 ms. Với n mẫu sắp tăng và phân vị p trong (0,1], nearest rank lấy vị trí $\lceil pn\rceil$ tính từ 1. Danh sách [10,20,30,90] ms có p50=20 ms và p95=90 ms theo quy tắc này. Thông lượng lấy số frame hoàn thành chia số giây quan sát. Nếu 45/50 frame có kết quả, tỷ lệ rơi là (50−45)/50=10%. Ghi rõ mẫu số là frame quan sát ở đầu vào. Nếu decoder có lỗi trước điểm đo, ghi lỗi decode riêng.
+Với frame i, $L_i=t_{\text{xong},i}-t_{\text{đến},i}$ tính theo ms. Ví dụ đến ở 40 ms và xong 110 ms thì trễ 70 ms. Với n mẫu sắp tăng và phân vị p trong (0,1], nearest rank lấy vị trí $\lceil pn\rceil$ tính từ 1. Danh sách [10,20,30,90] ms có p50=20 ms và p95=90 ms theo quy tắc này. Thông lượng lấy số frame hoàn thành chia số giây quan sát. Nếu 45/50 frame có kết quả, tỷ lệ rơi là (50−45)/50=10%. Ghi rõ mẫu số là frame quan sát ở đầu vào. Nếu decoder có lỗi trước điểm đo, ghi lỗi decode riêng.
 
 Warmup trước khi tính số, ghi thiết bị, provider, dtype, độ phân giải và chính sách đệm. Tách thời gian decode, tiền xử lý, suy luận và hậu xử lý hoặc gửi kết quả khi có. Đo GPU cần đồng bộ theo backend trước lúc chốt thời gian. RSS lấy nhiều mốc trong workload để có giá trị lớn nhất đã quan sát, còn peak thật có thể cao hơn giữa các lần đọc. [ONNX Runtime performance](https://onnxruntime.ai/docs/performance/) · [psutil Process.memory_info](https://psutil.readthedocs.io/en/latest/#psutil.Process.memory_info)
 

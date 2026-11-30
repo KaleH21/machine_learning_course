@@ -1,0 +1,23 @@
+{
+  "books": [
+    {
+      "file": "sach_tham_khao/book_ML.pdf",
+      "title": "Machine Learning cơ bản",
+      "author": "Vũ Hữu Tiệp"
+    },
+    {
+      "file": "sach_tham_khao/Sách Deep Learning cơ bản - v2 (1).pdf",
+      "title": "Deep Learning cơ bản",
+      "author": "Nguyễn Thanh Tuấn",
+      "version": "Phiên bản 2, tháng 8/2020"
+    }
+  ],
+  "lessonPdfs": [
+    {
+      "code": "2.5",
+      "file": "bai_hoc/giai_doan_2/bai_2.05_danh_gia_phan_loai.pdf",
+      "pdfSha256": "f151b9bcfc30ed08da9149c88fe3f87604006d1b7eb9f1f59f974522bd527f9e",
+      "olderVersion": "Xuất ngày 10/11/2026"
+    }
+  ]
+}

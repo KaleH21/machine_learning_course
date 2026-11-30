@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json', '.pdf': 'application/pdf', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.avif': 'image/avif' };
 
-export function preview(directory = 'dist') {
+export function preview(directory = 'dist', { trailingSlash = true } = {}) {
   const root = path.resolve(directory);
   return createServer(async (request, response) => {
     try {
@@ -20,8 +20,9 @@ export function preview(directory = 'dist') {
       const relative = path.relative(root, file);
       if (relative.startsWith('..') || path.isAbsolute(relative)) throw new Error('Tệp nằm ngoài thư mục xuất');
       if ((await stat(file)).isDirectory()) {
-        if (!url.pathname.endsWith('/')) {
-          response.writeHead(308, { Location: `${url.pathname}/${url.search}` }).end();
+        const canonical = trailingSlash ? url.pathname.replace(/\/?$/, '/') : (url.pathname.replace(/\/$/, '') || '/');
+        if (url.pathname !== canonical) {
+          response.writeHead(308, { Location: `${canonical}${url.search}` }).end();
           return;
         }
         file = path.join(file, 'index.html');
@@ -38,5 +39,5 @@ export function preview(directory = 'dist') {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT ?? 4173);
-  preview().listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}/`));
+  preview('dist', { trailingSlash: !process.argv.includes('--vercel') }).listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}/`));
 }

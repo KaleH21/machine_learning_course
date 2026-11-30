@@ -2,7 +2,19 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm ci --include=dev",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build -- --vercel",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:code([0-3]\\.[0-9]+|cv[1-7]\\.[0-9]+|nlp[1-4]\\.[0-9]+|c\\.[0-9]+)",
+      "destination": "/bai-hoc/:code",
+      "permanent": true
+    },
+    {
+      "source": "/kiem-tra-dau-ra-nen-tang",
+      "destination": "/bai-hoc/kiem-tra-dau-ra-nen-tang",
+      "permanent": true
+    }
+  ]
 }

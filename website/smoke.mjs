@@ -24,8 +24,8 @@ const executablePath = process.env.BROWSER_PATH || [
 const browser = await chromium.launch({ executablePath });
 const servers = [];
 
-async function serve(directory) {
-  const server = preview(directory);
+async function serve(directory, options) {
+  const server = preview(directory, options);
   servers.push(server);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -252,7 +252,7 @@ try {
   temp = await mkdtemp(path.join(tmpdir(), 'ml-course-smoke-'));
   await Promise.all(['lo_trinh.md', 'bai_hoc', 'sach_tham_khao'].map((file) => cp(file, path.join(temp, file), { recursive: true })));
   const duplicate = path.join(temp, 'bai_hoc/giai_doan_cv1/BAI_CV01.01_trung.md');
-  const build = () => run(process.execPath, [require.resolve('tsx/cli'), path.resolve('website/build.jsx')], { cwd: temp });
+  const build = (...args) => run(process.execPath, [require.resolve('tsx/cli'), path.resolve('website/build.jsx'), ...args], { cwd: temp });
   await writeFile(duplicate, '# Bài trùng\n');
   await assert.rejects(build, (error) => error.stderr.includes('BAI_CV01.01_trung.md') && error.stderr.includes('bai_cv1.01_pixel_khong_gian_mau.md'));
   await rm(duplicate);
@@ -264,23 +264,45 @@ try {
   await writeFile(second, `${secondSource}\n[Đích lỗi](../../lo_trinh.md#khong-ton-tai)\n`);
   await assert.rejects(build, (error) => error.stderr.includes('Không tìm thấy fragment') && error.stderr.includes('bai_NLP1.02_thu.md'));
   await writeFile(second, secondSource);
-  await build();
-  const fixture = await serve(path.join(temp, 'dist'));
+  await build('--vercel');
+  const fixture = await serve(path.join(temp, 'dist'), { trailingSlash: false });
+  const oldLessonUrl = await fetch(`${fixture}/bai-hoc/0.1/`, { redirect: 'manual' });
+  assert.equal(oldLessonUrl.status, 308);
+  assert.equal(oldLessonUrl.headers.get('location'), '/bai-hoc/0.1');
+  await open(plain, fixture, '/bai-hoc/0.1');
+  assert.equal(await plain.locator('link[rel="stylesheet"]').first().getAttribute('href'), '/assets/style.css');
+  assert.equal(await plain.locator('a[rel="next"]').getAttribute('href'), '/bai-hoc/0.2');
+  await plain.locator('a[rel="next"]').click();
+  assert.equal(plain.url(), `${fixture}/bai-hoc/0.2`);
+  assert.ok(await plain.getByRole('heading', { level: 1 }).isVisible());
+  await plain.locator('a[rel="prev"]').click();
+  assert.equal(plain.url(), `${fixture}/bai-hoc/0.1`);
+  await open(plain, fixture, '/bai-hoc/cv4.7');
+  await plain.locator('.lesson-content a[href$="#cv5"]').first().click();
+  assert.equal(plain.url(), `${fixture}/lo-trinh#cv5`);
+  assert.equal(await plain.locator(':target').getAttribute('id'), 'cv5');
+  console.log('Qua liên kết bài trước/sau và #cv5 trong bản Vercel không có dấu / cuối khi tắt JavaScript.');
+
   const learner = await browser.newPage();
-  await open(learner, fixture, '/bai-hoc/cv1.2/');
+  await open(learner, fixture, '/bai-hoc/cv1.2');
+  await learner.getByRole('button', { name: 'Tìm bài', exact: true }).click();
+  await learner.getByRole('searchbox', { name: 'Tìm bài' }).fill('2.05');
+  await learner.locator('.search-results a').first().click();
+  assert.equal(learner.url(), `${fixture}/bai-hoc/2.5`);
+  await open(learner, fixture, '/bai-hoc/cv1.2');
   await learner.getByRole('button', { name: 'Đánh dấu hoàn thành', exact: true }).click();
   await learner.locator('.lesson-actions a').click();
   await learner.getByRole('link', { name: 'Bắt đầu NLP' }).click();
   await learner.locator('a[rel="next"]').click();
-  assert.match(learner.url(), /\/nlp1\.2\/$/);
+  assert.match(learner.url(), /\/nlp1\.2$/);
   await learner.getByRole('button', { name: 'Đánh dấu hoàn thành', exact: true }).click();
   await learner.reload();
   await learner.getByRole('link', { name: 'Tiếp tục Computer Vision' }).click();
-  assert.match(learner.url(), /\/cv1\.2\/$/);
+  assert.match(learner.url(), /\/cv1\.2$/);
   await learner.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).waitFor();
-  await open(learner, fixture, '/bai-hoc/cv7.8/');
+  await open(learner, fixture, '/bai-hoc/cv7.8');
   await learner.getByRole('link', { name: 'Tiếp tục NLP' }).click();
-  assert.match(learner.url(), /\/nlp1\.2\/$/);
+  assert.match(learner.url(), /\/nlp1\.2$/);
   await learner.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).waitFor();
   await learner.getByRole('link', { name: 'Xem chặng Triển khai' }).click();
   assert.match(learner.url(), /#trien-khai$/);

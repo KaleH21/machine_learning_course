@@ -23,7 +23,9 @@ npm run build
 
 ### Deploy lên Vercel
 
-Đưa mã nguồn lên Git, nhập repository vào Vercel và giữ **Root Directory** ở thư mục gốc. Tệp `vercel.json` cấu hình Vercel cài dependencies, chạy `npm run build` và phục vụ `dist/`. Bấm **Deploy** để tạo bản triển khai từ mã nguồn.
+Đưa mã nguồn lên Git, nhập repository vào Vercel và giữ **Root Directory** ở thư mục gốc. Tệp `vercel.json` cấu hình Vercel cài dependencies, chạy `npm run build -- --vercel` và phục vụ `dist/`. Bấm **Deploy** để tạo bản triển khai từ mã nguồn.
+
+Bản dựng Vercel dùng đường dẫn từ gốc và URL không có dấu `/` cuối, ví dụ `/bai-hoc/0.2`. Để xem cách điều hướng này ở máy cục bộ, chạy `npm run build -- --vercel` rồi `npm run preview -- --vercel`.
 
 Để xuất bản bài, khai báo mã và thứ tự trong `lo_trinh.md` rồi đặt tệp có H1 trong `bai_hoc/`, theo mẫu tên tệp `bai_<mã>_<tên>.md`. Bước dựng dừng khi gặp hai tệp có cùng mã chuẩn hóa hoặc liên kết nội bộ trỏ tới đích chưa được xuất bản hay fragment không tồn tại.
 

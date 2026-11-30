@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { loadCatalog, stages } from './catalog.mjs';
 import { normalizeCode } from './search-utils.mjs';
-import { prepareLesson, renderLesson } from './markdown.mjs';
+import { prepareLesson, renderLesson, vercelBuild } from './markdown.mjs';
 import { Home, Roadmap, Lesson, Projects, Resources, roadmapUrl, projectsUrl, resourcesUrl } from './pages.jsx';
 
 const require = createRequire(import.meta.url);
@@ -97,5 +97,6 @@ if ([...pages.values()].some((html) => html.includes('class="katex'))) {
 const index = catalog.published.map((lesson) => ({ id: lesson.id, code: lesson.code, title: lesson.title, group: lesson.group.title }));
 await write('/assets/lesson-index.json', JSON.stringify(index));
 const stageIndex = Object.fromEntries(stages.map((stage) => [stage.id, catalog.published.filter((lesson) => lesson.group.stage === stage).map((lesson) => lesson.id)]));
-await write('/assets/stage-index.mjs', `export default ${JSON.stringify(stageIndex)};\n`);
+const lessonSuffix = vercelBuild ? '' : '/';
+await write('/assets/stage-index.mjs', `export const lessonSuffix = ${JSON.stringify(lessonSuffix)};\nexport default ${JSON.stringify(stageIndex)};\n`);
 console.log(`Đã dựng ${pages.size} trang, ${catalog.published.length} bài đã xuất bản, ${catalog.lessons.length - catalog.published.length} mục chưa có bài.`);

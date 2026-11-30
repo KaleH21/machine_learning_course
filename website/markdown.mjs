@@ -8,10 +8,14 @@ import rehypeStringify from 'rehype-stringify';
 import { plain } from './catalog.mjs';
 import { fold } from './search-utils.mjs';
 
+export const vercelBuild = process.argv.includes('--vercel');
+
 export function href(from, to) {
   const [target, fragment] = to.split('#');
+  const hash = fragment ? `#${fragment}` : '';
+  if (vercelBuild) return (target.replace(/\/$/, '') || '/') + hash;
   const relative = path.posix.relative(from, target) || './';
-  return `${relative}${relative !== './' && target.endsWith('/') ? '/' : ''}${fragment ? `#${fragment}` : ''}`;
+  return `${relative}${relative !== './' && target.endsWith('/') ? '/' : ''}${hash}`;
 }
 
 function walk(node, fn) {

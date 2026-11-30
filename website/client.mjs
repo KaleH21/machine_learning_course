@@ -1,8 +1,8 @@
-import stageIndex from './stage-index.mjs';
+import stageIndex, { lessonSuffix } from './stage-index.mjs';
 
 const storageKey = 'machine-learning-course:progress:v1';
 const allIds = new Set(Object.values(stageIndex).flat());
-const lessonUrl = (id) => new URL(`../bai-hoc/${encodeURIComponent(id)}/`, import.meta.url).href;
+const lessonUrl = (id) => new URL(`../bai-hoc/${encodeURIComponent(id)}${lessonSuffix}`, import.meta.url).href;
 
 const root = document.documentElement;
 const themeKey = root.dataset.themeKey;

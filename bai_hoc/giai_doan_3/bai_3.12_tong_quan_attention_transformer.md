@@ -2,7 +2,7 @@
 
 > **Giai đoạn 3 – Deep Learning nền tảng** · Thời lượng: 1 buổi (2–3 giờ) · Hình thức mở đầu: *Đố vui trước khi học*
 
-> 🧭 **Bài tổng quan.** Mục tiêu là hiểu **trực giác** của Attention, tính tay được một lần, và thấy bức tranh toàn cảnh của Transformer. Chi tiết sẽ học kỹ ở bài NLP3.1–NLP3.3 (nhánh NLP) và CV4.4 (Vision Transformer).
+> 🧭 **Bài tổng quan.** Mục tiêu là hiểu **trực giác** của Attention, tính tay được một lần, và thấy bức tranh toàn cảnh của Transformer. Chi tiết sẽ học kỹ ở bài NLP3.1–NLP3.3 (nhánh NLP) và [CV6.1 (Vision Transformer)](../giai_doan_cv6/bai_cv6.01_vision_transformer.md).
 
 ## 🎯 Sau bài này bạn sẽ
 
@@ -316,8 +316,8 @@ Transformer gốc (bài báo "Attention Is All You Need", 2017) gồm hai nửa:
 | **BERT** | Encoder | Mỗi token nhìn **cả hai phía** (trước và sau) | **Hiểu**: phân loại văn bản, nhận diện thực thể, hỏi đáp | BERT, PhoBERT (tiếng Việt, bài NLP3.7) |
 | **GPT** | Decoder | Mỗi token chỉ nhìn **phía trước** (không nhìn "tương lai") | **Sinh**: viết tiếp, chatbot | GPT, Llama, Claude |
 | **T5 / BART** | Encoder + Decoder | Kết hợp | Dịch, tóm tắt | T5 |
-| **ViT** | Encoder | Ảnh cắt thành các ô vuông (patch), mỗi ô là một "token" | **Ảnh**: phân loại, phát hiện | ViT (bài CV4.4) |
-| **CLIP** | Hai encoder (ảnh + chữ) | | Nối ảnh với văn bản | Tìm ảnh bằng câu mô tả (bài CV4.5) |
+| **ViT** | Encoder | Ảnh cắt thành các ô vuông (patch), mỗi ô là một "token" | **Ảnh**: phân loại, phát hiện | ViT (bài CV6.1) |
+| **CLIP** | Hai encoder (ảnh + chữ) | | Nối ảnh với văn bản | Tìm ảnh bằng câu mô tả (bài CV6.3) |
 
 **Ý nghĩa với lộ trình của bạn:** dù chọn **CV** hay **NLP**, cuối cùng bạn đều gặp Transformer. Kiến thức của bài này là cầu nối chung.
 
@@ -327,7 +327,7 @@ Transformer gốc (bài báo "Attention Is All You Need", 2017) gồm hai nửa:
           ┌──────────────────────┼──────────────────────┐
      Encoder (BERT)       Decoder (GPT)           Encoder cho ảnh (ViT)
      hiểu văn bản         sinh văn bản            hiểu ảnh
-     NLP3.3–3.7           NLP3.3, NLP4            CV4.4, CV4.5 (CLIP)
+     NLP3.3–3.7           NLP3.3, NLP4            CV6.1, CV6.3 (CLIP)
 ```
 
 ---
@@ -363,7 +363,7 @@ Không có lựa chọn sai. Lộ trình cho phép học **cả hai**, và Phầ
 
 - **Trợ lý AI, chatbot:** ChatGPT, Claude, Gemini đều là Transformer dạng Decoder, sinh từng token một, mỗi token chú ý vào toàn bộ các token phía trước.
 - **Tìm kiếm và dịch thuật:** Google Search dùng các mô hình họ BERT để hiểu câu truy vấn; Google Dịch dùng Transformer.
-- **Thị giác máy tính:** Vision Transformer và các mô hình như SAM (phân vùng mọi vật thể, bài CV4.1) dùng attention trên các ô ảnh.
+- **Thị giác máy tính:** Vision Transformer và các mô hình như SAM (phân vùng mọi vật thể, bài CV4.4) dùng attention trên các ô ảnh.
 - **Khoa học:** AlphaFold dùng các cơ chế attention để dự đoán cấu trúc 3D của protein, một bước tiến lớn của sinh học.
 
 ---
@@ -389,7 +389,7 @@ Không có lựa chọn sai. Lộ trình cho phép học **cả hai**, và Phầ
    nhìn thẳng mọi token         chi phí n²
 ```
 
-**Học kỹ ở:** Attention & Self-Attention (NLP3.1), Kiến trúc Transformer (NLP3.2), BERT vs GPT (NLP3.3), Vision Transformer (CV4.4).
+**Học kỹ ở:** Attention & Self-Attention (NLP3.1), Kiến trúc Transformer (NLP3.2), BERT vs GPT (NLP3.3), Vision Transformer (CV6.1).
 
 ---
 

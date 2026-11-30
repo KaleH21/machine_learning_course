@@ -65,7 +65,7 @@ Project 2: mạng nơ-ron phân loại dữ liệu dạng bảng hoặc chữ s�
 
 ### Nhánh CV: Computer Vision
 
-Đọc bảng mã và kiến thức tiên quyết trong mục **Chi tiết nhánh Computer Vision** của `lo_trinh.md` trước khi biên soạn. Nhánh mở rộng có 63 bài, 128 buổi. Các bài CV1.1–CV1.11, CV2.1–CV2.10 và CV3.1–CV3.10 đã có trong thư mục bài học. Dùng mã hiện có khi sửa các bài này.
+Đọc bảng mã và kiến thức tiên quyết trong mục **Chi tiết nhánh Computer Vision** của `lo_trinh.md` trước khi biên soạn. Nhánh mở rộng có 63 bài, 128 buổi. Toàn bộ bài CV1–CV7 đã có trong thư mục bài học, kể cả đồ án tổng hợp CV7.8. Dùng mã hiện có khi sửa các bài này.
 
 - **CV1. Xử lý ảnh số và đặc trưng cổ điển** (11 bài, 20 buổi). Tách vật bằng quy tắc ảnh, ghép điểm và kiểm tra một phép biến đổi.
 - **CV2. Học đặc trưng và phân loại ảnh** (10 bài, 19 buổi). Xây mô hình phân loại, đối chứng thay đổi và đọc lỗi theo lớp.

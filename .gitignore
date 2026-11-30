@@ -9,6 +9,11 @@ venv/
 env/
 __pycache__/
 *.py[cod]
+/.cv6-check-deps/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Secrets and machine-specific environment files
 .env
@@ -29,6 +34,9 @@ dist/
 build/
 coverage/
 .cache/
+.astro/
+.vite/
+*.tsbuildinfo
 .eslintcache
 .remotion/
 **/.remotion/
@@ -44,7 +52,10 @@ video/remotion/public/**/audio/
 # OS/editor files
 .DS_Store
 Thumbs.db
+Desktop.ini
 .vscode/
 .idea/
 
 .codex
+
+.foundation-audit

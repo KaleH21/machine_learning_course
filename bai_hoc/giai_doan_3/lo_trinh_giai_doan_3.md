@@ -229,7 +229,7 @@
   - Transformer xử lý song song cả chuỗi, khác RNN. Vì vậy cần positional encoding (chỉ nêu ý tưởng).
   - Bản đồ họ mô hình: BERT (hiểu), GPT (sinh), ViT (ảnh). Đây là lý do cả hai nhánh CV và NLP đều dẫn tới Transformer.
 - **Code chính:** attention viết bằng NumPy, so với `nn.MultiheadAttention`. Vẽ heatmap trọng số attention.
-- **Dẫn sang:** NLP3.1–3.2 (Attention và Transformer chi tiết), CV4.4 (Vision Transformer).
+- **Dẫn sang:** NLP3.1–3.2 (Attention và Transformer chi tiết), [CV6.1 (Vision Transformer)](../giai_doan_cv6/bai_cv6.01_vision_transformer.md).
 - **Đầu ra kiểm chứng:** tính tay được ma trận attention cho 3 token. Biết mình muốn chọn nhánh CV hay NLP và có lý do.
 
 ### Bài 3.13 – Project 2: Phân loại chữ số viết tay MNIST (3 buổi)

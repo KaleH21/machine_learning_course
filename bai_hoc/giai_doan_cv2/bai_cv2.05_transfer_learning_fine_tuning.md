@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+2 buổi. Buổi 1 kiểm tra tiền xử lý, trọng số nguồn và BatchNorm khi huấn luyện head. Buổi 2 mở chặng cuối và so với học thêm cùng số epoch.
+
 CV2.2 phân biệt thân và đầu. CV2.3 đã đọc các chặng ResNet-18. Bài 3.7 giải thích BatchNorm và bài 3.9 dùng optimizer và vòng đánh giá.
 
 ## Tình huống thực tế
@@ -201,6 +203,26 @@ assert torch.equal(old_bn, model.bn1.running_mean)
 Tham số đang học: 8398858
 Tinh chỉnh: loss=1.248, val=82.5%
 ```
+
+### Ô 6 – Đối chiếu optimizer với danh sách tham số đang học
+
+Sau Ô 5. So danh tính các tensor trong optimizer với tập tham số đang bật gradient. Kiểm tra sau khi mở layer4 và trước khi kết luận rằng lớp đã được tinh chỉnh.
+
+```python
+active = {id(p) for p in model.parameters() if p.requires_grad}
+tracked = {id(p) for group in fine_opt.param_groups
+           for p in group["params"]}
+for group in fine_opt.param_groups:
+    print(group["lr"], sum(p.numel() for p in group["params"]))
+assert tracked == active
+```
+
+```text
+0.0003 8393728
+0.001 5130
+```
+
+**Tự kiểm tra.** Chỉ ra tại sao một lớp có thể có gradient mà không được cập nhật. Dùng đối chứng ở lời giải bài 3 để kiểm tra liệu việc mở lớp có tốt hơn học thêm một epoch với head.
 
 ## Phân tích kết quả và lỗi
 

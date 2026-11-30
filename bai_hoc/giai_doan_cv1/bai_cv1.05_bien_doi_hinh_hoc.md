@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+1 buổi. Dự đoán tọa độ và kích thước trước khi chạy, sau đó kiểm tra nhãn trên ảnh đã chỉnh.
+
 CV1.1 phân biệt `(x, y)` với `[y, x]`. Bài 1.8 đã nhân ma trận với vector. CV1.3 dùng hộp bao để cắt vùng ảnh.
 
 ## Tình huống thực tế
@@ -166,6 +168,26 @@ for ax, image, title in zip(axes.flat, images, titles):
 plt.tight_layout()
 plt.show()
 ```
+
+### Ô 6 – Kiểm tra nhãn sau hai lần chiếu
+
+Sau Ô 5. So mặt nạ gốc và mặt nạ đã chỉnh phối cảnh về khung ban đầu. **Intersection over Union (IoU, giao trên hợp)** lấy số pixel cùng thuộc vật chia cho số pixel thuộc vật trong ít nhất một mặt nạ. Nếu giao có 8 pixel và hợp có 10 pixel thì IoU bằng 0,8.
+
+```python
+before = labels == 2
+after = flat_labels == 2
+overlap = np.count_nonzero(before & after)
+union = np.count_nonzero(before | after)
+print("Mã nhãn:", np.unique(flat_labels).tolist())
+print(f"IoU nhãn 2: {overlap / union:.3f}")
+```
+
+```text
+Mã nhãn: [0, 2]
+IoU nhãn 2: 0.992
+```
+
+**Tự kiểm tra.** Xác nhận tập mã vẫn là `[0, 2]`. Giải thích vì sao chiếu bốn góc chính xác vẫn có thể cho IoU dưới 1 do hai lần lấy mẫu trên lưới pixel.
 
 ## Phân tích kết quả và lỗi
 

@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+1 buổi. Đọc, xử lý và ghi tệp trước. Mở lại tệp để kiểm tra nhịp phát, sau đó thử camera cục bộ nếu có.
+
 CV1.1 đổi BGR, RGB và ảnh xám. CV1.3 tạo bản đồ cạnh. CV1.5 đọc kích thước dùng cho OpenCV.
 
 ## Tình huống thực tế
@@ -196,6 +198,41 @@ plt.show()
 ```text
 Đọc lại: 24 frame ở 12 FPS
 ```
+
+### Ô 6 – So nhịp nguồn với thông lượng đo lại
+
+Sau Ô 5. Đọc cùng video ba lần và chỉ đo vòng đọc cộng phép xử lý cạnh. So trung vị của ba lần đo với FPS nguồn. Phép đo này bỏ phần ghi, nên số liệu có thể khác Ô 4.
+
+```python
+rates = []
+for _ in range(3):
+    cap = cv.VideoCapture(str(source))
+    try:
+        if not cap.isOpened():
+            raise OSError(f"Không mở được {source}")
+        frames = 0
+        started = perf_counter()
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                break
+            edges_as_bgr(frame)
+            frames += 1
+        rates.append(frames / (perf_counter() - started))
+    finally:
+        cap.release()
+
+_, source_fps = count_readable(source)
+print(f"FPS nguồn: {source_fps:g}")
+print(f"Thông lượng đọc và xử lý: {np.median(rates):.1f} frame/giây")
+```
+
+```text
+FPS nguồn: 12
+Thông lượng đọc và xử lý: <tùy máy> frame/giây
+```
+
+**Tự kiểm tra.** FPS tệp mẫu là 12. Thông lượng phụ thuộc môi trường. Giải thích vì sao dùng thông lượng thay FPS khi ghi có thể làm clip bị đổi thời lượng.
 
 ## Thực hành với camera cục bộ
 

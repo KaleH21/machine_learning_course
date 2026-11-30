@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+2 buổi. Buổi 1 đọc gradient và ảnh cạnh. Buổi 2 lấy hộp từ mặt nạ và chẩn đoán vật dính.
+
 CV1.2 đã tạo mặt nạ 0/255. Ôn ý nghĩa đạo hàm trong bài 1.9 và tọa độ ở CV1.1.
 
 ## Tình huống thực tế
@@ -140,6 +142,25 @@ for ax in axes.flat:
 plt.tight_layout()
 plt.show()
 ```
+
+### Ô 5 – Kiểm tra hộp và số pixel vùng bên trong
+
+Sau Ô 4. Dùng hai đường bao đã giữ. Đối chiếu diện tích đa giác, tính bằng pixel vuông, với số pixel trắng trong vùng cắt. Dữ liệu mẫu có một vật có lỗ.
+
+```python
+for contour in sorted(kept, key=lambda c: cv.boundingRect(c)[0]):
+    x, y, width, height = cv.boundingRect(contour)
+    region = mask[y:y + height, x:x + width]
+    print((x, y, width, height), cv.contourArea(contour),
+          cv.countNonZero(region))
+```
+
+```text
+(12, 15, 38, 30) 1073.0 1140
+(90, 28, 45, 45) 1454.0 1320
+```
+
+**Tự kiểm tra.** Dùng hình ở Ô 4 để xác nhận hộp chứa đúng vật. Giải thích vì sao số pixel trắng và diện tích đa giác đường bao ngoài có thể khác nhau, kể cả ở vật không có lỗ.
 
 ## Phân tích kết quả và lỗi
 

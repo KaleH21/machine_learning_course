@@ -97,3 +97,4 @@ Project cuối: ứng dụng AI hoàn chỉnh (CV, NLP hoặc kết hợp cả h
 # CÁCH LÀM VIỆC
 - Bây giờ, hãy xác nhận bạn đã hiểu, rồi trình bày lại lộ trình trên dưới dạng bảng tổng quan: Giai đoạn | Số bài | Tên từng bài | Kỹ năng đạt được | Project. Chia mỗi giai đoạn thành các bài học, mỗi bài học được trong 1–3 buổi.
 - Chưa viết nội dung bài học. Tôi sẽ yêu cầu từng bài bằng lệnh "TẠO BÀI [mã bài]".
+- Có thể tham khảo nội dung từ các cuốn sách trong thư mục sach_tham_khao

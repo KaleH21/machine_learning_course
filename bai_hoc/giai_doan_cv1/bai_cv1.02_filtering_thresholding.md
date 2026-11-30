@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+2 buổi. Buổi 1 so bộ lọc trên ảnh có ảnh sạch đối chiếu. Buổi 2 so các cách đặt ngưỡng trên nền không đều và xem vị trí lỗi.
+
 CV1.1 đã chuyển ảnh sang mức xám và dùng mặt nạ 0/255. Ôn trung bình, trung vị ở bài 1.7.
 
 ## Tình huống thực tế
@@ -159,6 +161,35 @@ for ax, image, title in zip(axes.flat, images, titles):
 plt.tight_layout()
 plt.show()
 ```
+
+### Ô 6 – Tách ảnh hưởng của bộ lọc và phép đặt ngưỡng
+
+Sau Ô 5. Chạy Otsu và ngưỡng cục bộ trên cùng hai ảnh đã lọc. Mỗi cấu hình báo số pixel nền bị chọn và số pixel vật bị bỏ sót. Các tham số cục bộ giữ giống Ô 4 để phép so sánh có ý nghĩa.
+
+```python
+for filter_name, image in (("Gauss", gaussian), ("Trung vị", median)):
+    _, global_mask = cv.threshold(
+        image, 0, 255, cv.THRESH_BINARY | cv.THRESH_OTSU
+    )
+    local_mask = cv.adaptiveThreshold(
+        image, 255, cv.ADAPTIVE_THRESH_MEAN_C, cv.THRESH_BINARY, 43, -8
+    )
+    for rule, prediction in (("Otsu", global_mask), ("Cục bộ", local_mask)):
+        fp = np.count_nonzero((prediction > 0) & (truth == 0))
+        fn = np.count_nonzero((prediction == 0) & (truth > 0))
+        print(filter_name, rule, fp, fn)
+```
+
+Cột số thứ nhất là FP, cột số thứ hai là FN.
+
+```text
+Gauss Otsu 6815 6
+Gauss Cục bộ 506 50
+Trung vị Otsu 6812 2
+Trung vị Cục bộ 0 4
+```
+
+**Tự kiểm tra.** Chọn hai hàng chỉ khác một yếu tố. Giải thích số lỗi thay đổi nhờ bộ lọc hay nhờ phép đặt ngưỡng. Khi chi phí bỏ sót tem cao, xem riêng FN trước khi quyết định.
 
 ## Phân tích kết quả và lỗi
 

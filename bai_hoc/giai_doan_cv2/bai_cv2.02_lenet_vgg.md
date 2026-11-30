@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+1 buổi. Lần shape của LeNet, so một khối VGG và xác nhận trọng số thay đổi qua một lần cập nhật.
+
 CV2.1 đã giải thích Conv2d, pooling và vùng cảm nhận. Bài 3.5 giới thiệu loss, optimizer và bài 3.9 đã huấn luyện PyTorch.
 
 ## Tình huống thực tế
@@ -166,6 +168,33 @@ print("Loss bước đầu:", round(loss.item(), 3))
 (32, 10) torch.int64
 Loss bước đầu: 2.284
 ```
+
+### Ô 5 – Kiểm tra một bước cập nhật có tác dụng
+
+Sau Ô 4. Lặp phép đo trên chính batch huấn luyện để kiểm tra luồng gradient. Dùng cùng một tham số trước và sau bước cập nhật. Đại lượng cuối là độ lệch tuyệt đối lớn nhất của trọng số đó.
+
+```python
+weight = next(net.parameters())
+before = weight.detach().clone()
+opt.zero_grad()
+step_loss = F.cross_entropy(net(x[batch]), y[batch])
+step_loss.backward()
+gradient_norm = weight.grad.norm().item()
+opt.step()
+step_delta = (weight.detach() - before).abs().max().item()
+print(f"Chuẩn gradient {gradient_norm:.6f}")
+print(f"Thay đổi lớn nhất {step_delta:.6f}")
+assert gradient_norm > 0 and step_delta > 0
+```
+
+Hai số dương với batch mẫu. Giá trị phụ thuộc khởi tạo và phiên bản PyTorch.
+
+```text
+Chuẩn gradient 0.011142
+Thay đổi lớn nhất 0.000130
+```
+
+**Tự kiểm tra.** Giải thích cần thêm tập validation để kết luận mô hình học được cách phân loại ảnh mới.
 
 ## Phân tích kết quả và lỗi
 

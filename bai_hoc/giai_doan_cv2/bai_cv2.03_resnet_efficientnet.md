@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+2 buổi. Buổi 1 đọc đường tắt và gradient. Buổi 2 kiểm tra lớp tách kênh, MBConv và chi phí khi đổi độ phân giải.
+
 CV2.1 đã tính shape, tham số tích chập và pooling. CV2.2 đã tách thân và đầu phân loại. Ôn quy tắc dây chuyền ở bài 3.4 và BatchNorm ở bài 3.7.
 
 ## Tình huống thực tế
@@ -141,6 +143,25 @@ EfficientNet trước gộp: (1, 1280, 2, 2)
 (1, 1000) 11689512
 (1, 1000) 5288548
 ```
+
+### Ô 5 – Đổi độ phân giải, giữ nguyên trọng số
+
+Sau Ô 4. Đưa ảnh ba kênh cỡ 64 và 128 qua EfficientNet-B0. Đo số phần tử của bản đồ đầu tiên và số tham số mạng. Với cùng lớp tích chập, tăng gấp đôi chiều ngang và chiều dọc thường tăng số vị trí tính lên khoảng bốn lần.
+
+```python
+params = sum(p.numel() for p in efficient.parameters())
+with torch.inference_mode():
+    for side in (64, 128):
+        stem = efficient.features[0](torch.zeros(1, 3, side, side))
+        print(side, tuple(stem.shape), stem.numel(), params)
+```
+
+```text
+64 (1, 32, 32, 32) 32768 5288548
+128 (1, 32, 64, 64) 131072 5288548
+```
+
+**Tự kiểm tra.** Tách số tham số khỏi số phần tử trung gian. Thông lượng thực tế còn phụ thuộc toán tử, thiết bị và batch size.
 
 ## Phân tích kết quả và lỗi
 

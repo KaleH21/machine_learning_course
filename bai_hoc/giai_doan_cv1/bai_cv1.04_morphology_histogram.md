@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+2 buổi. Buổi 1 thử kernel theo kích thước đốm, lỗ và khe thật. Buổi 2 đo ảnh hưởng của cân bằng tương phản.
+
 CV1.2 tách tiền cảnh và CV1.3 đếm đường bao. Bài 1.7 đã dùng tần suất để mô tả dữ liệu.
 
 ## Tình huống thực tế
@@ -160,6 +162,26 @@ for i, (image, title) in enumerate(zip(
 plt.tight_layout()
 plt.show()
 ```
+
+### Ô 6 – Đo tương phản và phần ảnh nằm gần hai đầu dải
+
+Sau Ô 5. Cùng một ảnh xám được xử lý theo ba cách. Dùng khoảng P90 − P10, tức mức xám ở phân vị 90 trừ phân vị 10, để so độ dãn của phần giữa phân bố. Ví dụ P10 là 40 và P90 là 100 thì khoảng bằng 60 mức xám.
+
+```python
+for name, image in (("Gốc", gray), ("Toàn cục", global_eq),
+                    ("CLAHE", local_eq)):
+    p10, p90 = np.percentile(image, [10, 90])
+    near_ends = np.mean((image <= 5) | (image >= 250))
+    print(f"{name}: dải giữa {p90 - p10:.1f}, gần biên {near_ends:.1%}")
+```
+
+```text
+Gốc: dải giữa 47.0, gần biên 0.0%
+Toàn cục: dải giữa 210.0, gần biên 2.6%
+CLAHE: dải giữa 64.0, gần biên 0.0%
+```
+
+**Tự kiểm tra.** Đối chiếu số đo với hai vùng nhỏ trong hình Ô 5. Khoảng toàn ảnh lớn hơn vẫn có thể đi kèm nhiễu hoặc mất chi tiết ở một vùng, nên ghi riêng vùng quan sát trước khi chọn cách tăng tương phản.
 
 ## Phân tích kết quả và lỗi
 

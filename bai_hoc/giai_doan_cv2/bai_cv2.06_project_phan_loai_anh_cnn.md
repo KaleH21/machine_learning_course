@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+3 buổi. Buổi 1 chốt split và baseline. Buổi 2 chọn mô hình theo validation. Buổi 3 đọc lỗi test, lưu và nạp lại mô hình.
+
 CV2.1–CV2.3 đã đọc shape CNN. CV2.4 tách augmentation khỏi validation. CV2.5 so hai cách huấn luyện. Bài 2.5 đã dùng accuracy và ma trận nhầm lẫn. Bài 3.9 đã triển khai vòng huấn luyện PyTorch.
 
 ## Đề bài và trực giác
@@ -300,6 +302,31 @@ print("Nhãn thật và nhãn nạp lại:", targets[index].item(), digit)
 Nhãn thật và nhãn nạp lại: 4 6
 ```
 
+### Ô 8 – So recall theo lớp trên hai điều kiện đã chốt
+
+Sau Ô 7. Dùng cùng checkpoint và cùng ID test. Ảnh dịch là một phiên bản của chính ảnh test sạch. In số mẫu của từng lớp cùng recall để thấy lớp nào giảm nhiều.
+
+```python
+shift_actual, shift_pred = infer(winner, test_shift)
+assert torch.equal(actual, shift_actual)
+for label in range(10):
+    has_label = actual == label
+    count = int(has_label.sum())
+    clean_recall = (predicted[has_label] == label).float().mean()
+    shift_recall = (shift_pred[has_label] == label).float().mean()
+    print(label, count, f"{clean_recall:.1%}", f"{shift_recall:.1%}")
+```
+
+Mỗi dòng có mã lớp, số mẫu, recall ảnh sạch và recall ảnh dịch theo đúng thứ tự. Giá trị phụ thuộc checkpoint đã chọn.
+
+```text
+5 37 75.7% 43.2%
+7 36 94.4% 94.4%
+8 35 68.6% 40.0%
+```
+
+**Tự kiểm tra.** Chọn một lớp giảm nhiều để mở vài cặp ảnh ở cùng ID. Ghi điều kiện gây lỗi vào báo cáo và giữ checkpoint đã chốt.
+
 ## Phân tích kết quả, lỗi và yêu cầu nộp
 
 Ở lần chạy mẫu, CNN có tăng cường tăng điểm validation lệch từ 71,9% lên 78,8% so với CNN gốc. Cả hai mốc được chọn theo trung bình hai điều kiện. Trên test, mô hình được chọn vẫn giảm từ 80,6% xuống 76,9% khi ảnh dịch sang phải. Dùng ma trận và cặp ảnh để xem còn sai ở đâu. Ví dụ ảnh đầu có nhãn 4 nhưng dự đoán 6, và sau nạp lại bộ đọc vẫn trả 6. Phép kiểm tra nạp lại xác nhận tính nhất quán của suy luận. Độ đúng vẫn cần đối chiếu với nhãn chuẩn.
@@ -392,7 +419,7 @@ Sau Ô 5. Đề xuất cấu hình thứ ba và đo trên hai validation. Giữ 
 
 ## Đọc thêm và chuẩn bị bài sau
 
-CV3 sẽ đổi đầu ra từ một nhãn cho ảnh sang nhiều hộp và nhãn trong cùng ảnh. Khi ảnh chứa ba chữ số ở ba vị trí, hệ thống cần trả thêm thông tin gì?
+CV2.7 thay đổi giả định về nhãn. Nếu một ảnh cần ghi đồng thời nhiều thuộc tính, phải đổi shape nhãn và loss như thế nào? [Thiết kế đầu ra và hàm mất mát](bai_cv2.07_dau_ra_ham_mat_mat.md)
 
 ## Đáp án và lời giải
 

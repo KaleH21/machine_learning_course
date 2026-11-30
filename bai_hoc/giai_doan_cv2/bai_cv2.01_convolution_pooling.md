@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+2 buổi. Buổi 1 tính tay và xác minh kích thước với PyTorch. Buổi 2 theo dõi vùng cảm nhận qua nhiều tầng.
+
 Bài 3.10 giới thiệu CNN. CV1.2 đã quét bộ lọc trên ảnh và CV1.3 dùng Sobel. Ôn shape tensor và thứ tự NCHW ở bài 3.8.
 
 ## Tình huống thực tế
@@ -146,6 +148,33 @@ plt.show()
 Shape: [(1, 1, 8, 8), (1, 1, 4, 4), (1, 1, 4, 4)]
 Trung bình toàn ảnh: 0.2871
 ```
+
+### Ô 5 – Đo vùng cảm nhận qua hai tầng
+
+Sau Ô 4. Dựng hai tầng tuyến tính với trọng số toàn số 1. Lấy gradient của phần tử giữa đầu ra theo ảnh vào. Tọa độ có gradient khác 0 cho biết pixel nào ảnh hưởng tới phần tử đó trong thí nghiệm.
+
+```python
+probe = torch.zeros(1, 1, 9, 9, requires_grad=True)
+rf_layers = nn.Sequential(
+    nn.Conv2d(1, 1, 3, stride=2, padding=1, bias=False),
+    nn.Conv2d(1, 1, 3, padding=1, bias=False),
+)
+with torch.no_grad():
+    for stage in rf_layers:
+        stage.weight.fill_(1)
+field = rf_layers(probe)
+gradient, = torch.autograd.grad(field[0, 0, 2, 2], probe)
+rows, cols = gradient[0, 0].nonzero(as_tuple=True)
+print(field.shape, int(rows.min()), int(rows.max()))
+print(int(cols.min()), int(cols.max()), rows.numel())
+```
+
+```text
+torch.Size([1, 1, 5, 5]) 1 7
+1 7 49
+```
+
+**Tự kiểm tra.** Tầng thứ nhất cho vùng 3 × 3 và bước 2 trên ảnh gốc. Tầng thứ hai nhìn ba vị trí theo mỗi trục, tăng chiều vùng thêm 4 pixel. Dự đoán kích thước nếu đổi stride tầng đầu thành 1.
 
 ## Phân tích kết quả và lỗi
 

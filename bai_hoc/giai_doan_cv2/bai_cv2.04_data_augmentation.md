@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+1 buổi. Chốt phép biến đổi giữ nhãn, so ảnh gốc và ảnh biến đổi, rồi kiểm tra tính cố định của validation.
+
 CV1.5 đã xoay ảnh và chọn nội suy. Bài 1.11 đã chia train, validation, test. Bài 2.6 giải thích overfitting. CV2.2 dùng Digits để kiểm tra một CNN.
 
 ## Tình huống thực tế
@@ -170,6 +172,30 @@ Dịch 0 px, tổng cường độ còn 100.0%
 Dịch 2 px, tổng cường độ còn 99.7%
 Dịch 6 px, tổng cường độ còn 77.9%
 ```
+
+### Ô 5 – Kiểm tra ảnh đánh giá có cố định
+
+Sau Ô 4. Đọc cùng một ID ở hai lượt cho mỗi tập. Dùng seed cục bộ để chạy lại ví dụ mà vẫn giữ trạng thái ngẫu nhiên bên ngoài ô.
+
+```python
+with torch.random.fork_rng(devices=[]):
+    torch.manual_seed(51)
+    train_a, train_label_a = train[0]
+    train_b, train_label_b = train[0]
+val_a, val_label_a = val[0]
+val_b, val_label_b = val[0]
+print("Hai lượt train giống ảnh:", torch.equal(train_a, train_b))
+print("Hai lượt val giống ảnh:", torch.equal(val_a, val_b))
+assert train_label_a == train_label_b and val_label_a == val_label_b
+assert torch.equal(val_a, val_b)
+```
+
+```text
+Hai lượt train giống ảnh: False
+Hai lượt val giống ảnh: True
+```
+
+**Tự kiểm tra.** Khi ảnh train thay đổi nhưng nhãn vẫn vậy, nhìn nét gần mép để quyết định mức xoay hay dịch còn giữ được ý nghĩa của chữ số.
 
 ## Phân tích kết quả và lỗi
 

@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+1 buổi. Dự đoán màu của một pixel trước khi hiển thị, rồi chốt cách đọc và kiểm tra mặt nạ.
+
 Ôn chỉ mục và lát cắt mảng NumPy ở bài 1.3. Với ảnh chữ số ở bài 3.13, mỗi pixel mang một giá trị mức xám.
 
 ## Tình huống thực tế
@@ -123,6 +125,27 @@ for ax in axes:
 plt.tight_layout()
 plt.show()
 ```
+
+### Ô 5 – Kiểm tra vùng màu khi giảm sáng
+
+Sau Ô 3. Dùng hai pixel màu lục trong ảnh tự tạo. Dự đoán số pixel còn lại khi giữ nguyên cả ba cận HSV. So với một phiên bản chỉ hạ cận sáng, sau đó kiểm tra cả nền trên một ảnh thật trước khi dùng ngưỡng mới.
+
+```python
+dim_bgr = (bgr.astype(np.float32) * 0.25).astype(np.uint8)
+dim_hsv = cv.cvtColor(dim_bgr, cv.COLOR_BGR2HSV)
+same_bounds = cv.inRange(dim_hsv, (45, 80, 60), (80, 255, 255))
+lower_value = cv.inRange(dim_hsv, (45, 80, 45), (80, 255, 255))
+print("HSV lục trước/sau:", hsv[0, 1].tolist(), dim_hsv[0, 1].tolist())
+print("Số pixel:", [cv.countNonZero(m)
+                   for m in (mask, same_bounds, lower_value)])
+```
+
+```text
+HSV lục trước/sau: [60, 204, 200] [60, 204, 50]
+Số pixel: [2, 0, 2]
+```
+
+**Tự kiểm tra.** Giải thích được vì sao màu vẫn có H bằng 60 nhưng mặt nạ có thể rỗng. Đọc giá trị V tại đúng vị trí trước khi thay ngưỡng H.
 
 ## Phân tích lỗi
 

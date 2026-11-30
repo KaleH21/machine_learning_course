@@ -11,6 +11,8 @@
 
 ## Ôn nhanh
 
+3 buổi. Buổi 1 chốt cấu hình với cảnh hiệu chỉnh. Buổi 2 đo trên cảnh giữ riêng. Buổi 3 chạy theo khung hình và viết báo cáo.
+
 CV1.1 tạo mặt nạ HSV. CV1.3 đo đường bao, CV1.4 làm sạch mặt nạ và CV1.6 đọc từng frame. CV1.5 hữu ích khi cần chuẩn hóa góc chụp.
 
 ## Đề bài và trực giác
@@ -251,6 +253,40 @@ plt.show()
 Số nắp nhìn thấy theo frame: [1, 1, 1, 2, 2, 2]
 ```
 
+### Ô 7 – So kết quả có và không dọn mặt nạ
+
+Sau Ô 6. Đối chứng giữ nguyên ngưỡng màu và diện tích, chỉ dùng đường bao từ mặt nạ thô. Không đổi cấu hình sau khi xem kết quả. Với mỗi phiên bản, cộng số hộp báo nhầm và số nắp bỏ sót trên các cảnh giữ riêng. Hai phiên bản có thể cho cùng kết quả nếu lọc diện tích đã loại được các đốm.
+
+```python
+for use_cleanup in (False, True):
+    total_fp = total_fn = 0
+    absolute_errors = []
+    for image, centers in cases.values():
+        raw, _, detected = detect_caps(image, *config)
+        if not use_cleanup:
+            raw_contours, _ = cv.findContours(
+                raw, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE
+            )
+            minimum, maximum = config[2]
+            detected = [cv.boundingRect(c) for c in raw_contours
+                        if minimum <= cv.contourArea(c) <= maximum]
+        fp, fn = match_centers(detected, centers)
+        total_fp += fp
+        total_fn += fn
+        absolute_errors.append(abs(len(detected) - len(centers)))
+    print(use_cleanup, round(float(np.mean(absolute_errors)), 2),
+          total_fp, total_fn)
+```
+
+Mỗi dòng lần lượt ghi có dọn mặt nạ hay không, MAE, tổng FP và tổng FN.
+
+```text
+False 0.4 1 3
+True 0.4 1 3
+```
+
+**Tự kiểm tra.** Báo MAE, tổng FP, tổng FN cho cả hai cấu hình. Nếu kết quả bằng nhau, nêu một lỗi mặt nạ mà tập hiện tại chưa phân biệt được, rồi thiết kế cảnh mới và xác định tiêu chí trước khi chạy.
+
 ## Phân tích lỗi và báo cáo dự án
 
 Trong năm cảnh tự tạo, chỉ hai cảnh đếm lệch một nắp nên MAE là 0,40 nắp/ảnh. Cảnh bù lỗi vẫn được tính trong ba cảnh đếm đúng, dù có một phát hiện nhầm và một bỏ sót. Lấy các số này làm kết quả kiểm thử của bộ ảnh mẫu. Để biết sai số khi dùng camera thật, chạy lại cách đánh giá trên các phiên tự chụp.
@@ -345,7 +381,7 @@ Sau Ô 5. Khảo sát một dấu xanh dài dễ bị đếm nhầm. Đề xuấ
 
 ## Đọc thêm và chuẩn bị bài sau
 
-CV2.1 đi sâu vào tích chập và gộp vùng để chuẩn bị học đặc trưng từ dữ liệu. Hãy nghĩ xem đặc trưng nào giúp phân biệt nắp thật với miếng nhựa tròn cùng màu. [Đường bao trong OpenCV](https://docs.opencv.org/4.x/d4/d73/tutorial_py_contours_begin.html)
+CV1.8 xem lại ca bỏ sót nắp trong bóng tối từ phía cảm biến. Vì sao cùng một chiếc nắp có thể cho giá trị pixel khác nhau dù vật và cấu hình bộ đếm vẫn như cũ? [Đường bao trong OpenCV](https://docs.opencv.org/4.x/d4/d73/tutorial_py_contours_begin.html)
 
 ## Đáp án và lời giải
 

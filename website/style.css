@@ -36,7 +36,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; line-height: 1.6; }
-a { color: var(--link); text-underline-offset: .2em; }
+a { color: var(--link); text-decoration: none; }
 a:hover { color: var(--accent); }
 button, input { font: inherit; }
 button { color: inherit; cursor: pointer; }
@@ -54,7 +54,7 @@ svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .brand-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: var(--on-accent); background: var(--accent-fill); }
 .main-nav { display: flex; gap: 24px; align-items: center; }
 .main-nav a { color: var(--muted); text-decoration: none; font-size: .94rem; font-weight: 650; }
-.main-nav a:hover, .main-nav a[aria-current] { color: var(--link); text-decoration: underline; }
+.main-nav a:hover, .main-nav a[aria-current] { color: var(--link); }
 .search-trigger, .search-dialog button { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-height: 40px; padding: 4px 12px; font-size: .93rem; font-weight: 650; }
 .search-trigger:hover, .search-dialog button:hover { background: var(--tint); }
 .theme-picker { position: relative; flex: none; }
@@ -169,7 +169,7 @@ svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
 .sidebar-group { margin-bottom: 13px; }
 .sidebar-group > p { font-size: .78rem; color: var(--muted); font-weight: 750; margin: 0 4px 4px; }
 .lesson-list li a, .lesson-list li > span, .toc a { display: block; padding: 4px 5px; color: var(--muted); text-decoration: none; font-size: .84rem; line-height: 1.42; overflow-wrap: anywhere; min-height: 24px; }
-.lesson-list a:hover, .toc a:hover { color: var(--link); text-decoration: underline; }
+.lesson-list a:hover, .toc a:hover { color: var(--link); }
 .lesson-list a[aria-current] { background: var(--tint); color: var(--link); border-radius: 4px; font-weight: 750; }
 .toc-3 { padding-inline-start: 12px; }
 .breadcrumbs, .lesson-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 10px; color: var(--muted); font-size: .88rem; }

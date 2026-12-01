@@ -14,7 +14,7 @@ const themes = [['light', 'Sáng'], ['dark', 'Tối'], ['system', 'Hệ thống'
 const paths = [
   { icon: 'layers', description: 'Từ Python và xử lý dữ liệu đến Machine Learning cổ điển và mạng nơ-ron.' },
   { icon: 'eye', description: 'Xử lý ảnh, phát hiện và theo dõi vật thể, dự đoán theo pixel và dựng cảnh 3D.' },
-  { icon: 'text', description: 'Xử lý văn bản tiếng Việt, dùng Transformer và xây chatbot hỏi đáp trên tài liệu riêng.' },
+  { icon: 'text', description: 'Xử lý văn bản tiếng Việt, tinh chỉnh Transformer và đánh giá hệ thống tìm kiếm, hỏi đáp có dẫn nguồn.' },
   { icon: 'box', description: 'Đóng gói, phục vụ và theo dõi mô hình trong một ứng dụng thực tế.' },
 ];
 
@@ -150,7 +150,7 @@ function Flow({ url, catalog, compact = false }) {
         return <section className="branch-card" key={stage.id}>
           <span className="tile-icon"><Icon name={paths[index + 1].icon} /></span>
           <p className="eyebrow">{stage.range}</p><h3>{stage.name}</h3><p>{paths[index + 1].description}</p>
-          <p className="example"><strong>Dự án tiêu biểu</strong><br />{index === 0 ? 'Đếm vật bằng OpenCV, theo dõi và đếm qua vạch.' : 'Phân loại cảm xúc bình luận sản phẩm, chatbot hỏi đáp bằng RAG.'}</p>
+          <p className="example"><strong>Dự án tiêu biểu</strong><br />{index === 0 ? 'Đếm vật bằng OpenCV, theo dõi và đếm qua vạch.' : 'Phân loại phản hồi tiếng Việt, hỏi đáp trên tài liệu có dẫn nguồn.'}</p>
           <Progress catalog={catalog} stage={stage} />
           <ResumeLink className="button primary" url={url} stage={stage}
             fallback={first?.url ?? `${roadmapUrl}#${stage.id}`} label={`Bắt đầu ${stage.name}`} />

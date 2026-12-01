@@ -7,7 +7,7 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:code([0-3]\\.[0-9]+|cv[1-7]\\.[0-9]+|nlp[1-4]\\.[0-9]+|c\\.[0-9]+)",
+      "source": "/:code([0-3]\\.[0-9]+|cv[1-7]\\.[0-9]+|nlp[1-6]\\.[0-9]+|c\\.[0-9]+)",
       "destination": "/bai-hoc/:code",
       "permanent": true
     },

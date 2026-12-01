@@ -18,10 +18,12 @@
 | **CV5. Hình học camera và thị giác 3D** | 9 | [CV5.1–CV5.9](#cv5) · 19 buổi | Hiệu chuẩn camera, ước lượng tư thế và tái tạo hình học từ nhiều ảnh. | Project CV-5 |
 | **CV6. Mô hình nền tảng, hiểu video và sinh ảnh** | 8 | [CV6.1–CV6.8](#cv6) · 17 buổi | Dùng biểu diễn ảnh đã học, kết nối ảnh với văn bản và kiểm tra chất lượng theo tác vụ. | Project CV-6 |
 | **CV7. Chuyên đề ứng dụng và triển khai Computer Vision** | 8 | [CV7.1–CV7.8](#cv7) · 18 buổi | Đo chất lượng trên dữ liệu thật và vận hành được hệ thống trong điều kiện sử dụng. | Đồ án tổng hợp CV |
-| **NLP1. Xử lý văn bản cơ bản** (Tuần 15–16) | 5 | **NLP1.1** Tokenization & tách từ tiếng Việt (1)<br>**NLP1.2** Stopwords, chuẩn hóa văn bản (1)<br>**NLP1.3** Bag of Words, TF-IDF (2)<br>**NLP1.4** Phân loại văn bản bằng ML cổ điển (1)<br>**NLP1.5** Project NLP-1 (2) | Biến văn bản tiếng Việt thành số; phân loại văn bản | **Project NLP-1:** phân loại cảm xúc bình luận sản phẩm |
-| **NLP2. Word Embedding & mô hình chuỗi** (Tuần 17–18) | 4 | **NLP2.1** Word2Vec (2)<br>**NLP2.2** GloVe, FastText (1)<br>**NLP2.3** RNN, LSTM, GRU cho văn bản (2)<br>**NLP2.4** Seq2Seq (2) | Hiểu cách máy "hiểu nghĩa" từ; xử lý dữ liệu chuỗi | — |
-| **NLP3. Transformer & mô hình ngôn ngữ** (Tuần 19–21) | 8 | **NLP3.1** Attention & Self-Attention chi tiết (2)<br>**NLP3.2** Kiến trúc Transformer (2)<br>**NLP3.3** BERT vs GPT (1)<br>**NLP3.4** Hugging Face: dùng mô hình có sẵn (1)<br>**NLP3.5** Fine-tuning cho phân loại văn bản (2)<br>**NLP3.6** Fine-tuning cho NER và hỏi đáp (2)<br>**NLP3.7** Mô hình tiếng Việt: PhoBERT và các mô hình khác (1)<br>**NLP3.8** Project NLP-2 (3) | Dùng và fine-tune Transformer cho bài toán tiếng Việt | **Project NLP-2:** fine-tune mô hình cho một bài toán tiếng Việt |
-| **NLP4. LLM ứng dụng** (Tuần 22–23) | 7 | **NLP4.1** Prompt Engineering (1)<br>**NLP4.2** Embedding & Vector Database (1)<br>**NLP4.3** RAG (2)<br>**NLP4.4** Fine-tuning hiệu quả với LoRA (2)<br>**NLP4.5** Đánh giá LLM (1)<br>**NLP4.6** AI Agent cơ bản (1)<br>**NLP4.7** Project NLP-3 (3) | Xây ứng dụng LLM trên dữ liệu riêng; biết khi nào prompt, RAG hay fine-tune | **Project NLP-3:** chatbot hỏi đáp trên tài liệu riêng (RAG) |
+| **NLP1. Dữ liệu tiếng Việt và mô hình cơ sở** | 8 | [NLP1.1–NLP1.8](#nlp1) · 16 buổi | Chuẩn bị dữ liệu, chia tập tránh rò rỉ và xây mốc so sánh cho phân loại văn bản. | Project NLP-1 |
+| **NLP2. Biểu diễn văn bản và Transformer** | 7 | [NLP2.1–NLP2.7](#nlp2) · 13 buổi | Hiểu embedding, token con, attention và cách mô hình ngôn ngữ sinh văn bản. | — |
+| **NLP3. Tinh chỉnh Transformer theo tác vụ** | 8 | [NLP3.1–NLP3.8](#nlp3) · 17 buổi | Chọn mô hình và thước đo cho phân loại, nhận diện thực thể, đọc hiểu, dịch và tóm tắt. | Project NLP-2 |
+| **NLP4. Tìm kiếm và hỏi đáp có nguồn** | 7 | [NLP4.1–NLP4.7](#nlp4) · 15 buổi | Đo chất lượng truy xuất, nối kết quả vào RAG và kiểm tra trích dẫn. | Project NLP-3 |
+| **NLP5. Tùy biến và đánh giá LLM** | 7 | [NLP5.1–NLP5.7](#nlp5) · 15 buổi | Đo mốc prompt, tinh chỉnh bằng LoRA và kiểm tra lợi ích với tập hồi quy. | Project NLP-4 |
+| **NLP6. Chuyên đề ứng dụng và đồ án NLP** | 7 | [NLP6.1–NLP6.7](#nlp6) · 15 buổi | Chọn chuyên đề, đo độ trễ, theo dõi lỗi và bàn giao một hệ thống có thể đánh giá lại. | Đồ án tổng hợp NLP |
 | **C. Triển khai sản phẩm** (sau chặng chuyên sâu đã chọn) | 9 | **C.1** Đóng gói mô hình: TorchScript/ONNX (1)<br>**C.2** Model serving với FastAPI (2)<br>**C.3** Giao diện: Streamlit/Gradio hoặc React dashboard (2)<br>**C.4** Thời gian thực: video stream, WebSocket, streaming câu trả lời LLM (2)<br>**C.5** Logging, cấu hình, theo dõi thí nghiệm (MLflow/W&B) (1)<br>**C.6** Tối ưu inference: quantization, batching (2)<br>**C.7** Docker (2)<br>**C.8** Triển khai cloud, MLOps, CI/CD (2)<br>**C.9** Project cuối (4) | Đưa mô hình thành sản phẩm chạy thật, theo dõi và cập nhật được | **Project cuối:** ứng dụng AI hoàn chỉnh (CV, NLP hoặc kết hợp) |
 
 ## Kiểm tra đầu ra nền tảng chung
@@ -187,11 +189,133 @@ Các mảng có thể đào sâu tùy bài toán gồm nhiếp ảnh tính toán
 - Đối chiếu phần học sâu với [Stanford CS231n](https://cs231n.stanford.edu/).
 - Tra mô hình camera, hiệu chuẩn và thuật toán tái tạo ở [OpenCV calib3d](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html).
 
+## Chi tiết nhánh NLP
+
+### Đánh giá lộ trình trước
+
+- TF-IDF, mô hình chuỗi, Transformer và RAG tạo được mạch từ biểu diễn đến ứng dụng. Phần dữ liệu chưa có mốc riêng để kiểm tra nhãn, khử trùng và chia tập theo nguồn, nên khó biết điểm cao đến từ mô hình hay từ việc vô tình gặp lại dữ liệu.
+- Tách từ tiếng Việt và mã hóa token con phục vụ hai mục đích khác nhau. Lộ trình cần dạy cả hai và đối chiếu tiền xử lý với yêu cầu từng mô hình. PhoBERT yêu cầu tách từ khi chuẩn bị đầu vào theo hướng dẫn của nhóm tác giả. [Hướng dẫn PhoBERT](https://github.com/VinAIResearch/PhoBERT)
+- NER (nhận diện thực thể) và hỏi đáp trích xuất cần dữ liệu, cách gán nhãn và thước đo riêng. Dịch, tóm tắt và tạo sinh cũng cần thực hành để người học thấy khi nào nên dùng từng kiến trúc. [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/en/chapter7/1)
+- RAG cần một mốc truy xuất và thước đo riêng trước khi chấm câu trả lời. Huấn luyện LoRA và dùng tác nhân gọi công cụ phù hợp khi người học đã biết đo prompt cơ sở, chất lượng và chi phí. [Nghiên cứu BEIR](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html)
+
+### Cách học và kiến thức tiên quyết
+
+- Học sau Giai đoạn 0–3. Ôn **1.11**, **2.4–2.5** và **2.17** trước NLP1. Ôn **3.8–3.9** và **3.11–3.12** trước NLP2–NLP3. Làm bài kiểm tra đầu ra nền tảng chung để xác định phần cần ôn.
+- Trục cơ sở **NLP1–NLP3** gồm **23 bài, 46 buổi**. NLP1 làm được trên CPU. Từ NLP2, có thể dùng mô hình nhỏ và tập con để kiểm tra quy trình trước khi chạy huấn luyện trên GPU. Chốt tập test trước khi so sánh và ghi rõ tài nguyên thực tế trong báo cáo.
+- Toàn nhánh gồm **44 bài, 91 buổi**, khoảng **136,5–182 giờ**. Nếu học 4–6 buổi mỗi tuần, dự kiến **16–23 tuần sau nền tảng chung**, tùy thời gian chuẩn bị dữ liệu. NLP1 và NLP2 đã có đủ 15 bài. NLP3–NLP6 là đề cương chờ biên soạn.
+
+| Mục tiêu | Thứ tự học phù hợp |
+|---|---|
+| Phân loại, gắn nhãn và trích xuất thông tin | NLP1 → NLP2 → NLP3 → NLP6. Chọn phân loại phản hồi, NER hoặc trích xuất làm đồ án. |
+| Tìm kiếm hoặc hỏi đáp trên tài liệu | NLP1 → NLP2 → NLP3.1 và NLP3.6 → NLP4 → NLP6. |
+| Tinh chỉnh mô hình sinh cho một tác vụ | NLP1 → NLP2 → NLP3.1 và NLP3.7 → NLP4.1 → NLP5 → NLP6. Học thêm NLP4.2–NLP4.7 nếu cần nguồn tra cứu thay đổi theo thời gian. |
+
+### NLP1
+
+**Dữ liệu tiếng Việt và mô hình cơ sở.** Học cách kiểm tra corpus (tập văn bản) và xây baseline (mốc so sánh) có thể tái lập, ví dụ dùng TF-IDF và Logistic Regression để phân loại phản hồi.
+
+Bắt đầu với [NLP1.1 – Bài toán NLP, nguồn dữ liệu và nhãn](bai_hoc/giai_doan_nlp1/bai_nlp1.01_bai_toan_nguon_du_lieu_va_nhan.md). Kết thúc chặng bằng [Project NLP-1](bai_hoc/giai_doan_nlp1/bai_nlp1.08_project_phan_loai_cam_xuc.md).
+
+| Mã | Bài học | Buổi | Đầu ra kiểm tra |
+|---|---|---:|---|
+| NLP1.1 | Bài toán NLP, nguồn dữ liệu và nhãn | 2 | Viết đặc tả đầu vào, nhãn, ví dụ khó và tiêu chí chấm. Ghi nguồn, điều kiện dùng và cách xử lý thông tin định danh. |
+| NLP1.2 | Chuẩn hóa văn bản tiếng Việt | 2 | So sánh trước và sau chuẩn hóa Unicode, dấu thanh, emoji, teencode và phủ định. Chọn quy tắc có lý do theo tác vụ. |
+| NLP1.3 | Tách câu, tách từ và đơn vị biểu diễn | 2 | So khớp theo âm tiết, từ và ký tự trên cùng văn bản. Chỉ ra lỗi với từ ghép, tên riêng và văn bản lẫn tiếng Anh. |
+| NLP1.4 | Kiểm tra nhãn, khử trùng và chia tập | 2 | Kiểm tra trùng hoặc gần trùng giữa các tập. Chọn cách chia theo tài liệu, người viết, nguồn hoặc thời gian khi phù hợp. |
+| NLP1.5 | Bag of Words, TF-IDF và n-gram | 2 | Tính tay trên corpus nhỏ, so n-gram từ và ký tự, ghép bộ biến đổi vào pipeline chỉ học từ tập train. |
+| NLP1.6 | Phân loại văn bản cổ điển | 2 | So mô hình luôn đoán lớp đa số, Naive Bayes và Logistic Regression hoặc SVM tuyến tính trên cùng split. |
+| NLP1.7 | Đọc lỗi phân loại và chọn ngưỡng | 1 | Đọc confusion matrix, macro-F1 và kết quả theo nhóm có dấu, không dấu, có phủ định. Chọn ngưỡng trên validation nếu tác vụ cần. |
+| NLP1.8 | Project NLP-1 – Phân loại cảm xúc phản hồi tiếng Việt | 3 | Nộp notebook, split cố định, kết quả test và phân tích lỗi. Có thể dùng UIT-VSFC, bộ phản hồi của sinh viên. |
+
+### NLP2
+
+**Biểu diễn văn bản và Transformer.** Dùng ví dụ tính tay với chuỗi ngắn rồi kiểm tra kết quả bằng PyTorch.
+
+Bắt đầu với [NLP2.1 – Mô hình ngôn ngữ n-gram và perplexity](bai_hoc/giai_doan_nlp2/bai_nlp2.01_mo_hinh_ngon_ngu_ngram.md). Bài cuối là [NLP2.7 – Sinh văn bản và chiến lược giải mã](bai_hoc/giai_doan_nlp2/bai_nlp2.07_sinh_van_ban_va_giai_ma.md).
+
+| Mã | Bài học | Buổi | Đầu ra kiểm tra |
+|---|---|---:|---|
+| NLP2.1 | Mô hình ngôn ngữ n-gram và perplexity | 1 | Tính xác suất và perplexity cho chuỗi nhỏ. So perplexity trên cùng dữ liệu và cùng đơn vị token. |
+| NLP2.2 | Word2Vec, FastText và embedding tĩnh | 2 | So láng giềng theo cosine, kiểm tra từ ngoài từ vựng với FastText. Đọc GloVe như một cách xây embedding từ thống kê đồng xuất hiện. |
+| NLP2.3 | RNN, LSTM và cầu nối Seq2Seq | 2 | Chạy một mô hình chuỗi nhỏ. Đọc kích thước đầu vào, trạng thái ẩn và vị trí có thể mất thông tin trên chuỗi dài. |
+| NLP2.4 | Token con, BPE, WordPiece và Unigram | 2 | So tokenizer của hai mô hình trên tiếng Việt. Đọc token ID, token đặc biệt, padding, truncation và attention mask. |
+| NLP2.5 | Self-attention, vị trí và mặt nạ | 2 | Tính Q, K, V và attention có mặt nạ trên chuỗi nhỏ, rồi kiểm chứng bằng tensor PyTorch. |
+| NLP2.6 | Encoder, decoder và encoder–decoder | 2 | Nối kiến trúc và mục tiêu tiền huấn luyện với tác vụ bằng ví dụ kiểu BERT, GPT và T5. |
+| NLP2.7 | Sinh văn bản và chiến lược giải mã | 2 | So greedy, beam search và sampling trên cùng đầu vào. Quan sát tác động của temperature, top-p và giới hạn token sinh. |
+
+### NLP3
+
+**Tinh chỉnh Transformer theo tác vụ.** Dùng Hugging Face và PyTorch để đo kết quả trên tập chia cố định. Ghi phiên bản mô hình, tokenizer, dữ liệu và seed.
+
+| Mã | Bài học | Buổi | Đầu ra kiểm tra |
+|---|---|---:|---|
+| NLP3.1 | Hugging Face và suy luận theo lô | 2 | Nạp dataset, tokenizer và checkpoint. Chạy inference, đọc đầu ra và xác định giới hạn độ dài cùng yêu cầu giấy phép. |
+| NLP3.2 | Fine-tuning cho phân loại văn bản | 2 | Tinh chỉnh encoder nhỏ. So macro-F1 và độ trễ với baseline TF-IDF trên cùng tập test. |
+| NLP3.3 | Mô hình tiếng Việt và mô hình đa ngôn ngữ | 2 | Đối chiếu PhoBERT với một encoder đa ngôn ngữ theo cùng quy trình. Ghi nhận cách tiền xử lý, độ dài token và nhóm lỗi. |
+| NLP3.4 | Nhận diện thực thể và gán nhãn chuỗi | 2 | Dùng nhãn BIO và căn chỉnh nhãn với token con. Chấm precision, recall và F1 theo thực thể. |
+| NLP3.5 | Trích xuất trường và quan hệ | 2 | Chọn trích xuất trường hoặc quan hệ từ văn bản. Định nghĩa dữ liệu đầu ra, kiểm tra ràng buộc và chấm theo trường hoặc bộ quan hệ. |
+| NLP3.6 | Hỏi đáp trích xuất và đọc hiểu | 2 | Dự đoán vị trí đầu và cuối đoạn trả lời. Đo Exact Match và F1 theo token. Tách riêng thử nghiệm câu không có đáp án nếu dữ liệu hỗ trợ. |
+| NLP3.7 | Dịch máy và tóm tắt | 2 | Chạy mô hình hoặc checkpoint nhỏ cho hai tác vụ. Đo chrF cho dịch, ROUGE cho tóm tắt và đọc mẫu lỗi tên riêng, phủ định, số liệu. |
+| NLP3.8 | Project NLP-2 – Đối chứng Transformer tiếng Việt | 3 | Chọn một tác vụ đã học, so với mốc cơ sở trên cùng tập test, bàn giao báo cáo lỗi theo nhóm và notebook tái lập. |
+
+### NLP4
+
+**Tìm kiếm và hỏi đáp có nguồn.** Retrieval-augmented generation (RAG), tức sinh câu trả lời có bổ sung đoạn truy xuất, dùng tài liệu kèm nguồn để người đọc kiểm tra phát biểu.
+
+| Mã | Bài học | Buổi | Đầu ra kiểm tra |
+|---|---|---:|---|
+| NLP4.1 | Prompt, ví dụ mẫu và đầu ra có cấu trúc | 2 | Đóng băng bộ mẫu đánh giá, đo zero-shot và few-shot, kiểm tra JSON theo schema và ghi chi phí hoặc lượng token. |
+| NLP4.2 | Corpus truy xuất, chia đoạn và BM25 | 2 | Giữ ID tài liệu và vị trí nguồn khi chia đoạn. Gán nhãn đoạn liên quan cho tập câu hỏi và chạy baseline BM25. |
+| NLP4.3 | Embedding câu và tìm kiếm vector | 2 | So truy xuất dense với BM25 bằng Recall@k trên cùng tập hỏi. Chạy tìm kiếm chính xác trên tập nhỏ trước khi thử chỉ mục vector. |
+| NLP4.4 | Tìm kiếm kết hợp và xếp hạng lại | 2 | So BM25, dense và hybrid, sau đó đo tác động của reranker bằng MRR hoặc nDCG cùng độ trễ. |
+| NLP4.5 | Ghép RAG và trích dẫn nguồn | 2 | Đưa đoạn truy xuất vào prompt, nối trích dẫn với vị trí gốc và cho hệ thống từ chối khi thiếu bằng chứng. |
+| NLP4.6 | Đánh giá truy xuất, câu trả lời và độ tin cậy | 2 | Tách lỗi tìm sai đoạn khỏi lỗi sinh sai. Chấm đúng đáp án, trích dẫn có hỗ trợ phát biểu và từ chối phù hợp. Dùng tài liệu đúng làm phép đối chứng. |
+| NLP4.7 | Project NLP-3 – Hỏi đáp tiếng Việt có dẫn nguồn | 3 | So chất lượng tìm đoạn với BM25, rồi so câu trả lời RAG với prompt không truy xuất. Nộp bộ câu hỏi gồm ca có và thiếu dữ kiện, bảng lỗi và demo có trích dẫn. |
+
+### NLP5
+
+**Tùy biến và đánh giá LLM.** Học khi cần thay đổi hành vi hoặc định dạng đầu ra của mô hình. Dùng lại bộ đánh giá và baseline prompt ở NLP4.1.
+
+| Mã | Bài học | Buổi | Đầu ra kiểm tra |
+|---|---|---:|---|
+| NLP5.1 | Tiền huấn luyện, SFT và học theo ưu tiên | 2 | Phân biệt mục tiêu từng bước. Xác định trường hợp dùng prompt, RAG, tinh chỉnh có giám sát (SFT) hoặc tham khảo dữ liệu ưu tiên. |
+| NLP5.2 | Dữ liệu chỉ dẫn và mẫu hội thoại | 2 | Viết và kiểm tra cặp chỉ dẫn–đáp án, áp dụng chat template, kiểm tra trùng với test và lọc thông tin định danh khi cần. |
+| NLP5.3 | Fine-tuning hiệu quả bằng LoRA | 2 | Tinh chỉnh mô hình nhỏ hoặc tập con, lưu adapter và so với checkpoint gốc theo cùng thiết lập giải mã, bộ nhớ và thời gian chạy. |
+| NLP5.4 | Đánh giá LLM và kiểm thử hồi quy | 2 | Chấm theo rubric, dùng phép đo xác định khi có thể và kiểm tra độ nhất quán giữa chấm tay và LLM chấm trên một mẫu. |
+| NLP5.5 | Quyền riêng tư và kiểm tra đầu ra | 2 | Kiểm tra rò dữ liệu, lọc đầu ra không đúng schema, thử tình huống tài liệu yêu cầu bỏ qua chỉ dẫn và xác nhận quy tắc từ chối. |
+| NLP5.6 | Gọi công cụ và tác nhân có giới hạn | 2 | Dùng công cụ tra cứu chỉ đọc với schema và giới hạn bước. So độ đúng và chi phí với một quy trình cố định. |
+| NLP5.7 | Project NLP-4 – Thích nghi mô hình cho một tác vụ | 3 | So prompt với LoRA trên tập test giữ riêng. Ghi lợi ích, chi phí và ca hồi quy rồi chọn phương án theo tiêu chí đã đặt. |
+
+### NLP6
+
+**Chuyên đề ứng dụng và đồ án NLP.** NLP6.1–NLP6.3 là các chuyên đề để chọn theo đầu ra dự án. NLP6.4–NLP6.7 dùng được cho mọi hướng. Học C.2 và C.5–C.6 song song nếu cần giao diện API, logging hoặc tối ưu môi trường phục vụ.
+
+| Mã | Bài học | Buổi | Đầu ra kiểm tra |
+|---|---|---:|---|
+| NLP6.1 | Cú pháp tiếng Việt và phân tích theo khía cạnh | 2 | Chọn gắn nhãn từ loại, phân tích phụ thuộc hoặc cảm xúc theo khía cạnh. Chấm theo cấu trúc đầu ra của tác vụ đã chọn. |
+| NLP6.2 | NLP đa ngôn ngữ và chuyển miền | 2 | Đo trên miền hoặc ngôn ngữ giữ riêng. Phân tích ảnh hưởng của văn bản không dấu, trộn ngôn ngữ hoặc khác biệt nguồn dữ liệu. |
+| NLP6.3 | Tài liệu dài và truy xuất theo quyền | 2 | Chọn thử nghiệm ngữ cảnh dài hoặc truy xuất phân quyền. Đo lại chất lượng khi thay đổi độ dài, ranh giới đoạn hoặc phạm vi được truy cập. |
+| NLP6.4 | Phục vụ mô hình và đo hiệu năng | 2 | Đo p50/p95, thông lượng và bộ nhớ trên môi trường đích. Với mô hình sinh, ghi thêm thời gian đến token đầu và chi phí theo yêu cầu. |
+| NLP6.5 | Theo dõi chất lượng và cập nhật hệ thống | 2 | Thiết kế log giảm dữ liệu nhạy cảm, lấy mẫu kiểm tra và xác định cách chạy lại bộ hồi quy khi đổi dữ liệu, prompt, chỉ mục hoặc mô hình. |
+| NLP6.6 | Thiết kế thí nghiệm và hồ sơ bàn giao | 2 | Chốt tiêu chí nghiệm thu, baseline, tập test, cách đo tài nguyên và báo cáo giới hạn. Lưu cấu hình để người khác chạy lại. |
+| NLP6.7 | Đồ án tổng hợp NLP | 3 | Bàn giao dữ liệu hoặc tài liệu nguồn, split, notebook hoặc mã chạy, baseline, kết quả test độc lập, demo và phân tích lỗi. |
+
+### Mốc hoàn thành
+
+Dùng một tập test giữ riêng từ đầu và chọn tiêu chí nghiệm thu theo tác vụ. Ví dụ, hệ phân loại báo macro-F1 và lỗi theo nhóm, hệ trích xuất báo F1 theo thực thể, còn hệ hỏi đáp có nguồn báo Recall@k, chất lượng trích dẫn và tỉ lệ từ chối trên câu thiếu dữ kiện. Đồ án có thể tiếp tục sang C.9 nếu muốn triển khai cùng hệ thống.
+
+### Tài liệu đối chiếu
+
+- Biểu diễn, mô hình chuỗi, Transformer và đánh giá LLM trong [Stanford CS224N](https://web.stanford.edu/class/cs224n/).
+- Quy trình dữ liệu, tokenizer và tinh chỉnh theo tác vụ trong [Hugging Face LLM Course](https://huggingface.co/learn/llm-course/chapter1/1).
+- Dữ liệu thực hành tiếng Việt từ nhóm tác giả [UIT-VSFC](https://github.com/kietnv/uit-vsfc) và [UIT-ViQuAD](https://aclanthology.org/2020.coling-main.233/). Dùng tài liệu [PhoBERT](https://aclanthology.org/2020.findings-emnlp.92/) để hiểu bối cảnh tiền huấn luyện.
+- Nền tảng thực nghiệm cho [BEIR](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html) và [LoRA](https://openreview.net/forum?id=nZeVKeeFYf9).
+
 ## Tổng số bài
 
 | Phần | Số bài |
 |---|---|
 | A. Nền tảng chung (GĐ 0–3) | 46 |
 | B. Nhánh CV (CV1–CV7) | 63 (38 bài trong CV1–CV4) |
-| B. Nhánh NLP (NLP1–NLP4) | 24 |
+| B. Nhánh NLP (NLP1–NLP6) | 44 (23 bài trong NLP1–NLP3) |
 | C. Triển khai | 9 |

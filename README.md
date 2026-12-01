@@ -38,4 +38,4 @@ npm run build
 npm run test:website
 ```
 
-Kiểm thử tự tìm Chrome, Edge hoặc Chromium ở các đường dẫn cài đặt phổ biến. Đặt `BROWSER_PATH` tới tệp thực thi của Chromium nếu cài ở nơi khác. Bộ kiểm thử chạy trên bản xuất thật, sau đó dùng một bản sao nguồn tạm có hai bài NLP thử nghiệm để kiểm tra lịch sử học riêng của hai nhánh, trùng mã và liên kết hỏng. Bản xuất trong `dist/` chỉ dùng nội dung thật.
+Kiểm thử tự tìm Chrome, Edge hoặc Chromium ở các đường dẫn cài đặt phổ biến. Đặt `BROWSER_PATH` tới tệp thực thi của Chromium nếu cài ở nơi khác. Bộ kiểm thử chạy trên bản xuất thật và dùng một bản sao nguồn tạm để kiểm tra lịch sử học riêng của hai nhánh, trùng mã, liên kết hỏng và công thức lỗi.

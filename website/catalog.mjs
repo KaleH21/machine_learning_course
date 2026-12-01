@@ -50,7 +50,7 @@ export async function loadCatalog() {
   let section;
   for (const node of roadmap.tree.children) {
     if (node.type === 'heading') section = plain(node);
-    if (node.type === 'table' && /^CV[1-7]$/i.test(section)) sectionRows.set(section.toLowerCase(), node.children.slice(1));
+    if (node.type === 'table' && /^(?:CV|NLP)\d+$/i.test(section)) sectionRows.set(section.toLowerCase(), node.children.slice(1));
     if (node.type === 'paragraph' && section === 'Kiểm tra đầu ra nền tảng chung') {
       supplemental.push(...node.children.filter((child) => child.type === 'link' && child.url.startsWith('bai_hoc/')));
     }
@@ -64,8 +64,8 @@ export async function loadCatalog() {
     const id = title.split('.')[0].toLowerCase();
     const stage = stages[id.startsWith('cv') ? 1 : id.startsWith('nlp') ? 2 : id === 'c' ? 3 : 0];
     const group = { id: stage === stages[0] ? `giai-doan-${id}` : id, title, stage, schedule: plain(label).slice(title.length).trim(), skills: plain(skills), project: plain(project), lessons: [] };
-    const cvRows = sectionRows.get(id);
-    const entries = cvRows ? cvRows.map(({ children: [code, name, sessions, outcome] }) => ({
+    const detailedRows = sectionRows.get(id);
+    const entries = detailedRows ? detailedRows.map(({ children: [code, name, sessions, outcome] }) => ({
       code: plain(code), title: plain(name), sessions: Number(plain(sessions)), outcome: plain(outcome),
     })) : plain(list).split(/<br\s*\/?>/i).map((item) => {
       const match = item.trim().match(/^(\S+)\s+(.+)\s+\((\d+)\)$/);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -130,17 +130,22 @@ try {
   assert.match(await page.getByRole('link', { name: 'Tiếp tục Computer Vision' }).getAttribute('href'), /cv1\.2\/$/);
   assert.match(await page.locator('.branch-card [data-progress="computer-vision"]').innerText(), /1\/63 bài đã xuất bản/);
   await follow(page, page.getByRole('link', { name: 'Bắt đầu NLP' }));
-  assert.match(page.url(), /#nlp$/);
-  assert.equal(await page.locator('#nlp .lesson-rows a').count(), 0);
+  assert.match(page.url(), /\/nlp1\.1\/$/);
+  await open(page, base, '/lo-trinh/#nlp');
+  assert.equal(await page.locator('#nlp .lesson-rows a').count(), 15);
+  assert.equal(await page.locator('#nlp2 .lesson-rows a').count(), 7);
   assert.equal(await page.locator('#trien-khai .lesson-rows a').count(), 0);
-  assert.match(await page.locator('#nlp [data-progress]').innerText(), /0\/0 bài đã xuất bản\s+24 bài chưa có nội dung/);
+  assert.match(await page.locator('#nlp [data-progress]').innerText(), /0\/15 bài đã xuất bản\s+29 bài chưa có nội dung/);
+  assert.equal(await page.locator('#nlp .stage-group').count(), 6);
+  assert.equal(await page.locator('#nlp .lesson-rows li').count(), 44);
+  assert.match(await page.locator('#nlp6').innerText(), /NLP6\.7\s+Đồ án tổng hợp NLP/);
   await page.reload();
   await follow(page, page.getByRole('link', { name: 'Tiếp tục Computer Vision' }));
   assert.match(page.url(), /cv1\.2\/$/);
   await page.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).click();
   await page.getByRole('button', { name: 'Đánh dấu hoàn thành', exact: true }).waitFor();
   await open(page, base, '/bai-hoc/cv7.8/');
-  assert.match(await page.getByRole('link', { name: 'Xem NLP', exact: true }).getAttribute('href'), /#nlp$/);
+  assert.match(await page.getByRole('link', { name: 'Tiếp tục NLP', exact: true }).getAttribute('href'), /nlp1\.1\/$/);
   await follow(page, page.getByRole('link', { name: 'Xem chặng Triển khai' }));
   assert.match(page.url(), /#trien-khai$/);
   await open(page, base, '/bai-hoc/cv4.7/');
@@ -148,7 +153,7 @@ try {
   await follow(page, cv5);
   assert.match(page.url(), /\/lo-trinh\/#cv5$/);
   assert.equal(await page.locator(':focus').getAttribute('id'), 'cv5');
-  console.log('Qua luồng 0.1 → MNIST → kiểm tra → chọn nhánh, tiến độ CV, chặng trống và liên kết #cv5.');
+  console.log('Qua luồng 0.1 → MNIST → kiểm tra → chọn nhánh, tiến độ CV và NLP, chặng trống và liên kết #cv5.');
 
   await page.route('**/lesson-index.json', async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 450));
@@ -304,15 +309,13 @@ try {
   await writeFile(duplicate, '# Bài trùng\n');
   await assert.rejects(build, (error) => error.stderr.includes('BAI_CV01.01_trung.md') && error.stderr.includes('bai_cv1.01_pixel_khong_gian_mau.md'));
   await rm(duplicate);
-  const nlp = path.join(temp, 'bai_hoc/giai_doan_nlp1');
-  await mkdir(nlp);
-  const second = path.join(nlp, 'bai_NLP1.02_thu.md');
-  await writeFile(path.join(nlp, 'bai_nlp1.01_thu.md'), '# NLP thử nghiệm 1\n\n## Bắt đầu\n\nVăn bản kiểm thử.\n');
-  const secondSource = '# NLP thử nghiệm 2\n\n## Chuẩn hóa\n\nVăn bản kiểm thử.\n';
+  const second = path.join(temp, 'bai_hoc/giai_doan_nlp1/bai_nlp1.02_chuan_hoa_van_ban.md');
+  const secondSource = await readFile(second, 'utf8');
   await writeFile(second, `${secondSource}\n[Đích lỗi](../../lo_trinh.md#khong-ton-tai)\n`);
-  await assert.rejects(build, (error) => error.stderr.includes('Không tìm thấy fragment') && error.stderr.includes('bai_NLP1.02_thu.md'));
+  await assert.rejects(build, (error) => error.stderr.includes('Không tìm thấy fragment') && error.stderr.includes(path.basename(second)));
   await writeFile(second, `${secondSource}\n$\\khongTonTai{x}$\n`);
-  await assert.rejects(build, (error) => error.stderr.includes('bai_NLP1.02_thu.md:7:1') && error.stderr.includes('Undefined control sequence'));
+  const invalidMathLine = secondSource.split('\n').length + 1;
+  await assert.rejects(build, (error) => error.stderr.includes(`${path.basename(second)}:${invalidMathLine}:1`) && error.stderr.includes('Undefined control sequence'));
   await writeFile(second, secondSource);
   await build('--vercel');
   const fixture = await serve(path.join(temp, 'dist'), { trailingSlash: false });
@@ -353,6 +356,7 @@ try {
   assert.match(learner.url(), /\/nlp1\.2$/);
   await learner.getByRole('button', { name: 'Đánh dấu hoàn thành', exact: true }).click();
   await learner.reload();
+  await follow(learner, learner.locator('.lesson-actions a'));
   await follow(learner, learner.getByRole('link', { name: 'Tiếp tục Computer Vision' }));
   assert.match(learner.url(), /\/cv1\.2$/);
   await learner.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).waitFor();
@@ -360,6 +364,10 @@ try {
   await follow(learner, learner.getByRole('link', { name: 'Tiếp tục NLP' }));
   assert.match(learner.url(), /\/nlp1\.2$/);
   await learner.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).waitFor();
+  await open(learner, fixture, '/bai-hoc/nlp1.8');
+  await follow(learner, learner.locator('a[rel="next"]'));
+  assert.equal(learner.url(), `${fixture}/bai-hoc/nlp2.1`);
+  await open(learner, fixture, '/bai-hoc/nlp2.7');
   await follow(learner, learner.getByRole('link', { name: 'Xem chặng Triển khai' }));
   assert.match(learner.url(), /#trien-khai$/);
   console.log('Qua dừng build khi trùng mã, lỗi liên kết hoặc lỗi KaTeX và lưu riêng lịch sử CV/NLP.');

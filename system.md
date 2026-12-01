@@ -78,13 +78,17 @@ Project 2: mạng nơ-ron phân loại dữ liệu dạng bảng hoặc chữ s�
 Trục cơ sở là CV1–CV4. CV5 có thể học sau CV1 và phần toán tiên quyết. CV6 dựa trên CV2 và 3.12, dùng thêm CV3–CV4 cho các tác vụ định vị theo vùng. CV7 chuyên sâu theo đầu ra dự án và áp dụng các bài triển khai chung ở Phần C. Có thể học C.1 và C.6 song song với CV7.5–CV7.7. Với giáo trình CV, bám đầu ra kiểm tra trong lộ trình để chọn ví dụ, dữ liệu và thước đo phù hợp.
 
 ### Nhánh NLP: Xử lý ngôn ngữ tự nhiên
-NLP1. Xử lý văn bản cơ bản (Tuần 15–16): tokenization (đặc biệt với tiếng Việt: tách từ), stopwords, chuẩn hóa văn bản, Bag of Words, TF-IDF, phân loại văn bản bằng ML cổ điển.
-  Project NLP-1: phân loại cảm xúc bình luận sản phẩm.
-NLP2. Word Embedding & mô hình chuỗi (Tuần 17–18): Word2Vec, GloVe, FastText; RNN, LSTM, GRU; Seq2Seq.
-NLP3. Transformer & mô hình ngôn ngữ (Tuần 19–21): Attention, Self-Attention, Transformer; BERT, GPT; Hugging Face; fine-tuning cho phân loại, nhận diện thực thể (NER), hỏi đáp; mô hình tiếng Việt (PhoBERT...).
-  Project NLP-2: fine-tune mô hình cho một bài toán tiếng Việt.
-NLP4. LLM ứng dụng (Tuần 22–23): Prompt Engineering, Embedding & Vector Database, RAG, fine-tuning hiệu quả (LoRA), đánh giá LLM, AI Agent cơ bản.
-  Project NLP-3: chatbot hỏi đáp trên tài liệu riêng (RAG).
+
+Đọc mục **Chi tiết nhánh NLP** trong `lo_trinh.md` để lấy mã, buổi, kiến thức tiên quyết và đầu ra kiểm tra. Nhánh đầy đủ gồm 44 bài, 91 buổi. Trục cơ sở NLP1–NLP3 gồm 23 bài, 46 buổi.
+
+- **NLP1. Dữ liệu tiếng Việt và mô hình cơ sở** (8 bài, 16 buổi). Đặc tả dữ liệu và nhãn, chuẩn hóa, tách từ, chia tập tránh rò rỉ, xây baseline TF-IDF và phân tích lỗi. Project NLP-1 phân loại cảm xúc phản hồi tiếng Việt.
+- **NLP2. Biểu diễn văn bản và Transformer** (7 bài, 13 buổi). Mô hình ngôn ngữ n-gram, embedding, cầu nối mô hình chuỗi, tokenizer token con, attention, kiến trúc và giải mã.
+- **NLP3. Tinh chỉnh Transformer theo tác vụ** (8 bài, 17 buổi). Dùng Hugging Face và PyTorch cho phân loại, NER, trích xuất, đọc hiểu, dịch và tóm tắt. Project NLP-2 đối chứng Transformer tiếng Việt trên cùng tập test với baseline.
+- **NLP4. Tìm kiếm và hỏi đáp có nguồn** (7 bài, 15 buổi). Đo prompt cơ sở, BM25, truy xuất vector, xếp hạng lại, RAG và chất lượng trích dẫn. Project NLP-3 hỏi đáp tiếng Việt có dẫn nguồn.
+- **NLP5. Tùy biến và đánh giá LLM** (7 bài, 15 buổi). Dữ liệu chỉ dẫn, LoRA, hồi quy, quyền riêng tư và gọi công cụ có giới hạn. Project NLP-4 so prompt với mô hình đã tinh chỉnh.
+- **NLP6. Chuyên đề ứng dụng và đồ án NLP** (7 bài, 15 buổi). Chọn chủ đề theo mục tiêu, đo hiệu năng, theo dõi lỗi và tổng hợp thành đồ án có tập test độc lập.
+
+NLP4 là hướng truy xuất và hỏi đáp. NLP5 sử dụng NLP4.1 và bộ đánh giá đã chốt để thực hành tinh chỉnh mô hình sinh. Với mỗi bài, chọn thước đo theo tác vụ và nêu nhóm lỗi tiếng Việt cần kiểm tra. Phân biệt bước tách từ với bước mã hóa token con, đồng thời kiểm tra yêu cầu tiền xử lý theo checkpoint.
 
 ## PHẦN C: TRIỂN KHAI SẢN PHẨM (sau chặng chuyên sâu đã chọn)
 - Đóng gói mô hình (TorchScript/ONNX), model serving với FastAPI.

@@ -1,6 +1,6 @@
 # Giáo trình Machine Learning tiếng Việt
 
-Website React dựng sẵn HTML cho trang chủ, lộ trình, bài học, dự án và tài liệu. Nội dung lấy từ `lo_trinh.md` và các bài Markdown trong `bai_hoc/`. Tiến độ lưu trên trình duyệt dùng để học.
+Website React dựng sẵn HTML cho trang chủ, lộ trình, bài học, dự án và tài liệu. React tải nội dung khi bấm liên kết nội bộ để chuyển trang mà không tải lại tài liệu. Nội dung lấy từ `lo_trinh.md` và các bài Markdown trong `bai_hoc/`. Các bài vẫn đọc được khi tắt JavaScript. Tiến độ lưu trong trình duyệt.
 
 ## Chạy cục bộ
 

@@ -5,13 +5,7 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import { normalizeCode } from './search-utils.mjs';
-
-export const stages = [
-  { id: 'nen-tang', name: 'Nền tảng', range: 'Giai đoạn 0–3' },
-  { id: 'computer-vision', name: 'Computer Vision', range: 'CV1–CV7' },
-  { id: 'nlp', name: 'NLP', range: 'NLP1–NLP4' },
-  { id: 'trien-khai', name: 'Triển khai', range: 'C.1–C.9' },
-];
+import { stages } from './stages.mjs';
 
 export const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath);
 export const plain = (node) => node.value ?? node.alt ?? node.children?.map(plain).join('') ?? '';

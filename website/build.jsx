@@ -1,13 +1,19 @@
 import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToString } from 'react-dom/server';
 import { createHash } from 'node:crypto';
 import { cp, copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { loadCatalog, stages } from './catalog.mjs';
+import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
+import { loadCatalog } from './catalog.mjs';
+import { serializeCatalog } from './catalog-data.mjs';
+import { stages } from './stages.mjs';
 import { normalizeCode } from './search-utils.mjs';
-import { prepareLesson, renderLesson, vercelBuild } from './markdown.mjs';
-import { Home, Roadmap, Lesson, Projects, Resources, roadmapUrl, projectsUrl, resourcesUrl } from './pages.jsx';
+import { prepareLesson, renderLesson } from './markdown.mjs';
+import { href, vercelBuild } from './links.mjs';
+import { App, roadmapUrl, projectsUrl, resourcesUrl } from './pages.jsx';
+import { themeKey } from './site-state.jsx';
 
 const require = createRequire(import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('./resources.json', import.meta.url), 'utf8'));
@@ -56,18 +62,60 @@ for (const entry of manifest.lessonPdfs) {
   pdfs.set(lesson.id, resource);
 }
 
+const client = await build({
+  entryPoints: [fileURLToPath(new URL('./client.jsx', import.meta.url))],
+  bundle: true,
+  format: 'esm',
+  minify: true,
+  write: false,
+  define: {
+    'process.env.NODE_ENV': '"production"',
+    'process.argv': JSON.stringify(vercelBuild ? ['--vercel'] : []),
+    COURSE_CATALOG: JSON.stringify(serializeCatalog(catalog)),
+  },
+});
+const clientBundle = client.outputFiles[0].contents;
+const clientUrl = `/assets/client-${hash(clientBundle).slice(0, 12)}.mjs`;
 const pages = new Map();
-function page(url, view) {
-  pages.set(url, `<!doctype html>${renderToStaticMarkup(view)}`);
+const pageData = new Map();
+let hasMath = false;
+function page(url, data, { title, content } = {}) {
+  const math = Boolean(content?.includes('class="katex'));
+  const documentTitle = title ? `${title} | Machine Learning` : 'Giáo trình Machine Learning';
+  hasMath ||= math;
+  const state = JSON.stringify(data).replaceAll('<', '\\u003c');
+  const document = <html lang="vi" data-theme="system" data-theme-key={themeKey}>
+    <head>
+      <meta charSet="utf-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="theme-color" content="#f8f9fc" />
+      <title>{documentTitle}</title>
+      <script>{`try {
+        const root = document.documentElement;
+        const theme = localStorage.getItem(root.dataset.themeKey);
+        if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+      } catch {}`}</script>
+      <link rel="stylesheet" href={href(url, '/assets/style.css')} />
+      {math && <link rel="stylesheet" data-lesson-math href={href(url, '/assets/katex/katex.min.css')} />}
+      <script type="module" src={href(url, clientUrl)}></script>
+    </head>
+    <body>
+      <div id="app"><App catalog={catalog} page={data} content={content} /></div>
+      <script id="page-data" type="application/json" dangerouslySetInnerHTML={{ __html: state }} />
+    </body>
+  </html>;
+  pages.set(url, `<!doctype html>${renderToString(document)}`);
+  pageData.set(data.id ?? data.kind, { page: data, content, title: documentTitle, math });
 }
 
-page('/', <Home catalog={catalog} />);
-page(roadmapUrl, <Roadmap catalog={catalog} />);
-page(projectsUrl, <Projects catalog={catalog} />);
-page(resourcesUrl, <Resources catalog={catalog} pdfs={pdfs} books={books} />);
+page('/', { kind: 'home' });
+page(roadmapUrl, { kind: 'roadmap' }, { title: 'Lộ trình' });
+page(projectsUrl, { kind: 'projects' }, { title: 'Dự án' });
+page(resourcesUrl, { kind: 'resources', pdfs: [...pdfs], books }, { title: 'Tài liệu' });
 for (const lesson of catalog.published) {
   const content = await renderLesson(lesson, documents, asset);
-  page(lesson.url, <Lesson catalog={catalog} lesson={lesson} content={content} pdf={pdfs.get(lesson.id)} />);
+  const { id, headings, title } = lesson;
+  page(lesson.url, { kind: 'lesson', id, headings, pdf: pdfs.get(id) }, { title, content });
 }
 for (const file of assets.keys()) await readFile(file);
 
@@ -79,15 +127,15 @@ async function write(url, data) {
   await writeFile(file, data);
 }
 for (const [url, html] of pages) await write(`${url}index.html`, html);
+for (const [id, data] of pageData) await write(`/assets/pages/${id}.json`, JSON.stringify(data));
 for (const [source, url] of assets) {
   const dest = path.join(output, decodeURIComponent(url));
   await mkdir(path.dirname(dest), { recursive: true });
   await copyFile(source, dest);
 }
-for (const file of ['style.css', 'client.mjs', 'search.mjs', 'search-utils.mjs']) {
-  await write(`/assets/${file}`, await readFile(new URL(`./${file}`, import.meta.url)));
-}
-if ([...pages.values()].some((html) => html.includes('class="katex'))) {
+await write('/assets/style.css', await readFile(new URL('./style.css', import.meta.url)));
+await write(clientUrl, clientBundle);
+if (hasMath) {
   const katex = path.dirname(require.resolve('katex/dist/katex.min.css'));
   const dest = path.join(output, 'assets/katex');
   await mkdir(dest, { recursive: true });
@@ -96,7 +144,4 @@ if ([...pages.values()].some((html) => html.includes('class="katex'))) {
 }
 const index = catalog.published.map((lesson) => ({ id: lesson.id, code: lesson.code, title: lesson.title, group: lesson.group.title }));
 await write('/assets/lesson-index.json', JSON.stringify(index));
-const stageIndex = Object.fromEntries(stages.map((stage) => [stage.id, catalog.published.filter((lesson) => lesson.group.stage === stage).map((lesson) => lesson.id)]));
-const lessonSuffix = vercelBuild ? '' : '/';
-await write('/assets/stage-index.mjs', `export const lessonSuffix = ${JSON.stringify(lessonSuffix)};\nexport default ${JSON.stringify(stageIndex)};\n`);
 console.log(`Đã dựng ${pages.size} trang, ${catalog.published.length} bài đã xuất bản, ${catalog.lessons.length - catalog.published.length} mục chưa có bài.`);

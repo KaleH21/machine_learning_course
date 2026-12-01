@@ -7,16 +7,7 @@ import rehypeHighlight from 'rehype-highlight';
 import rehypeStringify from 'rehype-stringify';
 import { plain } from './catalog.mjs';
 import { fold } from './search-utils.mjs';
-
-export const vercelBuild = process.argv.includes('--vercel');
-
-export function href(from, to) {
-  const [target, fragment] = to.split('#');
-  const hash = fragment ? `#${fragment}` : '';
-  if (vercelBuild) return (target.replace(/\/$/, '') || '/') + hash;
-  const relative = path.posix.relative(from, target) || './';
-  return `${relative}${relative !== './' && target.endsWith('/') ? '/' : ''}${hash}`;
-}
+import { href } from './links.mjs';
 
 function walk(node, fn) {
   fn(node);
@@ -114,7 +105,7 @@ export async function renderLesson(lesson, documents, asset) {
         return element('div', { className: ['code-block'] }, [
           element('div', { className: ['code-bar'] }, [
             element('span', {}, [text(label + name)]),
-            element('button', { type: 'button', hidden: true, dataCopy: JSON.stringify(source.value) }, [text('Sao chép')]),
+            element('span', { dataCodeSource: JSON.stringify(source.value) }, []),
           ]),
           node,
         ]);

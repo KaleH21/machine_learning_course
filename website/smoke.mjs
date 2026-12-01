@@ -38,6 +38,12 @@ async function open(page, base, route) {
   assert.equal(page.url(), base + route);
 }
 
+async function follow(page, link) {
+  const destination = await link.evaluate((anchor) => anchor.href);
+  await link.click();
+  await page.waitForURL(destination);
+}
+
 async function checkCode(page, file) {
   const original = parser.parse(await readFile(file, 'utf8'));
   const blocks = [];
@@ -65,53 +71,83 @@ try {
   page.on('request', (request) => requests.push(request.url()));
   page.on('pageerror', (error) => errors.push(error.message));
   await open(page, base, '/');
+  assert.equal(await page.evaluate(() => document.compatMode), 'CSS1Compat');
   assert.ok(!requests.some((url) => /lesson-index\.json|assets\/search\.mjs/.test(url)));
-  await page.getByRole('link', { name: 'Bắt đầu học' }).click();
+  await page.getByRole('button', { name: 'Tìm bài', exact: true }).waitFor();
+  await page.evaluate(() => { window.testHeader = document.querySelector('.site-header'); });
+  const { promise: pendingPage, resolve: releasePage } = Promise.withResolvers();
+  await page.route('**/assets/pages/0.1.json', async (route) => {
+    await pendingPage;
+    await route.continue();
+  }, { times: 1 });
+  try {
+    await Promise.all([
+      page.waitForRequest('**/assets/pages/0.1.json'),
+      page.getByRole('link', { name: 'Bắt đầu học' }).click(),
+    ]);
+    assert.equal(page.url(), `${base}/`);
+    assert.match(await page.locator('h1').innerText(), /Học Machine\s+Learning/);
+  } finally {
+    releasePage();
+  }
+  await page.waitForURL(`${base}/bai-hoc/0.1/`);
+  assert.ok(await page.evaluate(() => window.testHeader === document.querySelector('.site-header')));
   assert.match(page.url(), /\/bai-hoc\/0\.1\/$/);
-  await page.locator('a[rel="next"]').click();
+  await page.evaluate(() => scrollTo(0, 320));
+  const readingPosition = await page.evaluate(() => scrollY);
+  await page.evaluate(() => document.querySelector('a[rel="next"]').click());
+  await page.waitForURL(`${base}/bai-hoc/0.2/`);
   assert.match(page.url(), /\/bai-hoc\/0\.2\/$/);
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  await page.goBack();
+  await page.waitForFunction(() => document.title.startsWith('Bài 0.1 '));
+  assert.equal(await page.evaluate(() => scrollY), readingPosition);
+  await page.goForward();
+  await page.waitForFunction(() => document.title.startsWith('Bài 0.2 '));
+  assert.ok(await page.evaluate(() => window.testHeader === document.querySelector('.site-header')));
+  console.log('Qua chuyển trang mạng chậm, giữ nguyên header và khôi phục vị trí đọc khi quay lại.');
   await open(page, base, '/lo-trinh/#giai-doan-3');
-  await page.locator('#giai-doan-3 .lesson-rows a[href$="3.13/"]').click();
+  await follow(page, page.locator('#giai-doan-3 .lesson-rows a[href$="3.13/"]'));
   assert.match(page.url(), /\/3\.13\/$/);
-  await page.locator('a[rel="next"]').click();
+  await follow(page, page.locator('a[rel="next"]'));
   assert.match(page.url(), /kiem-tra-dau-ra-nen-tang\/$/);
   assert.equal(await page.getByRole('heading', { level: 1 }).count(), 1);
   assert.equal(await page.locator('.answer').first().getAttribute('open'), null);
   const deep = await page.locator('.answer h3').first().getAttribute('id');
   await open(page, base, `/bai-hoc/kiem-tra-dau-ra-nen-tang/#${encodeURIComponent(deep)}`);
   assert.ok(await page.evaluate((id) => document.getElementById(id).closest('details').open, deep));
-  await page.locator('.lesson-pagination').getByRole('link', { name: 'Chọn hướng học' }).click();
+  await follow(page, page.locator('.lesson-pagination').getByRole('link', { name: 'Chọn hướng học' }));
   assert.match(page.url(), /#chon-huong-hoc$/);
   const branches = await page.locator('.branch-card').evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().top));
   assert.equal(branches[0], branches[1]);
-  await page.getByRole('link', { name: 'Bắt đầu Computer Vision' }).click();
+  await follow(page, page.getByRole('link', { name: 'Bắt đầu Computer Vision' }));
   assert.match(page.url(), /\/cv1\.1\/$/);
-  await page.locator('a[rel="next"]').click();
+  await follow(page, page.locator('a[rel="next"]'));
   await page.getByRole('button', { name: 'Đánh dấu hoàn thành', exact: true }).click();
   await page.reload();
   await page.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành', exact: true }).waitFor();
   await open(page, base, '/lo-trinh/#chon-huong-hoc');
   assert.match(await page.getByRole('link', { name: 'Tiếp tục Computer Vision' }).getAttribute('href'), /cv1\.2\/$/);
   assert.match(await page.locator('.branch-card [data-progress="computer-vision"]').innerText(), /1\/63 bài đã xuất bản/);
-  await page.getByRole('link', { name: 'Bắt đầu NLP' }).click();
+  await follow(page, page.getByRole('link', { name: 'Bắt đầu NLP' }));
   assert.match(page.url(), /#nlp$/);
   assert.equal(await page.locator('#nlp .lesson-rows a').count(), 0);
   assert.equal(await page.locator('#trien-khai .lesson-rows a').count(), 0);
   assert.match(await page.locator('#nlp [data-progress]').innerText(), /0\/0 bài đã xuất bản\s+24 bài chưa có nội dung/);
   await page.reload();
-  await page.getByRole('link', { name: 'Tiếp tục Computer Vision' }).click();
+  await follow(page, page.getByRole('link', { name: 'Tiếp tục Computer Vision' }));
   assert.match(page.url(), /cv1\.2\/$/);
   await page.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).click();
   await page.getByRole('button', { name: 'Đánh dấu hoàn thành', exact: true }).waitFor();
   await open(page, base, '/bai-hoc/cv7.8/');
   assert.match(await page.getByRole('link', { name: 'Xem NLP', exact: true }).getAttribute('href'), /#nlp$/);
-  await page.getByRole('link', { name: 'Xem chặng Triển khai' }).click();
+  await follow(page, page.getByRole('link', { name: 'Xem chặng Triển khai' }));
   assert.match(page.url(), /#trien-khai$/);
   await open(page, base, '/bai-hoc/cv4.7/');
   const cv5 = page.locator('.lesson-content a[href$="#cv5"]').first();
-  await cv5.click();
+  await follow(page, cv5);
   assert.match(page.url(), /\/lo-trinh\/#cv5$/);
-  assert.equal(await page.locator(':target').getAttribute('id'), 'cv5');
+  assert.equal(await page.locator(':focus').getAttribute('id'), 'cv5');
   console.log('Qua luồng 0.1 → MNIST → kiểm tra → chọn nhánh, tiến độ CV, chặng trống và liên kết #cv5.');
 
   await page.route('**/lesson-index.json', async (route) => {
@@ -217,9 +253,11 @@ try {
   await menu.locator('summary').focus();
   await phone.keyboard.press('Enter');
   assert.ok(await menu.evaluate((element) => element.open));
-  await menu.locator('a').first().click();
+  const tocLink = menu.locator('a').first();
+  const fragment = decodeURIComponent((await tocLink.getAttribute('href')).slice(1));
+  await follow(phone, tocLink);
   assert.ok(await menu.evaluate((element) => !element.open));
-  assert.ok(await phone.locator(':target').count());
+  assert.equal(await phone.locator(':focus').getAttribute('id'), fragment);
   await open(phone, base, '/lo-trinh/#chon-huong-hoc');
   assert.ok(await phone.locator('.branch-card').evaluateAll(([a, b]) => a.getBoundingClientRect().bottom < b.getBoundingClientRect().top));
 
@@ -240,14 +278,22 @@ try {
   await denied.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
   await open(denied, base, '/bai-hoc/cv1.1/');
   await denied.getByRole('button', { name: 'Đánh dấu hoàn thành' }).click();
-  await denied.locator('a[rel="next"]').click();
+  await follow(denied, denied.locator('a[rel="next"]'));
   assert.match(denied.url(), /cv1\.2/);
   const corrupt = await browser.newPage();
   await corrupt.addInitScript((key) => localStorage.setItem(key, '{broken'), storageKey);
   await open(corrupt, base, '/lo-trinh/');
-  await corrupt.getByRole('link', { name: 'Bắt đầu Computer Vision' }).click();
+  await follow(corrupt, corrupt.getByRole('link', { name: 'Bắt đầu Computer Vision' }));
   assert.match(corrupt.url(), /cv1\.1/);
   console.log('Qua tình huống bộ nhớ bị chặn và JSON lỗi.');
+
+  await corrupt.route('**/assets/pages/projects.json', (route) => route.fulfill({ status: 503 }), { times: 1 });
+  const [fallback] = await Promise.all([
+    corrupt.waitForResponse((response) => response.request().resourceType() === 'document'),
+    follow(corrupt, corrupt.getByRole('navigation', { name: 'Điều hướng chính' }).getByRole('link', { name: 'Dự án' })),
+  ]);
+  assert.equal(fallback.status(), 200);
+  assert.equal(await corrupt.locator('h1').innerText(), 'Dự án');
 
   const publicFiles = await readdir('dist', { recursive: true });
   assert.ok(!publicFiles.some((file) => /\.md$|system_design|new_lesson|AGENTS/i.test(file)));
@@ -296,24 +342,25 @@ try {
   await open(learner, fixture, '/bai-hoc/cv1.2');
   await learner.getByRole('button', { name: 'Tìm bài', exact: true }).click();
   await learner.getByRole('searchbox', { name: 'Tìm bài' }).fill('2.05');
-  await learner.locator('.search-results a').first().click();
+  await follow(learner, learner.locator('.search-results a').first());
   assert.equal(learner.url(), `${fixture}/bai-hoc/2.5`);
+  await learner.locator('dialog').waitFor({ state: 'hidden' });
   await open(learner, fixture, '/bai-hoc/cv1.2');
   await learner.getByRole('button', { name: 'Đánh dấu hoàn thành', exact: true }).click();
-  await learner.locator('.lesson-actions a').click();
-  await learner.getByRole('link', { name: 'Bắt đầu NLP' }).click();
-  await learner.locator('a[rel="next"]').click();
+  await follow(learner, learner.locator('.lesson-actions a'));
+  await follow(learner, learner.getByRole('link', { name: 'Bắt đầu NLP' }));
+  await follow(learner, learner.locator('a[rel="next"]'));
   assert.match(learner.url(), /\/nlp1\.2$/);
   await learner.getByRole('button', { name: 'Đánh dấu hoàn thành', exact: true }).click();
   await learner.reload();
-  await learner.getByRole('link', { name: 'Tiếp tục Computer Vision' }).click();
+  await follow(learner, learner.getByRole('link', { name: 'Tiếp tục Computer Vision' }));
   assert.match(learner.url(), /\/cv1\.2$/);
   await learner.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).waitFor();
   await open(learner, fixture, '/bai-hoc/cv7.8');
-  await learner.getByRole('link', { name: 'Tiếp tục NLP' }).click();
+  await follow(learner, learner.getByRole('link', { name: 'Tiếp tục NLP' }));
   assert.match(learner.url(), /\/nlp1\.2$/);
   await learner.getByRole('button', { name: 'Bỏ đánh dấu hoàn thành' }).waitFor();
-  await learner.getByRole('link', { name: 'Xem chặng Triển khai' }).click();
+  await follow(learner, learner.getByRole('link', { name: 'Xem chặng Triển khai' }));
   assert.match(learner.url(), /#trien-khai$/);
   console.log('Qua dừng build khi trùng mã, lỗi liên kết hoặc lỗi KaTeX và lưu riêng lịch sử CV/NLP.');
 } finally {

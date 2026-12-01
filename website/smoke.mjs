@@ -132,10 +132,11 @@ try {
   await follow(page, page.getByRole('link', { name: 'Bắt đầu NLP' }));
   assert.match(page.url(), /\/nlp1\.1\/$/);
   await open(page, base, '/lo-trinh/#nlp');
-  assert.equal(await page.locator('#nlp .lesson-rows a').count(), 15);
+  assert.equal(await page.locator('#nlp .lesson-rows a').count(), 23);
   assert.equal(await page.locator('#nlp2 .lesson-rows a').count(), 7);
+  assert.equal(await page.locator('#nlp3 .lesson-rows a').count(), 8);
   assert.equal(await page.locator('#trien-khai .lesson-rows a').count(), 0);
-  assert.match(await page.locator('#nlp [data-progress]').innerText(), /0\/15 bài đã xuất bản\s+29 bài chưa có nội dung/);
+  assert.match(await page.locator('#nlp [data-progress]').innerText(), /0\/23 bài đã xuất bản\s+21 bài chưa có nội dung/);
   assert.equal(await page.locator('#nlp .stage-group').count(), 6);
   assert.equal(await page.locator('#nlp .lesson-rows li').count(), 44);
   assert.match(await page.locator('#nlp6').innerText(), /NLP6\.7\s+Đồ án tổng hợp NLP/);
@@ -368,6 +369,11 @@ try {
   await follow(learner, learner.locator('a[rel="next"]'));
   assert.equal(learner.url(), `${fixture}/bai-hoc/nlp2.1`);
   await open(learner, fixture, '/bai-hoc/nlp2.7');
+  await follow(learner, learner.locator('a[rel="next"]'));
+  assert.equal(learner.url(), `${fixture}/bai-hoc/nlp3.1`);
+  await follow(learner, learner.locator('a[rel="next"]'));
+  assert.equal(learner.url(), `${fixture}/bai-hoc/nlp3.2`);
+  await open(learner, fixture, '/bai-hoc/nlp3.8');
   await follow(learner, learner.getByRole('link', { name: 'Xem chặng Triển khai' }));
   assert.match(learner.url(), /#trien-khai$/);
   console.log('Qua dừng build khi trùng mã, lỗi liên kết hoặc lỗi KaTeX và lưu riêng lịch sử CV/NLP.');

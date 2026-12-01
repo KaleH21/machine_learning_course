@@ -202,7 +202,7 @@ Các mảng có thể đào sâu tùy bài toán gồm nhiếp ảnh tính toán
 
 - Học sau Giai đoạn 0–3. Ôn **1.11**, **2.4–2.5** và **2.17** trước NLP1. Ôn **3.8–3.9** và **3.11–3.12** trước NLP2–NLP3. Làm bài kiểm tra đầu ra nền tảng chung để xác định phần cần ôn.
 - Trục cơ sở **NLP1–NLP3** gồm **23 bài, 46 buổi**. NLP1 làm được trên CPU. Từ NLP2, có thể dùng mô hình nhỏ và tập con để kiểm tra quy trình trước khi chạy huấn luyện trên GPU. Chốt tập test trước khi so sánh và ghi rõ tài nguyên thực tế trong báo cáo.
-- Toàn nhánh gồm **44 bài, 91 buổi**, khoảng **136,5–182 giờ**. Nếu học 4–6 buổi mỗi tuần, dự kiến **16–23 tuần sau nền tảng chung**, tùy thời gian chuẩn bị dữ liệu. NLP1 và NLP2 đã có đủ 15 bài. NLP3–NLP6 là đề cương chờ biên soạn.
+- Toàn nhánh gồm **44 bài, 91 buổi**, khoảng **136,5–182 giờ**. Nếu học 4–6 buổi mỗi tuần, dự kiến **16–23 tuần sau nền tảng chung**, tùy thời gian chuẩn bị dữ liệu. NLP1–NLP3 đã có đủ 23 bài. NLP4–NLP6 đang ở dạng đề cương.
 
 | Mục tiêu | Thứ tự học phù hợp |
 |---|---|
@@ -249,14 +249,14 @@ Bắt đầu với [NLP2.1 – Mô hình ngôn ngữ n-gram và perplexity](bai_
 
 | Mã | Bài học | Buổi | Đầu ra kiểm tra |
 |---|---|---:|---|
-| NLP3.1 | Hugging Face và suy luận theo lô | 2 | Nạp dataset, tokenizer và checkpoint. Chạy inference, đọc đầu ra và xác định giới hạn độ dài cùng yêu cầu giấy phép. |
-| NLP3.2 | Fine-tuning cho phân loại văn bản | 2 | Tinh chỉnh encoder nhỏ. So macro-F1 và độ trễ với baseline TF-IDF trên cùng tập test. |
-| NLP3.3 | Mô hình tiếng Việt và mô hình đa ngôn ngữ | 2 | Đối chiếu PhoBERT với một encoder đa ngôn ngữ theo cùng quy trình. Ghi nhận cách tiền xử lý, độ dài token và nhóm lỗi. |
-| NLP3.4 | Nhận diện thực thể và gán nhãn chuỗi | 2 | Dùng nhãn BIO và căn chỉnh nhãn với token con. Chấm precision, recall và F1 theo thực thể. |
-| NLP3.5 | Trích xuất trường và quan hệ | 2 | Chọn trích xuất trường hoặc quan hệ từ văn bản. Định nghĩa dữ liệu đầu ra, kiểm tra ràng buộc và chấm theo trường hoặc bộ quan hệ. |
-| NLP3.6 | Hỏi đáp trích xuất và đọc hiểu | 2 | Dự đoán vị trí đầu và cuối đoạn trả lời. Đo Exact Match và F1 theo token. Tách riêng thử nghiệm câu không có đáp án nếu dữ liệu hỗ trợ. |
-| NLP3.7 | Dịch máy và tóm tắt | 2 | Chạy mô hình hoặc checkpoint nhỏ cho hai tác vụ. Đo chrF cho dịch, ROUGE cho tóm tắt và đọc mẫu lỗi tên riêng, phủ định, số liệu. |
-| NLP3.8 | Project NLP-2 – Đối chứng Transformer tiếng Việt | 3 | Chọn một tác vụ đã học, so với mốc cơ sở trên cùng tập test, bàn giao báo cáo lỗi theo nhóm và notebook tái lập. |
+| NLP3.1 | [Hugging Face và suy luận theo lô](bai_hoc/giai_doan_nlp3/bai_nlp3.01_hugging_face_suy_luan_theo_lo.md) | 2 | Nạp dataset, tokenizer và checkpoint. Chạy inference, đọc đầu ra và xác định giới hạn độ dài cùng yêu cầu giấy phép. |
+| NLP3.2 | [Fine-tuning cho phân loại văn bản](bai_hoc/giai_doan_nlp3/bai_nlp3.02_fine_tuning_phan_loai_van_ban.md) | 2 | Tinh chỉnh encoder nhỏ. So macro-F1 và độ trễ với baseline TF-IDF trên cùng tập test. |
+| NLP3.3 | [Mô hình tiếng Việt và mô hình đa ngôn ngữ](bai_hoc/giai_doan_nlp3/bai_nlp3.03_mo_hinh_tieng_viet_va_da_ngon_ngu.md) | 2 | Đối chiếu PhoBERT với một encoder đa ngôn ngữ theo cùng quy trình. Ghi nhận cách tiền xử lý, độ dài token và nhóm lỗi. |
+| NLP3.4 | [Nhận diện thực thể và gán nhãn chuỗi](bai_hoc/giai_doan_nlp3/bai_nlp3.04_nhan_dien_thuc_the_va_gan_nhan_chuoi.md) | 2 | Dùng nhãn BIO và căn chỉnh nhãn với token con. Chấm precision, recall và F1 theo thực thể. |
+| NLP3.5 | [Trích xuất trường và quan hệ](bai_hoc/giai_doan_nlp3/bai_nlp3.05_trich_xuat_truong_va_quan_he.md) | 2 | Chọn trích xuất trường hoặc quan hệ từ văn bản. Định nghĩa dữ liệu đầu ra, kiểm tra ràng buộc và chấm theo trường hoặc bộ quan hệ. |
+| NLP3.6 | [Hỏi đáp trích xuất và đọc hiểu](bai_hoc/giai_doan_nlp3/bai_nlp3.06_hoi_dap_trich_xuat_va_doc_hieu.md) | 2 | Dự đoán vị trí đầu và cuối đoạn trả lời. Đo Exact Match và F1 theo token. Tách riêng thử nghiệm câu không có đáp án nếu dữ liệu hỗ trợ. |
+| NLP3.7 | [Dịch máy và tóm tắt](bai_hoc/giai_doan_nlp3/bai_nlp3.07_dich_may_va_tom_tat.md) | 2 | Chạy mô hình hoặc checkpoint nhỏ cho hai tác vụ. Đo chrF cho dịch, ROUGE cho tóm tắt và đọc mẫu lỗi tên riêng, phủ định, số liệu. |
+| NLP3.8 | [Project NLP-2 – Đối chứng Transformer tiếng Việt](bai_hoc/giai_doan_nlp3/bai_nlp3.08_project_doi_chung_transformer_tieng_viet.md) | 3 | Chọn một tác vụ đã học, so với mốc cơ sở trên cùng tập test, bàn giao báo cáo lỗi theo nhóm và notebook tái lập. |
 
 ### NLP4
 
